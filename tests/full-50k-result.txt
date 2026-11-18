@@ -1,0 +1,74 @@
+﻿Coverage: processed lines 1-50,000 of 50,000 in 46 chunk(s); 46/46 chunks OK.
+Hits: 6
+- L7431: ERROR line indicating a database deadlock detected on table ledger_entries, causing transaction rollback.
+    7431| 00:24:59.623 ERROR db: deadlock detected on table ledger_entries, transaction 88121 rolled back
+- L15002-15005: ERROR and stack trace for unhandled KeyError in payments module.
+    15002| 00:50:19.305 ERROR api: unhandled exception in /v1/payments
+    15003| Traceback (most recent call last):
+    15004|   File "app/payments.py", line 212, in charge
+    15005| KeyError: 'currency'
+- L23777: FATAL error: worker out of memory, killing job 50123 with 31.8GB RSS.
+    23777| 01:19:52.146 FATAL worker: out of memory, killing job 50123 (rss=31.8GB)
+- L31150: INFO line describing an authentication token refresh failure with upstream 503 error.
+    31150| 01:44:32.572 INFO  auth: token refresh failed for user 9921 - upstream returned 503, retry scheduled
+- L38909: ERROR line indicating a cache connection reset by peer.
+    38909| 02:10:43.794 ERROR cache: connection reset by peer 10.0.4.17:6379
+- L49990: CRITICAL error indicating disk is 99% full, which will cause write failures.
+    49990| 02:48:19.360 CRITICAL api: disk /var/data 99% full, writes will fail
+Chunk summaries:
+[1-1166] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[1167-2309] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[2310-3443] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[3444-4577] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[4578-5713] No errors, failures, crashes, or serious problems found in this slice. All WARN lines are routine slow-query warnings which are to be ignored.
+[5714-6855] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[6856-8003] The slice contains one ERROR line reporting a database deadlock on the ledger_entries table. All other issues are routine slow-query warnings.
+[8004-9149] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[9150-10267] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[10268-11370] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[11371-12474] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[12475-13574] No errors, failures, crashes, or serious problems found in this slice. All WARN lines are routine slow-query warnings which are to be ignored.
+[13575-14684] No errors, failures, crashes, or serious problems found in this slice. All WARN lines are routine slow-query warnings which are to be ignored.
+[14685-15791] The slice contains one critical error: an unhandled KeyError exception in the payments API endpoint, including its stack trace.
+[15792-16883] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[16884-17978] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[17979-19080] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[19081-20179] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings (INFO/WARN level) are present, which are to be ignored per instructions.
+[20180-21282] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[21283-22388] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[22389-23489] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[23490-24594] The slice contains one FATAL error indicating a worker process ran out of memory and was killed. All other issues are routine slow query warnings.
+[24595-25702] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[25703-26805] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[26806-27910] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[27911-29012] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[29013-30111] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[30112-31221] This slice contains one relevant issue: an INFO line reporting an authentication token refresh failure due to an upstream 503 error. All other flagged lines are routine slow-query warnings.
+[31222-32326] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[32327-33422] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[33423-34521] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[34522-35618] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[35619-36713] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[36714-37809] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard INFO/DEBUG logs are present.
+[37810-38913] This slice contains one ERROR line reporting a cache connection reset. All other warnings are routine slow queries.
+[38914-40018] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[40019-41117] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[41118-42217] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[42218-43319] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[43320-44420] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[44421-45519] No errors, failures, crashes, or serious problems found in this slice. All WARN lines are routine slow-query warnings which are to be ignored per instructions.
+[45520-46627] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[46628-47736] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[47737-48837] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and standard operational logs are present.
+[48838-49936] No errors, failures, crashes, or serious problems found in this slice. Only routine slow-query warnings and normal operational logs are present.
+[49937-50000] A single CRITICAL error was found at line 49990 regarding disk space being 99% full. Other warnings are routine slow queries which are ignored per instructions.
+(Local model output: verify cited lines before acting.)
+
+=== elapsed 4483s
+=== planted 6 | found 6 | exact start line 6 | extra hits 0 []
+  FOUND L7431-7431: ERROR db: deadlock detected on table ledger_entries, transaction 88121
+  FOUND L15002-15005: ERROR api: unhandled exception in /v1/payments
+  FOUND L23777-23777: FATAL worker: out of memory, killing job 50123 (rss=31.8GB)
+  FOUND L31150-31150: INFO  auth: token refresh failed for user 9921 - upstream returned 503
+  FOUND L38909-38909: ERROR cache: connection reset by peer 10.0.4.17:6379
+  FOUND L49990-49990: CRITICAL api: disk /var/data 99% full, writes will fail

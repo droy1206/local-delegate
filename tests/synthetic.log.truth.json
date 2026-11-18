@@ -1,0 +1,32 @@
+[
+ {
+  "start": 7431,
+  "end": 7431,
+  "text": "ERROR db: deadlock detected on table ledger_entries, transaction 88121 rolled back"
+ },
+ {
+  "start": 15002,
+  "end": 15005,
+  "text": "ERROR api: unhandled exception in /v1/payments"
+ },
+ {
+  "start": 23777,
+  "end": 23777,
+  "text": "FATAL worker: out of memory, killing job 50123 (rss=31.8GB)"
+ },
+ {
+  "start": 31150,
+  "end": 31150,
+  "text": "INFO  auth: token refresh failed for user 9921 - upstream returned 503, retry scheduled"
+ },
+ {
+  "start": 38909,
+  "end": 38909,
+  "text": "ERROR cache: connection reset by peer 10.0.4.17:6379"
+ },
+ {
+  "start": 49990,
+  "end": 49990,
+  "text": "CRITICAL api: disk /var/data 99% full, writes will fail"
+ }
+]

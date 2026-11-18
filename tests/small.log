@@ -1,0 +1,3000 @@
+00:00:00.332 INFO  api: request GET /v1/items/97197 200 in 282ms
+00:00:00.451 DEBUG api: cache hit key=item:88697
+00:00:00.758 DEBUG api: pool size=16 active=6
+00:00:00.882 WARN  auth: slow query 575ms (threshold 500ms)
+00:00:01.253 INFO  auth: heartbeat ok
+00:00:01.559 INFO  api: job 99459 completed in 826ms
+00:00:01.921 DEBUG db: pool size=16 active=6
+00:00:02.316 INFO  api: job 12157 completed in 390ms
+00:00:02.504 INFO  auth: job 34672 completed in 827ms
+00:00:02.882 DEBUG auth: pool size=16 active=2
+00:00:03.169 INFO  auth: job 47401 completed in 592ms
+00:00:03.534 INFO  api: request GET /v1/items/86674 200 in 234ms
+00:00:03.579 DEBUG api: cache hit key=item:49824
+00:00:03.909 INFO  worker: job 48521 completed in 364ms
+00:00:04.257 INFO  api: job 79841 completed in 651ms
+00:00:04.535 INFO  worker: heartbeat ok
+00:00:04.678 INFO  auth: heartbeat ok
+00:00:05.076 INFO  worker: request GET /v1/items/4208 200 in 825ms
+00:00:05.286 INFO  api: job 27654 completed in 581ms
+00:00:05.399 INFO  cache: heartbeat ok
+00:00:05.477 INFO  worker: job 32326 completed in 763ms
+00:00:05.864 WARN  cache: slow query 409ms (threshold 500ms)
+00:00:05.981 DEBUG auth: cache hit key=item:64687
+00:00:06.042 DEBUG worker: cache hit key=item:89193
+00:00:06.244 DEBUG auth: pool size=16 active=8
+00:00:06.532 INFO  api: request GET /v1/items/89354 200 in 550ms
+00:00:06.930 INFO  db: heartbeat ok
+00:00:07.015 DEBUG api: pool size=16 active=8
+00:00:07.276 DEBUG auth: cache hit key=item:13948
+00:00:07.608 WARN  auth: slow query 157ms (threshold 500ms)
+00:00:08.003 DEBUG auth: cache hit key=item:69515
+00:00:08.258 INFO  api: request GET /v1/items/47577 200 in 900ms
+00:00:08.385 INFO  worker: request GET /v1/items/74365 200 in 81ms
+00:00:08.764 DEBUG api: pool size=16 active=4
+00:00:08.834 INFO  cache: heartbeat ok
+00:00:09.109 WARN  cache: slow query 553ms (threshold 500ms)
+00:00:09.479 INFO  cache: job 88040 completed in 666ms
+00:00:09.708 WARN  cache: slow query 254ms (threshold 500ms)
+00:00:09.745 INFO  api: job 77111 completed in 568ms
+00:00:10.051 DEBUG api: cache hit key=item:9306
+00:00:10.173 INFO  api: request GET /v1/items/43310 200 in 73ms
+00:00:10.299 INFO  cache: job 28081 completed in 553ms
+00:00:10.674 WARN  auth: slow query 249ms (threshold 500ms)
+00:00:10.887 DEBUG api: cache hit key=item:12705
+00:00:11.073 DEBUG cache: pool size=16 active=1
+00:00:11.422 INFO  api: heartbeat ok
+00:00:11.482 DEBUG worker: cache hit key=item:24932
+00:00:11.558 DEBUG worker: pool size=16 active=7
+00:00:11.601 DEBUG auth: pool size=16 active=0
+00:00:11.653 DEBUG worker: cache hit key=item:53270
+00:00:11.767 DEBUG api: pool size=16 active=0
+00:00:11.971 INFO  cache: job 37389 completed in 434ms
+00:00:12.055 DEBUG db: cache hit key=item:28535
+00:00:12.442 INFO  api: job 6573 completed in 599ms
+00:00:12.704 WARN  worker: slow query 521ms (threshold 500ms)
+00:00:12.804 INFO  auth: request GET /v1/items/8908 200 in 692ms
+00:00:13.015 INFO  auth: request GET /v1/items/32272 200 in 593ms
+00:00:13.337 INFO  cache: request GET /v1/items/86164 200 in 598ms
+00:00:13.503 INFO  worker: job 87783 completed in 734ms
+00:00:13.630 INFO  cache: job 17155 completed in 688ms
+00:00:13.869 INFO  api: job 1221 completed in 470ms
+00:00:13.911 WARN  worker: slow query 272ms (threshold 500ms)
+00:00:14.094 INFO  worker: request GET /v1/items/48435 200 in 292ms
+00:00:14.323 WARN  db: slow query 827ms (threshold 500ms)
+00:00:14.332 INFO  auth: heartbeat ok
+00:00:14.405 INFO  api: job 14030 completed in 761ms
+00:00:14.549 INFO  auth: job 27608 completed in 735ms
+00:00:14.658 INFO  db: heartbeat ok
+00:00:14.689 INFO  cache: request GET /v1/items/36266 200 in 46ms
+00:00:14.864 DEBUG db: cache hit key=item:21179
+00:00:15.151 INFO  cache: heartbeat ok
+00:00:15.194 INFO  worker: heartbeat ok
+00:00:15.497 WARN  worker: slow query 131ms (threshold 500ms)
+00:00:15.659 INFO  api: job 46899 completed in 216ms
+00:00:16.005 INFO  db: request GET /v1/items/73386 200 in 896ms
+00:00:16.327 INFO  worker: heartbeat ok
+00:00:16.422 DEBUG api: pool size=16 active=10
+00:00:16.637 INFO  worker: heartbeat ok
+00:00:16.837 INFO  cache: request GET /v1/items/29155 200 in 205ms
+00:00:17.021 INFO  worker: job 29220 completed in 25ms
+00:00:17.230 INFO  db: job 9100 completed in 792ms
+00:00:17.414 INFO  auth: heartbeat ok
+00:00:17.433 INFO  db: request GET /v1/items/23406 200 in 595ms
+00:00:17.457 INFO  auth: request GET /v1/items/56960 200 in 354ms
+00:00:17.685 WARN  auth: slow query 395ms (threshold 500ms)
+00:00:17.820 INFO  cache: request GET /v1/items/222 200 in 533ms
+00:00:18.011 DEBUG api: pool size=16 active=10
+00:00:18.355 INFO  db: request GET /v1/items/66470 200 in 317ms
+00:00:18.527 DEBUG db: pool size=16 active=6
+00:00:18.747 INFO  cache: heartbeat ok
+00:00:19.067 WARN  db: slow query 562ms (threshold 500ms)
+00:00:19.227 INFO  worker: job 56347 completed in 805ms
+00:00:19.470 DEBUG cache: pool size=16 active=16
+00:00:19.717 INFO  worker: heartbeat ok
+00:00:19.985 INFO  auth: heartbeat ok
+00:00:20.334 INFO  worker: job 26101 completed in 151ms
+00:00:20.362 DEBUG cache: cache hit key=item:80121
+00:00:20.600 DEBUG auth: pool size=16 active=12
+00:00:20.858 DEBUG worker: pool size=16 active=0
+00:00:21.247 INFO  cache: request GET /v1/items/28684 200 in 181ms
+00:00:21.489 INFO  auth: request GET /v1/items/32663 200 in 869ms
+00:00:21.727 DEBUG cache: cache hit key=item:87501
+00:00:22.118 DEBUG auth: pool size=16 active=13
+00:00:22.403 DEBUG worker: pool size=16 active=15
+00:00:22.638 INFO  worker: job 83580 completed in 284ms
+00:00:22.891 INFO  worker: heartbeat ok
+00:00:23.261 INFO  worker: job 35615 completed in 344ms
+00:00:23.542 INFO  worker: request GET /v1/items/19770 200 in 237ms
+00:00:23.902 DEBUG worker: cache hit key=item:8419
+00:00:24.076 WARN  cache: slow query 64ms (threshold 500ms)
+00:00:24.296 DEBUG auth: pool size=16 active=12
+00:00:24.545 INFO  db: request GET /v1/items/39140 200 in 772ms
+00:00:24.764 WARN  auth: slow query 226ms (threshold 500ms)
+00:00:24.881 INFO  cache: job 63655 completed in 30ms
+00:00:25.058 INFO  cache: heartbeat ok
+00:00:25.128 WARN  auth: slow query 404ms (threshold 500ms)
+00:00:25.175 INFO  cache: heartbeat ok
+00:00:25.273 INFO  db: request GET /v1/items/49690 200 in 336ms
+00:00:25.510 INFO  db: job 99776 completed in 389ms
+00:00:25.900 DEBUG db: pool size=16 active=0
+00:00:26.288 WARN  api: slow query 230ms (threshold 500ms)
+00:00:26.626 INFO  api: request GET /v1/items/32412 200 in 205ms
+00:00:26.949 DEBUG worker: cache hit key=item:16545
+00:00:27.242 DEBUG cache: cache hit key=item:91681
+00:00:27.332 WARN  auth: slow query 736ms (threshold 500ms)
+00:00:27.420 INFO  api: job 75850 completed in 27ms
+00:00:27.719 INFO  cache: heartbeat ok
+00:00:27.762 WARN  worker: slow query 714ms (threshold 500ms)
+00:00:28.117 WARN  api: slow query 802ms (threshold 500ms)
+00:00:28.299 WARN  cache: slow query 380ms (threshold 500ms)
+00:00:28.563 INFO  db: heartbeat ok
+00:00:28.818 INFO  cache: request GET /v1/items/47473 200 in 651ms
+00:00:29.185 DEBUG cache: cache hit key=item:23087
+00:00:29.523 INFO  auth: job 70540 completed in 794ms
+00:00:29.766 DEBUG auth: pool size=16 active=7
+00:00:29.815 INFO  cache: job 31964 completed in 769ms
+00:00:30.111 WARN  cache: slow query 30ms (threshold 500ms)
+00:00:30.282 DEBUG cache: cache hit key=item:27803
+00:00:30.461 INFO  auth: job 91906 completed in 283ms
+00:00:30.730 DEBUG api: cache hit key=item:31636
+00:00:30.985 WARN  worker: slow query 488ms (threshold 500ms)
+00:00:31.219 INFO  api: request GET /v1/items/38567 200 in 227ms
+00:00:31.578 DEBUG db: cache hit key=item:87027
+00:00:31.825 WARN  auth: slow query 436ms (threshold 500ms)
+00:00:32.010 INFO  cache: heartbeat ok
+00:00:32.133 INFO  worker: request GET /v1/items/41360 200 in 123ms
+00:00:32.236 DEBUG cache: cache hit key=item:36242
+00:00:32.546 INFO  api: job 25444 completed in 304ms
+00:00:32.735 DEBUG db: cache hit key=item:1855
+00:00:32.880 INFO  api: request GET /v1/items/72530 200 in 300ms
+00:00:33.211 DEBUG api: pool size=16 active=9
+00:00:33.456 DEBUG cache: pool size=16 active=1
+00:00:33.590 DEBUG api: pool size=16 active=15
+00:00:33.632 WARN  api: slow query 153ms (threshold 500ms)
+00:00:33.680 DEBUG api: cache hit key=item:73148
+00:00:33.995 WARN  auth: slow query 795ms (threshold 500ms)
+00:00:34.194 DEBUG cache: pool size=16 active=13
+00:00:34.355 WARN  auth: slow query 625ms (threshold 500ms)
+00:00:34.750 DEBUG worker: cache hit key=item:34688
+00:00:34.835 DEBUG worker: cache hit key=item:72351
+00:00:34.841 DEBUG cache: pool size=16 active=15
+00:00:34.995 INFO  worker: request GET /v1/items/37763 200 in 724ms
+00:00:35.359 DEBUG api: pool size=16 active=8
+00:00:35.684 WARN  worker: slow query 118ms (threshold 500ms)
+00:00:36.020 DEBUG db: cache hit key=item:18644
+00:00:36.109 INFO  auth: job 98168 completed in 845ms
+00:00:36.338 INFO  cache: request GET /v1/items/90267 200 in 312ms
+00:00:36.482 WARN  auth: slow query 449ms (threshold 500ms)
+00:00:36.793 INFO  cache: request GET /v1/items/96277 200 in 331ms
+00:00:36.811 INFO  worker: request GET /v1/items/88382 200 in 857ms
+00:00:37.207 INFO  db: heartbeat ok
+00:00:37.452 WARN  cache: slow query 186ms (threshold 500ms)
+00:00:37.782 DEBUG api: pool size=16 active=13
+00:00:37.957 INFO  api: job 21080 completed in 338ms
+00:00:38.317 DEBUG db: pool size=16 active=1
+00:00:38.554 INFO  db: request GET /v1/items/33083 200 in 332ms
+00:00:38.954 DEBUG auth: pool size=16 active=14
+00:00:39.170 INFO  worker: request GET /v1/items/67953 200 in 371ms
+00:00:39.495 DEBUG api: pool size=16 active=4
+00:00:39.647 DEBUG cache: pool size=16 active=7
+00:00:40.015 DEBUG db: cache hit key=item:72200
+00:00:40.067 DEBUG api: cache hit key=item:60483
+00:00:40.327 INFO  db: heartbeat ok
+00:00:40.544 DEBUG cache: pool size=16 active=4
+00:00:40.745 DEBUG auth: cache hit key=item:66617
+00:00:40.785 INFO  cache: job 44549 completed in 807ms
+00:00:40.926 INFO  db: request GET /v1/items/95165 200 in 306ms
+00:00:41.007 DEBUG auth: pool size=16 active=10
+00:00:41.294 WARN  cache: slow query 330ms (threshold 500ms)
+00:00:41.656 DEBUG auth: cache hit key=item:50197
+00:00:41.683 INFO  cache: job 92436 completed in 831ms
+00:00:41.885 INFO  worker: heartbeat ok
+00:00:42.147 WARN  db: slow query 896ms (threshold 500ms)
+00:00:42.203 WARN  cache: slow query 740ms (threshold 500ms)
+00:00:42.417 INFO  worker: heartbeat ok
+00:00:42.595 WARN  cache: slow query 83ms (threshold 500ms)
+00:00:42.945 WARN  cache: slow query 642ms (threshold 500ms)
+00:00:43.227 INFO  auth: request GET /v1/items/8969 200 in 241ms
+00:00:43.348 INFO  api: heartbeat ok
+00:00:43.580 DEBUG db: cache hit key=item:3795
+00:00:43.613 INFO  db: job 49132 completed in 442ms
+00:00:43.743 WARN  cache: slow query 699ms (threshold 500ms)
+00:00:43.835 DEBUG api: cache hit key=item:79888
+00:00:44.157 INFO  worker: heartbeat ok
+00:00:44.280 DEBUG db: pool size=16 active=0
+00:00:44.523 INFO  auth: job 20707 completed in 76ms
+00:00:44.704 WARN  db: slow query 435ms (threshold 500ms)
+00:00:44.942 INFO  worker: job 50423 completed in 874ms
+00:00:45.001 DEBUG cache: cache hit key=item:74964
+00:00:45.364 INFO  api: job 86276 completed in 406ms
+00:00:45.373 WARN  api: slow query 764ms (threshold 500ms)
+00:00:45.524 DEBUG auth: cache hit key=item:46180
+00:00:45.846 INFO  worker: job 82346 completed in 100ms
+00:00:46.009 DEBUG api: pool size=16 active=4
+00:00:46.060 INFO  db: job 97974 completed in 426ms
+00:00:46.167 DEBUG auth: cache hit key=item:47954
+00:00:46.311 DEBUG db: cache hit key=item:63157
+00:00:46.698 INFO  api: job 61386 completed in 78ms
+00:00:47.089 DEBUG cache: cache hit key=item:73049
+00:00:47.296 INFO  db: request GET /v1/items/70330 200 in 127ms
+00:00:47.489 INFO  db: heartbeat ok
+00:00:47.549 INFO  worker: heartbeat ok
+00:00:47.866 DEBUG api: cache hit key=item:83284
+00:00:48.229 INFO  cache: job 15293 completed in 144ms
+00:00:48.253 INFO  cache: job 15221 completed in 100ms
+00:00:48.533 DEBUG cache: cache hit key=item:59460
+00:00:48.838 INFO  worker: heartbeat ok
+00:00:49.093 WARN  cache: slow query 34ms (threshold 500ms)
+00:00:49.209 DEBUG cache: pool size=16 active=11
+00:00:49.264 INFO  db: heartbeat ok
+00:00:49.300 DEBUG db: pool size=16 active=14
+00:00:49.351 INFO  worker: heartbeat ok
+00:00:49.381 INFO  worker: job 16506 completed in 806ms
+00:00:49.421 WARN  worker: slow query 222ms (threshold 500ms)
+00:00:49.594 DEBUG auth: cache hit key=item:372
+00:00:49.665 WARN  db: slow query 113ms (threshold 500ms)
+00:00:49.737 INFO  db: request GET /v1/items/31187 200 in 603ms
+00:00:49.750 DEBUG db: cache hit key=item:6869
+00:00:50.024 INFO  api: request GET /v1/items/62423 200 in 460ms
+00:00:50.291 WARN  api: slow query 516ms (threshold 500ms)
+00:00:50.610 INFO  auth: request GET /v1/items/39536 200 in 470ms
+00:00:50.646 DEBUG cache: pool size=16 active=3
+00:00:50.902 INFO  cache: heartbeat ok
+00:00:51.218 DEBUG api: cache hit key=item:16541
+00:00:51.418 WARN  auth: slow query 465ms (threshold 500ms)
+00:00:51.732 DEBUG api: pool size=16 active=6
+00:00:51.957 DEBUG worker: pool size=16 active=14
+00:00:52.166 DEBUG api: pool size=16 active=10
+00:00:52.511 INFO  db: job 20007 completed in 704ms
+00:00:52.550 INFO  api: request GET /v1/items/12220 200 in 443ms
+00:00:52.936 INFO  db: heartbeat ok
+00:00:53.241 WARN  auth: slow query 687ms (threshold 500ms)
+00:00:53.456 INFO  cache: job 94511 completed in 53ms
+00:00:53.768 INFO  db: job 13580 completed in 592ms
+00:00:53.881 DEBUG cache: cache hit key=item:29393
+00:00:54.065 WARN  db: slow query 781ms (threshold 500ms)
+00:00:54.363 DEBUG cache: cache hit key=item:73527
+00:00:54.679 INFO  db: heartbeat ok
+00:00:55.043 INFO  db: job 46010 completed in 7ms
+00:00:55.121 WARN  cache: slow query 146ms (threshold 500ms)
+00:00:55.172 INFO  auth: heartbeat ok
+00:00:55.409 INFO  worker: job 48504 completed in 320ms
+00:00:55.704 WARN  api: slow query 160ms (threshold 500ms)
+00:00:56.095 WARN  api: slow query 84ms (threshold 500ms)
+00:00:56.326 INFO  cache: heartbeat ok
+00:00:56.543 INFO  worker: job 98952 completed in 525ms
+00:00:56.724 DEBUG api: pool size=16 active=15
+00:00:56.998 INFO  db: heartbeat ok
+00:00:57.309 INFO  api: request GET /v1/items/26795 200 in 309ms
+00:00:57.706 DEBUG db: cache hit key=item:37939
+00:00:57.714 DEBUG cache: pool size=16 active=12
+00:00:57.991 INFO  worker: heartbeat ok
+00:00:58.032 DEBUG api: pool size=16 active=14
+00:00:58.076 INFO  auth: job 56268 completed in 588ms
+00:00:58.444 INFO  cache: heartbeat ok
+00:00:58.459 INFO  worker: job 81019 completed in 472ms
+00:00:58.509 DEBUG api: pool size=16 active=12
+00:00:58.782 INFO  cache: request GET /v1/items/40669 200 in 764ms
+00:00:58.900 INFO  worker: job 10012 completed in 523ms
+00:00:59.176 WARN  worker: slow query 360ms (threshold 500ms)
+00:00:59.301 INFO  worker: request GET /v1/items/33551 200 in 203ms
+00:00:59.614 DEBUG api: cache hit key=item:23219
+00:00:59.856 WARN  auth: slow query 698ms (threshold 500ms)
+00:01:00.182 INFO  worker: job 57641 completed in 70ms
+00:01:00.413 INFO  db: heartbeat ok
+00:01:00.598 WARN  api: slow query 473ms (threshold 500ms)
+00:01:00.622 INFO  db: request GET /v1/items/37628 200 in 79ms
+00:01:00.941 WARN  auth: slow query 474ms (threshold 500ms)
+00:01:01.176 WARN  worker: slow query 620ms (threshold 500ms)
+00:01:01.437 DEBUG api: cache hit key=item:59051
+00:01:01.807 INFO  auth: request GET /v1/items/84690 200 in 177ms
+00:01:01.938 INFO  cache: heartbeat ok
+00:01:02.255 DEBUG db: cache hit key=item:48871
+00:01:02.469 INFO  auth: job 6864 completed in 809ms
+00:01:02.507 INFO  api: job 73134 completed in 695ms
+00:01:02.657 INFO  auth: job 19710 completed in 342ms
+00:01:02.960 INFO  worker: heartbeat ok
+00:01:03.031 WARN  api: slow query 573ms (threshold 500ms)
+00:01:03.365 INFO  worker: job 87834 completed in 720ms
+00:01:03.417 INFO  cache: heartbeat ok
+00:01:03.607 INFO  worker: job 28075 completed in 350ms
+00:01:03.710 DEBUG worker: cache hit key=item:20309
+00:01:03.766 WARN  auth: slow query 540ms (threshold 500ms)
+00:01:04.109 INFO  auth: job 17177 completed in 612ms
+00:01:04.192 DEBUG worker: cache hit key=item:90813
+00:01:04.566 DEBUG api: pool size=16 active=7
+00:01:04.798 WARN  db: slow query 767ms (threshold 500ms)
+00:01:04.922 WARN  worker: slow query 829ms (threshold 500ms)
+00:01:05.026 INFO  auth: job 57750 completed in 473ms
+00:01:05.226 WARN  auth: slow query 166ms (threshold 500ms)
+00:01:05.540 DEBUG db: cache hit key=item:6840
+00:01:05.735 WARN  api: slow query 867ms (threshold 500ms)
+00:01:05.803 INFO  api: job 21013 completed in 280ms
+00:01:06.070 DEBUG cache: cache hit key=item:12022
+00:01:06.253 INFO  cache: request GET /v1/items/6981 200 in 406ms
+00:01:06.449 DEBUG cache: cache hit key=item:10697
+00:01:06.468 INFO  api: job 93678 completed in 666ms
+00:01:06.547 DEBUG api: cache hit key=item:37602
+00:01:06.908 DEBUG cache: cache hit key=item:58800
+00:01:06.953 INFO  db: request GET /v1/items/28267 200 in 856ms
+00:01:07.238 INFO  auth: heartbeat ok
+00:01:07.390 DEBUG db: cache hit key=item:15971
+00:01:07.609 INFO  auth: heartbeat ok
+00:01:07.869 WARN  auth: slow query 648ms (threshold 500ms)
+00:01:08.168 DEBUG worker: cache hit key=item:38178
+00:01:08.487 INFO  worker: job 74799 completed in 427ms
+00:01:08.832 INFO  api: heartbeat ok
+00:01:09.106 WARN  auth: slow query 568ms (threshold 500ms)
+00:01:09.310 DEBUG api: pool size=16 active=11
+00:01:09.444 INFO  api: heartbeat ok
+00:01:09.625 DEBUG api: cache hit key=item:76272
+00:01:09.698 INFO  db: request GET /v1/items/71568 200 in 347ms
+00:01:10.053 DEBUG cache: pool size=16 active=4
+00:01:10.090 INFO  cache: heartbeat ok
+00:01:10.117 DEBUG api: cache hit key=item:41366
+00:01:10.325 WARN  cache: slow query 38ms (threshold 500ms)
+00:01:10.476 INFO  api: job 85949 completed in 340ms
+00:01:10.544 INFO  cache: job 52432 completed in 762ms
+00:01:10.746 INFO  worker: job 65039 completed in 709ms
+00:01:10.939 WARN  db: slow query 745ms (threshold 500ms)
+00:01:10.984 DEBUG auth: pool size=16 active=9
+00:01:11.153 INFO  api: request GET /v1/items/42982 200 in 677ms
+00:01:11.314 DEBUG auth: pool size=16 active=5
+00:01:11.672 DEBUG db: pool size=16 active=11
+00:01:11.991 DEBUG db: pool size=16 active=1
+00:01:12.034 INFO  cache: heartbeat ok
+00:01:12.054 DEBUG auth: cache hit key=item:88879
+00:01:12.076 DEBUG api: cache hit key=item:30933
+00:01:12.266 DEBUG auth: pool size=16 active=4
+00:01:12.618 DEBUG db: pool size=16 active=2
+00:01:12.916 DEBUG auth: cache hit key=item:48097
+00:01:13.253 INFO  worker: job 14870 completed in 27ms
+00:01:13.513 WARN  cache: slow query 121ms (threshold 500ms)
+00:01:13.651 INFO  cache: heartbeat ok
+00:01:14.011 DEBUG worker: pool size=16 active=2
+00:01:14.247 DEBUG cache: cache hit key=item:11507
+00:01:14.593 INFO  api: job 72090 completed in 556ms
+00:01:14.751 DEBUG worker: cache hit key=item:47382
+00:01:14.818 DEBUG worker: cache hit key=item:31030
+00:01:14.836 INFO  auth: job 75010 completed in 378ms
+00:01:15.123 DEBUG auth: cache hit key=item:11301
+00:01:15.331 INFO  cache: heartbeat ok
+00:01:15.630 INFO  worker: request GET /v1/items/41554 200 in 658ms
+00:01:15.865 DEBUG auth: pool size=16 active=5
+00:01:16.263 DEBUG cache: cache hit key=item:65912
+00:01:16.331 WARN  worker: slow query 169ms (threshold 500ms)
+00:01:16.501 INFO  worker: heartbeat ok
+00:01:16.546 INFO  worker: job 83239 completed in 565ms
+00:01:16.615 INFO  db: heartbeat ok
+00:01:16.877 INFO  worker: heartbeat ok
+00:01:16.969 INFO  auth: heartbeat ok
+00:01:17.262 INFO  api: request GET /v1/items/10647 200 in 47ms
+00:01:17.600 DEBUG auth: cache hit key=item:54603
+00:01:17.859 INFO  auth: heartbeat ok
+00:01:18.111 DEBUG cache: cache hit key=item:38986
+00:01:18.468 INFO  worker: request GET /v1/items/57620 200 in 426ms
+00:01:18.710 DEBUG db: cache hit key=item:79517
+00:01:19.082 INFO  db: job 52261 completed in 134ms
+00:01:19.350 WARN  api: slow query 248ms (threshold 500ms)
+00:01:19.417 INFO  cache: job 32496 completed in 145ms
+00:01:19.447 INFO  cache: job 80659 completed in 429ms
+00:01:19.533 INFO  auth: job 94520 completed in 321ms
+00:01:19.928 DEBUG cache: cache hit key=item:67467
+00:01:20.090 DEBUG api: pool size=16 active=16
+00:01:20.329 DEBUG worker: cache hit key=item:76461
+00:01:20.359 INFO  cache: job 78318 completed in 864ms
+00:01:20.510 WARN  api: slow query 442ms (threshold 500ms)
+00:01:20.650 INFO  db: heartbeat ok
+00:01:20.860 INFO  auth: request GET /v1/items/73639 200 in 200ms
+00:01:21.148 INFO  api: job 50640 completed in 517ms
+00:01:21.544 WARN  db: slow query 697ms (threshold 500ms)
+00:01:21.614 INFO  cache: request GET /v1/items/48916 200 in 814ms
+00:01:21.904 INFO  worker: job 26091 completed in 617ms
+00:01:22.114 WARN  api: slow query 40ms (threshold 500ms)
+00:01:22.484 INFO  cache: job 68070 completed in 468ms
+00:01:22.799 WARN  worker: slow query 628ms (threshold 500ms)
+00:01:22.887 DEBUG auth: pool size=16 active=9
+00:01:23.195 INFO  auth: job 66810 completed in 546ms
+00:01:23.562 WARN  db: slow query 836ms (threshold 500ms)
+00:01:23.755 INFO  api: job 54597 completed in 598ms
+00:01:24.131 INFO  api: heartbeat ok
+00:01:24.471 WARN  auth: slow query 739ms (threshold 500ms)
+00:01:24.774 DEBUG worker: pool size=16 active=12
+00:01:24.854 INFO  worker: heartbeat ok
+00:01:24.956 INFO  cache: request GET /v1/items/41117 200 in 429ms
+00:01:25.172 INFO  worker: heartbeat ok
+00:01:25.553 INFO  api: heartbeat ok
+00:01:25.664 WARN  db: slow query 490ms (threshold 500ms)
+00:01:25.861 INFO  worker: job 60250 completed in 546ms
+00:01:26.145 INFO  db: job 79964 completed in 496ms
+00:01:26.276 INFO  auth: job 39125 completed in 231ms
+00:01:26.675 INFO  worker: job 90472 completed in 722ms
+00:01:26.842 DEBUG db: pool size=16 active=8
+00:01:26.994 INFO  auth: request GET /v1/items/88687 200 in 557ms
+00:01:27.201 INFO  worker: job 38071 completed in 44ms
+00:01:27.571 INFO  db: request GET /v1/items/57984 200 in 672ms
+00:01:27.958 DEBUG worker: pool size=16 active=8
+00:01:28.250 INFO  db: heartbeat ok
+00:01:28.379 INFO  auth: request GET /v1/items/29580 200 in 654ms
+00:01:28.410 INFO  cache: request GET /v1/items/43293 200 in 735ms
+00:01:28.466 INFO  worker: heartbeat ok
+00:01:28.679 INFO  cache: heartbeat ok
+00:01:29.071 INFO  db: job 37410 completed in 662ms
+00:01:29.469 INFO  auth: request GET /v1/items/30438 200 in 548ms
+00:01:29.563 DEBUG worker: pool size=16 active=12
+00:01:29.821 DEBUG db: cache hit key=item:4911
+00:01:30.116 WARN  api: slow query 292ms (threshold 500ms)
+00:01:30.449 WARN  auth: slow query 138ms (threshold 500ms)
+00:01:30.693 INFO  worker: job 14765 completed in 339ms
+00:01:31.072 DEBUG db: pool size=16 active=0
+00:01:31.454 INFO  db: job 74421 completed in 691ms
+00:01:31.548 WARN  cache: slow query 528ms (threshold 500ms)
+00:01:31.597 DEBUG api: pool size=16 active=15
+00:01:31.767 DEBUG api: cache hit key=item:34182
+00:01:32.000 INFO  db: job 39577 completed in 597ms
+00:01:32.138 INFO  db: heartbeat ok
+00:01:32.484 INFO  cache: request GET /v1/items/40214 200 in 164ms
+00:01:32.840 WARN  db: slow query 121ms (threshold 500ms)
+00:01:33.033 WARN  worker: slow query 137ms (threshold 500ms)
+00:01:33.116 DEBUG auth: pool size=16 active=15
+00:01:33.508 WARN  worker: slow query 254ms (threshold 500ms)
+00:01:33.782 DEBUG auth: pool size=16 active=2
+00:01:34.075 INFO  api: request GET /v1/items/71782 200 in 518ms
+00:01:34.373 WARN  worker: slow query 336ms (threshold 500ms)
+00:01:34.604 INFO  worker: request GET /v1/items/93968 200 in 598ms
+00:01:34.655 WARN  cache: slow query 465ms (threshold 500ms)
+00:01:34.922 DEBUG cache: pool size=16 active=14
+00:01:35.271 INFO  api: job 51898 completed in 261ms
+00:01:35.657 DEBUG auth: cache hit key=item:9573
+00:01:35.838 INFO  api: heartbeat ok
+00:01:36.084 INFO  db: request GET /v1/items/53592 200 in 185ms
+00:01:36.481 INFO  cache: heartbeat ok
+00:01:36.679 DEBUG api: pool size=16 active=4
+00:01:37.018 INFO  api: job 23393 completed in 551ms
+00:01:37.293 DEBUG worker: cache hit key=item:456
+00:01:37.450 DEBUG auth: pool size=16 active=12
+00:01:37.572 DEBUG cache: cache hit key=item:45372
+00:01:37.673 INFO  api: heartbeat ok
+00:01:37.992 INFO  worker: request GET /v1/items/27012 200 in 69ms
+00:01:38.301 INFO  cache: request GET /v1/items/78353 200 in 689ms
+00:01:38.431 INFO  api: heartbeat ok
+00:01:38.712 DEBUG api: cache hit key=item:18368
+00:01:38.836 INFO  auth: heartbeat ok
+00:01:38.962 INFO  worker: job 86536 completed in 534ms
+00:01:39.178 INFO  db: job 7990 completed in 571ms
+00:01:39.503 INFO  cache: heartbeat ok
+00:01:39.684 INFO  cache: heartbeat ok
+00:01:39.898 DEBUG db: cache hit key=item:49344
+00:01:40.026 DEBUG db: cache hit key=item:92744
+00:01:40.060 WARN  cache: slow query 571ms (threshold 500ms)
+00:01:40.133 DEBUG worker: pool size=16 active=10
+00:01:40.469 INFO  cache: request GET /v1/items/48638 200 in 95ms
+00:01:40.500 INFO  cache: job 88300 completed in 620ms
+00:01:40.542 DEBUG auth: cache hit key=item:94937
+00:01:40.792 DEBUG db: cache hit key=item:39740
+00:01:40.894 INFO  api: heartbeat ok
+00:01:41.023 INFO  auth: heartbeat ok
+00:01:41.150 WARN  db: slow query 390ms (threshold 500ms)
+00:01:41.428 INFO  db: heartbeat ok
+00:01:41.695 DEBUG cache: pool size=16 active=15
+00:01:42.089 INFO  worker: job 48590 completed in 321ms
+00:01:42.117 WARN  worker: slow query 150ms (threshold 500ms)
+00:01:42.255 WARN  auth: slow query 738ms (threshold 500ms)
+00:01:42.411 DEBUG worker: cache hit key=item:43237
+00:01:42.707 DEBUG cache: cache hit key=item:72174
+00:01:42.843 DEBUG cache: pool size=16 active=11
+00:01:42.934 DEBUG auth: cache hit key=item:64005
+00:01:43.207 INFO  api: request GET /v1/items/87585 200 in 50ms
+00:01:43.423 DEBUG worker: cache hit key=item:8909
+00:01:43.432 DEBUG auth: cache hit key=item:59771
+00:01:43.753 INFO  auth: heartbeat ok
+00:01:43.766 INFO  auth: request GET /v1/items/72306 200 in 422ms
+00:01:43.779 WARN  db: slow query 294ms (threshold 500ms)
+00:01:44.041 INFO  cache: heartbeat ok
+00:01:44.314 DEBUG worker: cache hit key=item:25157
+00:01:44.448 INFO  db: job 52023 completed in 81ms
+00:01:44.660 DEBUG auth: pool size=16 active=7
+00:01:44.818 INFO  api: heartbeat ok
+00:01:44.870 DEBUG cache: pool size=16 active=15
+00:01:44.903 INFO  api: heartbeat ok
+00:01:45.163 DEBUG db: pool size=16 active=3
+00:01:45.438 INFO  worker: request GET /v1/items/27711 200 in 889ms
+00:01:45.581 INFO  api: request GET /v1/items/89710 200 in 288ms
+00:01:45.677 INFO  api: job 27153 completed in 602ms
+00:01:46.067 INFO  cache: heartbeat ok
+00:01:46.360 DEBUG auth: cache hit key=item:51008
+00:01:46.561 INFO  worker: heartbeat ok
+00:01:46.822 INFO  db: heartbeat ok
+00:01:46.945 INFO  db: request GET /v1/items/79321 200 in 788ms
+00:01:47.117 INFO  db: request GET /v1/items/59055 200 in 503ms
+00:01:47.304 WARN  cache: slow query 191ms (threshold 500ms)
+00:01:47.352 WARN  db: slow query 731ms (threshold 500ms)
+00:01:47.399 INFO  worker: job 49808 completed in 729ms
+00:01:47.782 DEBUG db: pool size=16 active=2
+00:01:47.789 INFO  cache: job 47176 completed in 780ms
+00:01:47.846 DEBUG api: cache hit key=item:24562
+00:01:48.136 WARN  auth: slow query 106ms (threshold 500ms)
+00:01:48.186 INFO  auth: job 12199 completed in 612ms
+00:01:48.388 INFO  db: request GET /v1/items/54239 200 in 398ms
+00:01:48.764 WARN  worker: slow query 534ms (threshold 500ms)
+00:01:49.119 DEBUG worker: pool size=16 active=9
+00:01:49.261 DEBUG worker: pool size=16 active=13
+00:01:49.407 DEBUG db: pool size=16 active=2
+00:01:49.596 INFO  worker: job 94490 completed in 641ms
+00:01:49.905 WARN  worker: slow query 110ms (threshold 500ms)
+00:01:50.065 INFO  cache: request GET /v1/items/43545 200 in 862ms
+00:01:50.238 DEBUG db: pool size=16 active=4
+00:01:50.396 INFO  auth: job 91134 completed in 206ms
+00:01:50.561 DEBUG cache: cache hit key=item:41831
+00:01:50.860 DEBUG db: cache hit key=item:49291
+00:01:51.051 INFO  auth: request GET /v1/items/26189 200 in 607ms
+00:01:51.405 WARN  api: slow query 473ms (threshold 500ms)
+00:01:51.634 INFO  api: job 53628 completed in 690ms
+00:01:51.710 INFO  db: heartbeat ok
+00:01:52.081 DEBUG cache: pool size=16 active=15
+00:01:52.384 DEBUG auth: pool size=16 active=13
+00:01:52.667 INFO  db: request GET /v1/items/91965 200 in 832ms
+00:01:52.727 DEBUG db: cache hit key=item:21803
+00:01:53.020 INFO  cache: heartbeat ok
+00:01:53.079 INFO  api: request GET /v1/items/33914 200 in 228ms
+00:01:53.466 WARN  auth: slow query 705ms (threshold 500ms)
+00:01:53.699 INFO  cache: job 60695 completed in 791ms
+00:01:53.781 INFO  api: job 63278 completed in 108ms
+00:01:53.998 INFO  api: request GET /v1/items/95703 200 in 146ms
+00:01:54.162 INFO  cache: job 27115 completed in 534ms
+00:01:54.345 DEBUG api: pool size=16 active=14
+00:01:54.513 INFO  db: request GET /v1/items/5857 200 in 830ms
+00:01:54.529 INFO  api: job 88755 completed in 820ms
+00:01:54.913 DEBUG auth: cache hit key=item:22866
+00:01:55.087 WARN  cache: slow query 238ms (threshold 500ms)
+00:01:55.414 DEBUG worker: cache hit key=item:83949
+00:01:55.621 INFO  auth: request GET /v1/items/25864 200 in 461ms
+00:01:55.825 INFO  worker: request GET /v1/items/26973 200 in 286ms
+00:01:56.125 INFO  auth: request GET /v1/items/24506 200 in 375ms
+00:01:56.230 DEBUG api: pool size=16 active=15
+00:01:56.505 INFO  db: heartbeat ok
+00:01:56.810 INFO  db: request GET /v1/items/46136 200 in 866ms
+00:01:57.131 DEBUG db: cache hit key=item:80542
+00:01:57.480 DEBUG db: cache hit key=item:15449
+00:01:57.544 DEBUG db: cache hit key=item:90891
+00:01:57.747 DEBUG auth: pool size=16 active=12
+00:01:57.968 DEBUG cache: cache hit key=item:83297
+00:01:58.257 DEBUG cache: cache hit key=item:37859
+00:01:58.423 DEBUG auth: pool size=16 active=11
+00:01:58.432 DEBUG worker: pool size=16 active=12
+00:01:58.724 WARN  cache: slow query 702ms (threshold 500ms)
+00:01:58.941 INFO  cache: heartbeat ok
+00:01:59.235 INFO  worker: request GET /v1/items/38285 200 in 34ms
+00:01:59.355 WARN  db: slow query 800ms (threshold 500ms)
+00:01:59.649 INFO  cache: heartbeat ok
+00:01:59.947 INFO  db: request GET /v1/items/71187 200 in 844ms
+00:02:00.229 INFO  cache: request GET /v1/items/71612 200 in 224ms
+00:02:00.286 INFO  worker: heartbeat ok
+00:02:00.521 INFO  db: job 11402 completed in 450ms
+00:02:00.647 DEBUG auth: cache hit key=item:90327
+00:02:00.736 WARN  worker: slow query 834ms (threshold 500ms)
+00:02:00.771 WARN  db: slow query 288ms (threshold 500ms)
+00:02:00.941 INFO  db: heartbeat ok
+00:02:01.209 INFO  api: heartbeat ok
+00:02:01.244 INFO  worker: job 91938 completed in 887ms
+00:02:01.376 DEBUG db: cache hit key=item:32448
+00:02:01.631 DEBUG auth: cache hit key=item:82891
+00:02:01.828 DEBUG api: pool size=16 active=2
+00:02:02.039 WARN  db: slow query 899ms (threshold 500ms)
+00:02:02.276 DEBUG db: pool size=16 active=2
+00:02:02.655 DEBUG db: pool size=16 active=12
+00:02:02.771 DEBUG worker: pool size=16 active=10
+00:02:02.921 INFO  auth: job 75751 completed in 134ms
+00:02:03.101 INFO  api: heartbeat ok
+00:02:03.114 INFO  worker: request GET /v1/items/57841 200 in 468ms
+00:02:03.338 DEBUG worker: cache hit key=item:85197
+00:02:03.483 INFO  db: request GET /v1/items/32820 200 in 85ms
+00:02:03.828 INFO  worker: heartbeat ok
+00:02:04.204 INFO  worker: heartbeat ok
+00:02:04.569 INFO  api: request GET /v1/items/27974 200 in 489ms
+00:02:04.641 WARN  worker: slow query 697ms (threshold 500ms)
+00:02:04.650 INFO  db: request GET /v1/items/15807 200 in 881ms
+00:02:05.010 DEBUG cache: cache hit key=item:9284
+00:02:05.060 INFO  api: heartbeat ok
+00:02:05.218 DEBUG cache: cache hit key=item:98718
+00:02:05.551 INFO  worker: heartbeat ok
+00:02:05.868 INFO  worker: heartbeat ok
+00:02:06.194 INFO  worker: heartbeat ok
+00:02:06.310 INFO  api: request GET /v1/items/18352 200 in 771ms
+00:02:06.616 INFO  cache: heartbeat ok
+00:02:06.692 DEBUG db: cache hit key=item:84492
+00:02:06.980 WARN  auth: slow query 623ms (threshold 500ms)
+00:02:07.338 INFO  db: request GET /v1/items/26929 200 in 531ms
+00:02:07.439 INFO  cache: heartbeat ok
+00:02:07.566 DEBUG cache: pool size=16 active=15
+00:02:07.897 WARN  api: slow query 13ms (threshold 500ms)
+00:02:08.064 DEBUG cache: cache hit key=item:74499
+00:02:08.348 INFO  worker: heartbeat ok
+00:02:08.361 WARN  api: slow query 269ms (threshold 500ms)
+00:02:08.386 INFO  cache: request GET /v1/items/66403 200 in 294ms
+00:02:08.783 DEBUG cache: pool size=16 active=2
+00:02:09.115 WARN  auth: slow query 157ms (threshold 500ms)
+00:02:09.162 INFO  api: job 67018 completed in 209ms
+00:02:09.441 INFO  cache: job 76866 completed in 650ms
+00:02:09.604 INFO  cache: heartbeat ok
+00:02:09.638 DEBUG api: cache hit key=item:56949
+00:02:09.956 WARN  api: slow query 683ms (threshold 500ms)
+00:02:10.022 INFO  worker: request GET /v1/items/91947 200 in 12ms
+00:02:10.281 INFO  auth: job 67794 completed in 802ms
+00:02:10.371 INFO  worker: job 98275 completed in 800ms
+00:02:10.751 INFO  api: request GET /v1/items/43911 200 in 827ms
+00:02:10.895 WARN  api: slow query 730ms (threshold 500ms)
+00:02:11.154 DEBUG auth: pool size=16 active=15
+00:02:11.449 DEBUG db: cache hit key=item:20619
+00:02:11.747 INFO  api: heartbeat ok
+00:02:11.753 INFO  api: request GET /v1/items/32054 200 in 48ms
+00:02:11.944 DEBUG worker: pool size=16 active=1
+00:02:12.232 INFO  cache: heartbeat ok
+00:02:12.450 INFO  db: heartbeat ok
+00:02:12.747 INFO  api: job 65804 completed in 690ms
+00:02:12.843 DEBUG auth: cache hit key=item:6020
+00:02:13.086 INFO  db: job 42900 completed in 89ms
+00:02:13.095 INFO  worker: job 38220 completed in 578ms
+00:02:13.478 WARN  worker: slow query 378ms (threshold 500ms)
+00:02:13.878 DEBUG auth: cache hit key=item:99678
+00:02:13.960 INFO  cache: request GET /v1/items/3134 200 in 239ms
+00:02:14.290 INFO  api: heartbeat ok
+00:02:14.672 INFO  db: heartbeat ok
+00:02:14.798 DEBUG cache: pool size=16 active=8
+00:02:14.850 INFO  worker: request GET /v1/items/68126 200 in 423ms
+00:02:15.089 INFO  api: heartbeat ok
+00:02:15.162 INFO  cache: heartbeat ok
+00:02:15.389 INFO  worker: heartbeat ok
+00:02:15.555 DEBUG db: pool size=16 active=8
+00:02:15.679 INFO  worker: request GET /v1/items/17841 200 in 799ms
+00:02:15.763 INFO  worker: request GET /v1/items/58926 200 in 478ms
+00:02:15.976 INFO  auth: request GET /v1/items/46962 200 in 789ms
+00:02:16.212 INFO  cache: job 34736 completed in 873ms
+00:02:16.263 DEBUG db: cache hit key=item:92368
+00:02:16.378 INFO  worker: job 11956 completed in 729ms
+00:02:16.565 DEBUG auth: pool size=16 active=9
+00:02:16.703 DEBUG api: cache hit key=item:53005
+00:02:16.992 INFO  auth: heartbeat ok
+00:02:17.049 DEBUG api: cache hit key=item:1568
+00:02:17.120 DEBUG cache: cache hit key=item:48791
+00:02:17.423 WARN  db: slow query 23ms (threshold 500ms)
+00:02:17.529 INFO  cache: heartbeat ok
+00:02:17.596 INFO  cache: request GET /v1/items/6638 200 in 173ms
+00:02:17.971 DEBUG cache: pool size=16 active=13
+00:02:18.064 INFO  worker: job 24531 completed in 282ms
+00:02:18.297 DEBUG api: cache hit key=item:80493
+00:02:18.633 INFO  cache: job 54001 completed in 564ms
+00:02:18.669 INFO  db: request GET /v1/items/50203 200 in 141ms
+00:02:18.776 INFO  auth: heartbeat ok
+00:02:18.976 INFO  db: heartbeat ok
+00:02:19.157 WARN  auth: slow query 398ms (threshold 500ms)
+00:02:19.254 INFO  db: request GET /v1/items/78266 200 in 225ms
+00:02:19.402 INFO  cache: request GET /v1/items/69394 200 in 367ms
+00:02:19.488 INFO  worker: request GET /v1/items/86097 200 in 247ms
+00:02:19.766 INFO  api: heartbeat ok
+00:02:19.952 DEBUG worker: cache hit key=item:31006
+00:02:20.334 INFO  db: heartbeat ok
+00:02:20.629 WARN  worker: slow query 193ms (threshold 500ms)
+00:02:20.911 INFO  worker: job 64283 completed in 39ms
+00:02:20.944 DEBUG auth: cache hit key=item:28680
+00:02:21.193 INFO  db: request GET /v1/items/80496 200 in 207ms
+00:02:21.372 INFO  worker: heartbeat ok
+00:02:21.452 WARN  worker: slow query 867ms (threshold 500ms)
+00:02:21.643 INFO  db: request GET /v1/items/92346 200 in 679ms
+00:02:21.948 INFO  db: request GET /v1/items/39553 200 in 331ms
+00:02:22.033 INFO  cache: heartbeat ok
+00:02:22.127 INFO  auth: heartbeat ok
+00:02:22.246 INFO  auth: heartbeat ok
+00:02:22.626 INFO  db: heartbeat ok
+00:02:22.990 WARN  cache: slow query 34ms (threshold 500ms)
+00:02:23.303 INFO  auth: job 28954 completed in 655ms
+00:02:23.562 DEBUG db: cache hit key=item:97694
+00:02:23.744 INFO  worker: job 83387 completed in 91ms
+00:02:23.977 INFO  db: request GET /v1/items/27484 200 in 256ms
+00:02:24.161 INFO  api: job 94427 completed in 2ms
+00:02:24.363 DEBUG cache: pool size=16 active=15
+00:02:24.561 INFO  auth: job 49198 completed in 104ms
+00:02:24.861 INFO  worker: heartbeat ok
+00:02:24.883 INFO  api: job 41775 completed in 268ms
+00:02:24.925 INFO  worker: job 49213 completed in 165ms
+00:02:25.210 INFO  db: request GET /v1/items/77861 200 in 629ms
+00:02:25.575 INFO  cache: request GET /v1/items/85674 200 in 169ms
+00:02:25.660 INFO  api: request GET /v1/items/43398 200 in 211ms
+00:02:25.874 INFO  auth: heartbeat ok
+00:02:26.217 INFO  db: job 31136 completed in 99ms
+00:02:26.423 WARN  auth: slow query 158ms (threshold 500ms)
+00:02:26.612 INFO  cache: request GET /v1/items/11486 200 in 302ms
+00:02:26.719 INFO  api: request GET /v1/items/27126 200 in 175ms
+00:02:26.765 DEBUG api: pool size=16 active=12
+00:02:27.011 DEBUG db: pool size=16 active=12
+00:02:27.110 INFO  cache: job 48419 completed in 192ms
+00:02:27.137 INFO  cache: job 60957 completed in 270ms
+00:02:27.279 WARN  api: slow query 771ms (threshold 500ms)
+00:02:27.327 INFO  db: heartbeat ok
+00:02:27.615 INFO  cache: request GET /v1/items/68496 200 in 429ms
+00:02:27.913 DEBUG cache: cache hit key=item:39172
+00:02:28.283 INFO  auth: request GET /v1/items/74871 200 in 530ms
+00:02:28.349 DEBUG worker: pool size=16 active=6
+00:02:28.418 INFO  cache: request GET /v1/items/10272 200 in 700ms
+00:02:28.526 INFO  worker: heartbeat ok
+00:02:28.903 INFO  api: request GET /v1/items/50869 200 in 570ms
+00:02:29.190 INFO  db: job 68117 completed in 470ms
+00:02:29.553 WARN  auth: slow query 801ms (threshold 500ms)
+00:02:29.615 DEBUG worker: pool size=16 active=3
+00:02:29.674 WARN  api: slow query 889ms (threshold 500ms)
+00:02:29.889 INFO  cache: job 85825 completed in 498ms
+00:02:29.913 DEBUG db: cache hit key=item:52819
+00:02:29.937 DEBUG db: pool size=16 active=1
+00:02:30.323 DEBUG db: pool size=16 active=10
+00:02:30.483 INFO  db: job 64438 completed in 879ms
+00:02:30.604 DEBUG db: cache hit key=item:97482
+00:02:30.746 INFO  cache: heartbeat ok
+00:02:30.847 DEBUG worker: pool size=16 active=15
+00:02:31.240 WARN  db: slow query 528ms (threshold 500ms)
+00:02:31.278 INFO  auth: job 52873 completed in 139ms
+00:02:31.574 INFO  worker: request GET /v1/items/25266 200 in 897ms
+00:02:31.608 DEBUG api: cache hit key=item:59828
+00:02:31.973 DEBUG db: cache hit key=item:48281
+00:02:32.236 DEBUG api: pool size=16 active=7
+00:02:32.431 DEBUG auth: pool size=16 active=15
+00:02:32.736 WARN  db: slow query 168ms (threshold 500ms)
+00:02:33.124 INFO  api: heartbeat ok
+00:02:33.154 DEBUG auth: cache hit key=item:28092
+00:02:33.490 DEBUG worker: cache hit key=item:35270
+00:02:33.757 INFO  api: request GET /v1/items/62141 200 in 136ms
+00:02:34.069 INFO  worker: request GET /v1/items/33082 200 in 623ms
+00:02:34.438 INFO  db: heartbeat ok
+00:02:34.678 INFO  worker: job 61172 completed in 310ms
+00:02:35.002 DEBUG auth: pool size=16 active=16
+00:02:35.346 INFO  auth: job 84849 completed in 609ms
+00:02:35.503 INFO  api: heartbeat ok
+00:02:35.649 INFO  db: heartbeat ok
+00:02:35.750 DEBUG auth: cache hit key=item:31497
+00:02:36.093 INFO  worker: job 94541 completed in 27ms
+00:02:36.249 INFO  cache: job 53032 completed in 398ms
+00:02:36.552 INFO  auth: heartbeat ok
+00:02:36.908 WARN  cache: slow query 368ms (threshold 500ms)
+00:02:37.066 DEBUG auth: cache hit key=item:23742
+00:02:37.312 DEBUG db: cache hit key=item:95052
+00:02:37.665 INFO  api: job 29132 completed in 364ms
+00:02:38.051 INFO  cache: job 43427 completed in 381ms
+00:02:38.355 INFO  cache: job 15438 completed in 482ms
+00:02:38.684 WARN  auth: slow query 73ms (threshold 500ms)
+00:02:38.788 WARN  api: slow query 391ms (threshold 500ms)
+00:02:38.945 DEBUG api: pool size=16 active=6
+00:02:39.125 DEBUG auth: pool size=16 active=10
+00:02:39.496 DEBUG api: cache hit key=item:63909
+00:02:39.661 INFO  api: heartbeat ok
+00:02:39.773 DEBUG auth: cache hit key=item:20767
+00:02:39.844 WARN  cache: slow query 440ms (threshold 500ms)
+00:02:40.068 DEBUG cache: pool size=16 active=6
+00:02:40.447 INFO  api: job 42234 completed in 776ms
+00:02:40.549 INFO  api: request GET /v1/items/82142 200 in 752ms
+00:02:40.669 INFO  db: heartbeat ok
+00:02:40.870 WARN  auth: slow query 172ms (threshold 500ms)
+00:02:40.898 INFO  db: job 59760 completed in 746ms
+00:02:41.208 WARN  db: slow query 704ms (threshold 500ms)
+00:02:41.388 DEBUG db: pool size=16 active=5
+00:02:41.599 INFO  worker: request GET /v1/items/29403 200 in 745ms
+00:02:41.712 INFO  api: heartbeat ok
+00:02:41.780 INFO  api: job 49178 completed in 898ms
+00:02:42.179 WARN  auth: slow query 609ms (threshold 500ms)
+00:02:42.522 INFO  api: request GET /v1/items/6323 200 in 707ms
+00:02:42.740 DEBUG cache: pool size=16 active=8
+00:02:42.987 INFO  worker: heartbeat ok
+00:02:43.146 DEBUG api: pool size=16 active=8
+00:02:43.469 WARN  worker: slow query 851ms (threshold 500ms)
+00:02:43.735 INFO  auth: heartbeat ok
+00:02:43.794 DEBUG worker: pool size=16 active=8
+00:02:44.066 DEBUG db: cache hit key=item:92201
+00:02:44.153 INFO  auth: request GET /v1/items/65059 200 in 213ms
+00:02:44.327 DEBUG api: cache hit key=item:1672
+00:02:44.388 WARN  cache: slow query 93ms (threshold 500ms)
+00:02:44.431 INFO  api: heartbeat ok
+00:02:44.669 INFO  db: job 60854 completed in 52ms
+00:02:44.763 INFO  db: request GET /v1/items/47215 200 in 821ms
+00:02:44.986 INFO  api: heartbeat ok
+00:02:44.995 DEBUG worker: cache hit key=item:43079
+00:02:45.318 INFO  api: job 48841 completed in 835ms
+00:02:45.416 INFO  cache: request GET /v1/items/52462 200 in 468ms
+00:02:45.618 INFO  cache: heartbeat ok
+00:02:45.680 DEBUG api: cache hit key=item:20893
+00:02:45.987 DEBUG auth: pool size=16 active=5
+00:02:46.304 DEBUG db: pool size=16 active=4
+00:02:46.556 DEBUG api: pool size=16 active=1
+00:02:46.593 INFO  db: job 1621 completed in 722ms
+00:02:46.990 INFO  auth: heartbeat ok
+00:02:47.337 INFO  auth: job 68565 completed in 705ms
+00:02:47.563 INFO  worker: heartbeat ok
+00:02:47.644 WARN  auth: slow query 12ms (threshold 500ms)
+00:02:47.907 DEBUG cache: pool size=16 active=15
+00:02:48.076 DEBUG db: cache hit key=item:36459
+00:02:48.195 WARN  cache: slow query 837ms (threshold 500ms)
+00:02:48.240 DEBUG cache: pool size=16 active=2
+00:02:48.500 DEBUG db: pool size=16 active=0
+00:02:48.557 DEBUG cache: pool size=16 active=0
+00:02:48.608 WARN  auth: slow query 312ms (threshold 500ms)
+00:02:48.900 DEBUG cache: cache hit key=item:44677
+00:02:49.019 DEBUG db: pool size=16 active=15
+00:02:49.390 INFO  db: heartbeat ok
+00:02:49.444 INFO  worker: heartbeat ok
+00:02:49.773 INFO  auth: job 68418 completed in 383ms
+00:02:49.801 DEBUG cache: cache hit key=item:18409
+00:02:49.860 INFO  auth: job 25680 completed in 193ms
+00:02:50.066 DEBUG cache: cache hit key=item:24980
+00:02:50.126 DEBUG api: pool size=16 active=3
+00:02:50.526 DEBUG cache: pool size=16 active=16
+00:02:50.599 DEBUG api: pool size=16 active=1
+00:02:50.887 DEBUG auth: pool size=16 active=5
+00:02:51.246 WARN  worker: slow query 835ms (threshold 500ms)
+00:02:51.304 DEBUG auth: pool size=16 active=16
+00:02:51.505 DEBUG auth: pool size=16 active=7
+00:02:51.650 DEBUG db: pool size=16 active=4
+00:02:51.725 DEBUG auth: pool size=16 active=16
+00:02:51.883 INFO  auth: heartbeat ok
+00:02:51.990 DEBUG auth: cache hit key=item:93636
+00:02:52.339 DEBUG worker: cache hit key=item:66047
+00:02:52.707 INFO  db: request GET /v1/items/73700 200 in 492ms
+00:02:53.057 INFO  auth: heartbeat ok
+00:02:53.068 WARN  api: slow query 391ms (threshold 500ms)
+00:02:53.100 INFO  api: heartbeat ok
+00:02:53.251 INFO  db: heartbeat ok
+00:02:53.609 INFO  worker: job 98776 completed in 555ms
+00:02:53.797 DEBUG api: pool size=16 active=7
+00:02:54.182 INFO  auth: heartbeat ok
+00:02:54.543 INFO  api: job 50015 completed in 397ms
+00:02:54.898 INFO  auth: job 7052 completed in 14ms
+00:02:55.006 WARN  cache: slow query 649ms (threshold 500ms)
+00:02:55.397 WARN  auth: slow query 618ms (threshold 500ms)
+00:02:55.773 DEBUG db: cache hit key=item:58828
+00:02:55.873 DEBUG auth: cache hit key=item:15644
+00:02:56.097 INFO  auth: job 34635 completed in 134ms
+00:02:56.401 INFO  api: job 43328 completed in 478ms
+00:02:56.426 DEBUG db: cache hit key=item:78235
+00:02:56.682 WARN  auth: slow query 75ms (threshold 500ms)
+00:02:56.956 DEBUG worker: cache hit key=item:68237
+00:02:57.042 DEBUG auth: pool size=16 active=2
+00:02:57.225 DEBUG worker: cache hit key=item:86945
+00:02:57.414 INFO  worker: job 98653 completed in 634ms
+00:02:57.662 WARN  api: slow query 685ms (threshold 500ms)
+00:02:57.895 DEBUG auth: cache hit key=item:81413
+00:02:58.249 INFO  cache: job 14861 completed in 396ms
+00:02:58.530 INFO  db: heartbeat ok
+00:02:58.798 WARN  cache: slow query 45ms (threshold 500ms)
+00:02:59.136 DEBUG db: cache hit key=item:67358
+00:02:59.226 WARN  auth: slow query 642ms (threshold 500ms)
+00:02:59.338 INFO  worker: heartbeat ok
+00:02:59.448 WARN  cache: slow query 837ms (threshold 500ms)
+00:02:59.835 INFO  worker: heartbeat ok
+00:02:59.859 INFO  api: request GET /v1/items/7114 200 in 183ms
+00:03:00.149 INFO  auth: request GET /v1/items/29838 200 in 265ms
+00:03:00.352 DEBUG cache: pool size=16 active=0
+00:03:00.556 INFO  api: heartbeat ok
+00:03:00.948 INFO  auth: heartbeat ok
+00:03:01.136 WARN  api: slow query 806ms (threshold 500ms)
+00:03:01.451 INFO  db: request GET /v1/items/57368 200 in 391ms
+00:03:01.794 INFO  cache: request GET /v1/items/20490 200 in 547ms
+00:03:01.868 INFO  cache: heartbeat ok
+00:03:02.025 INFO  db: heartbeat ok
+00:03:02.093 INFO  api: request GET /v1/items/75068 200 in 611ms
+00:03:02.373 WARN  api: slow query 216ms (threshold 500ms)
+00:03:02.486 DEBUG auth: pool size=16 active=5
+00:03:02.604 WARN  db: slow query 118ms (threshold 500ms)
+00:03:02.952 WARN  api: slow query 563ms (threshold 500ms)
+00:03:03.287 WARN  api: slow query 688ms (threshold 500ms)
+00:03:03.420 INFO  worker: request GET /v1/items/95105 200 in 595ms
+00:03:03.594 INFO  worker: job 87989 completed in 672ms
+00:03:03.650 INFO  auth: job 9150 completed in 199ms
+00:03:03.903 DEBUG db: pool size=16 active=9
+00:03:04.263 WARN  worker: slow query 581ms (threshold 500ms)
+00:03:04.429 DEBUG worker: pool size=16 active=7
+00:03:04.547 INFO  cache: heartbeat ok
+00:03:04.620 INFO  db: heartbeat ok
+00:03:04.808 INFO  cache: job 72309 completed in 112ms
+00:03:05.143 WARN  api: slow query 880ms (threshold 500ms)
+00:03:05.423 DEBUG db: cache hit key=item:96148
+00:03:05.800 INFO  api: request GET /v1/items/66477 200 in 647ms
+00:03:06.102 WARN  cache: slow query 218ms (threshold 500ms)
+00:03:06.389 INFO  auth: job 70737 completed in 484ms
+00:03:06.581 DEBUG worker: pool size=16 active=9
+00:03:06.654 DEBUG auth: pool size=16 active=12
+00:03:06.845 WARN  api: slow query 245ms (threshold 500ms)
+00:03:07.237 WARN  worker: slow query 164ms (threshold 500ms)
+00:03:07.531 WARN  worker: slow query 750ms (threshold 500ms)
+00:03:07.719 INFO  worker: request GET /v1/items/99808 200 in 500ms
+00:03:07.756 INFO  db: job 30674 completed in 44ms
+00:03:08.026 INFO  cache: job 61562 completed in 466ms
+00:03:08.051 INFO  db: heartbeat ok
+00:03:08.380 INFO  db: job 75843 completed in 558ms
+00:03:08.577 INFO  cache: heartbeat ok
+00:03:08.846 INFO  cache: job 29216 completed in 529ms
+00:03:09.031 INFO  cache: job 63192 completed in 619ms
+00:03:09.292 DEBUG cache: cache hit key=item:21707
+00:03:09.560 INFO  db: heartbeat ok
+00:03:09.645 INFO  auth: job 94019 completed in 837ms
+00:03:09.988 DEBUG cache: cache hit key=item:43284
+00:03:10.239 INFO  cache: heartbeat ok
+00:03:10.575 DEBUG api: pool size=16 active=4
+00:03:10.873 WARN  worker: slow query 645ms (threshold 500ms)
+00:03:10.898 WARN  worker: slow query 171ms (threshold 500ms)
+00:03:10.995 WARN  cache: slow query 578ms (threshold 500ms)
+00:03:11.368 INFO  db: heartbeat ok
+00:03:11.683 DEBUG cache: pool size=16 active=13
+00:03:11.995 DEBUG auth: cache hit key=item:23840
+00:03:12.135 DEBUG db: cache hit key=item:59438
+00:03:12.257 DEBUG cache: pool size=16 active=0
+00:03:12.365 WARN  auth: slow query 430ms (threshold 500ms)
+00:03:12.680 INFO  worker: request GET /v1/items/62374 200 in 630ms
+00:03:12.957 WARN  api: slow query 494ms (threshold 500ms)
+00:03:13.270 WARN  api: slow query 665ms (threshold 500ms)
+00:03:13.542 DEBUG db: pool size=16 active=16
+00:03:13.766 DEBUG cache: cache hit key=item:49970
+00:03:13.988 DEBUG db: cache hit key=item:62540
+00:03:14.035 INFO  auth: job 71268 completed in 419ms
+00:03:14.136 INFO  api: request GET /v1/items/75758 200 in 536ms
+00:03:14.407 INFO  cache: request GET /v1/items/85793 200 in 211ms
+00:03:14.621 INFO  api: job 20288 completed in 437ms
+00:03:14.759 WARN  cache: slow query 375ms (threshold 500ms)
+00:03:15.112 DEBUG worker: pool size=16 active=15
+00:03:15.208 INFO  auth: job 72734 completed in 496ms
+00:03:15.370 WARN  db: slow query 408ms (threshold 500ms)
+00:03:15.712 INFO  worker: request GET /v1/items/58537 200 in 802ms
+00:03:15.768 DEBUG auth: cache hit key=item:52503
+00:03:16.054 WARN  api: slow query 399ms (threshold 500ms)
+00:03:16.105 DEBUG cache: cache hit key=item:78676
+00:03:16.142 INFO  worker: job 48607 completed in 82ms
+00:03:16.517 DEBUG cache: pool size=16 active=16
+00:03:16.668 INFO  auth: heartbeat ok
+00:03:17.000 DEBUG cache: pool size=16 active=16
+00:03:17.151 DEBUG api: cache hit key=item:78580
+00:03:17.513 DEBUG auth: cache hit key=item:22215
+00:03:17.702 DEBUG api: cache hit key=item:20637
+00:03:17.911 INFO  cache: job 53144 completed in 601ms
+00:03:18.181 INFO  api: request GET /v1/items/11819 200 in 563ms
+00:03:18.557 WARN  auth: slow query 356ms (threshold 500ms)
+00:03:18.677 WARN  worker: slow query 414ms (threshold 500ms)
+00:03:18.815 DEBUG cache: cache hit key=item:66354
+00:03:19.077 INFO  db: job 15337 completed in 823ms
+00:03:19.213 WARN  auth: slow query 711ms (threshold 500ms)
+00:03:19.411 WARN  cache: slow query 776ms (threshold 500ms)
+00:03:19.650 INFO  cache: heartbeat ok
+00:03:19.901 INFO  db: request GET /v1/items/8855 200 in 392ms
+00:03:20.252 INFO  worker: heartbeat ok
+00:03:20.521 WARN  api: slow query 853ms (threshold 500ms)
+00:03:20.653 INFO  api: job 52289 completed in 690ms
+00:03:20.696 WARN  worker: slow query 322ms (threshold 500ms)
+00:03:20.812 WARN  db: slow query 765ms (threshold 500ms)
+00:03:21.072 INFO  worker: heartbeat ok
+00:03:21.212 DEBUG worker: cache hit key=item:26578
+00:03:21.533 INFO  worker: job 13984 completed in 123ms
+00:03:21.884 INFO  cache: heartbeat ok
+00:03:22.135 INFO  auth: job 41343 completed in 505ms
+00:03:22.391 DEBUG auth: cache hit key=item:36736
+00:03:22.780 WARN  worker: slow query 539ms (threshold 500ms)
+00:03:23.029 WARN  api: slow query 356ms (threshold 500ms)
+00:03:23.385 DEBUG cache: cache hit key=item:15777
+00:03:23.625 INFO  api: job 1550 completed in 691ms
+00:03:23.824 WARN  api: slow query 371ms (threshold 500ms)
+00:03:23.924 WARN  db: slow query 276ms (threshold 500ms)
+00:03:24.242 INFO  db: job 24106 completed in 511ms
+00:03:24.354 DEBUG db: pool size=16 active=12
+00:03:24.502 DEBUG worker: pool size=16 active=7
+00:03:24.558 INFO  db: heartbeat ok
+00:03:24.758 DEBUG worker: cache hit key=item:96803
+00:03:24.767 DEBUG cache: cache hit key=item:65484
+00:03:25.045 INFO  db: heartbeat ok
+00:03:25.337 WARN  api: slow query 102ms (threshold 500ms)
+00:03:25.372 DEBUG db: cache hit key=item:62461
+00:03:25.607 INFO  db: heartbeat ok
+00:03:25.898 WARN  db: slow query 21ms (threshold 500ms)
+00:03:25.965 INFO  auth: job 26078 completed in 591ms
+00:03:26.115 INFO  db: job 88237 completed in 523ms
+00:03:26.497 DEBUG api: pool size=16 active=9
+00:03:26.739 INFO  worker: heartbeat ok
+00:03:26.959 INFO  auth: heartbeat ok
+00:03:27.004 DEBUG db: cache hit key=item:29913
+00:03:27.343 INFO  db: job 79350 completed in 661ms
+00:03:27.486 DEBUG db: pool size=16 active=16
+00:03:27.721 DEBUG worker: pool size=16 active=0
+00:03:27.790 INFO  worker: heartbeat ok
+00:03:27.902 DEBUG cache: cache hit key=item:13502
+00:03:28.149 WARN  api: slow query 790ms (threshold 500ms)
+00:03:28.422 INFO  api: request GET /v1/items/34401 200 in 633ms
+00:03:28.470 INFO  cache: heartbeat ok
+00:03:28.852 INFO  cache: job 82115 completed in 130ms
+00:03:29.126 DEBUG api: cache hit key=item:4608
+00:03:29.297 DEBUG cache: pool size=16 active=14
+00:03:29.371 INFO  auth: heartbeat ok
+00:03:29.699 INFO  auth: heartbeat ok
+00:03:29.881 DEBUG auth: pool size=16 active=2
+00:03:30.112 INFO  db: job 54029 completed in 267ms
+00:03:30.272 INFO  api: request GET /v1/items/68593 200 in 835ms
+00:03:30.453 INFO  cache: job 70137 completed in 9ms
+00:03:30.844 DEBUG db: pool size=16 active=13
+00:03:30.998 WARN  worker: slow query 562ms (threshold 500ms)
+00:03:31.099 DEBUG auth: pool size=16 active=7
+00:03:31.187 INFO  cache: heartbeat ok
+00:03:31.232 DEBUG worker: pool size=16 active=8
+00:03:31.382 INFO  auth: heartbeat ok
+00:03:31.422 DEBUG worker: cache hit key=item:37958
+00:03:31.743 DEBUG db: pool size=16 active=15
+00:03:31.844 INFO  api: job 19943 completed in 51ms
+00:03:31.944 INFO  db: request GET /v1/items/35284 200 in 129ms
+00:03:32.321 INFO  worker: request GET /v1/items/11823 200 in 155ms
+00:03:32.578 DEBUG db: cache hit key=item:55083
+00:03:32.773 DEBUG api: pool size=16 active=4
+00:03:32.806 INFO  cache: job 9357 completed in 557ms
+00:03:32.903 DEBUG db: cache hit key=item:50015
+00:03:32.970 INFO  worker: heartbeat ok
+00:03:33.101 INFO  api: heartbeat ok
+00:03:33.372 INFO  worker: heartbeat ok
+00:03:33.542 DEBUG api: cache hit key=item:97613
+00:03:33.609 INFO  cache: job 83693 completed in 306ms
+00:03:33.798 INFO  worker: request GET /v1/items/14802 200 in 242ms
+00:03:33.969 INFO  worker: request GET /v1/items/36189 200 in 599ms
+00:03:34.176 DEBUG api: cache hit key=item:5505
+00:03:34.533 WARN  worker: slow query 790ms (threshold 500ms)
+00:03:34.665 DEBUG cache: cache hit key=item:11981
+00:03:35.058 INFO  api: heartbeat ok
+00:03:35.422 WARN  api: slow query 500ms (threshold 500ms)
+00:03:35.589 WARN  db: slow query 751ms (threshold 500ms)
+00:03:35.604 INFO  cache: heartbeat ok
+00:03:35.737 INFO  cache: request GET /v1/items/92619 200 in 449ms
+00:03:36.019 INFO  cache: heartbeat ok
+00:03:36.302 INFO  db: job 95998 completed in 480ms
+00:03:36.613 WARN  worker: slow query 544ms (threshold 500ms)
+00:03:36.848 INFO  db: job 70990 completed in 376ms
+00:03:36.853 INFO  auth: heartbeat ok
+00:03:36.867 WARN  db: slow query 245ms (threshold 500ms)
+00:03:37.241 INFO  auth: request GET /v1/items/50790 200 in 195ms
+00:03:37.595 DEBUG auth: pool size=16 active=9
+00:03:37.765 DEBUG db: pool size=16 active=16
+00:03:38.107 INFO  api: request GET /v1/items/17010 200 in 183ms
+00:03:38.215 INFO  cache: request GET /v1/items/25116 200 in 102ms
+00:03:38.512 INFO  cache: heartbeat ok
+00:03:38.836 INFO  auth: heartbeat ok
+00:03:38.954 WARN  api: slow query 214ms (threshold 500ms)
+00:03:38.999 DEBUG api: pool size=16 active=13
+00:03:39.192 INFO  api: heartbeat ok
+00:03:39.217 INFO  api: heartbeat ok
+00:03:39.487 INFO  api: request GET /v1/items/95050 200 in 237ms
+00:03:39.589 DEBUG auth: cache hit key=item:86099
+00:03:39.879 INFO  auth: heartbeat ok
+00:03:40.276 INFO  auth: heartbeat ok
+00:03:40.640 INFO  cache: heartbeat ok
+00:03:40.926 DEBUG auth: pool size=16 active=5
+00:03:41.204 WARN  cache: slow query 323ms (threshold 500ms)
+00:03:41.399 DEBUG cache: pool size=16 active=7
+00:03:41.692 WARN  worker: slow query 785ms (threshold 500ms)
+00:03:41.881 DEBUG cache: pool size=16 active=1
+00:03:42.031 WARN  api: slow query 139ms (threshold 500ms)
+00:03:42.039 INFO  worker: job 28158 completed in 877ms
+00:03:42.055 INFO  db: heartbeat ok
+00:03:42.108 INFO  cache: request GET /v1/items/46617 200 in 160ms
+00:03:42.248 INFO  auth: job 32750 completed in 239ms
+00:03:42.406 INFO  auth: request GET /v1/items/52403 200 in 583ms
+00:03:42.786 INFO  db: request GET /v1/items/63247 200 in 178ms
+00:03:43.144 INFO  auth: heartbeat ok
+00:03:43.168 INFO  auth: heartbeat ok
+00:03:43.567 INFO  db: job 56926 completed in 427ms
+00:03:43.966 DEBUG auth: cache hit key=item:1499
+00:03:43.998 INFO  auth: job 5398 completed in 327ms
+00:03:44.170 WARN  worker: slow query 52ms (threshold 500ms)
+00:03:44.403 WARN  auth: slow query 93ms (threshold 500ms)
+00:03:44.629 INFO  cache: job 19401 completed in 136ms
+00:03:44.676 DEBUG auth: pool size=16 active=12
+00:03:44.815 INFO  cache: request GET /v1/items/65775 200 in 445ms
+00:03:45.210 DEBUG cache: cache hit key=item:73309
+00:03:45.417 INFO  auth: heartbeat ok
+00:03:45.548 DEBUG api: cache hit key=item:34899
+00:03:45.718 INFO  auth: heartbeat ok
+00:03:45.939 INFO  db: job 24968 completed in 329ms
+00:03:46.248 INFO  api: heartbeat ok
+00:03:46.568 DEBUG auth: pool size=16 active=1
+00:03:46.692 DEBUG db: cache hit key=item:20447
+00:03:46.754 INFO  api: heartbeat ok
+00:03:46.906 INFO  db: request GET /v1/items/90938 200 in 824ms
+00:03:47.067 DEBUG cache: pool size=16 active=6
+00:03:47.450 WARN  worker: slow query 560ms (threshold 500ms)
+00:03:47.839 INFO  auth: job 63312 completed in 638ms
+00:03:48.199 INFO  api: heartbeat ok
+00:03:48.226 INFO  worker: job 7879 completed in 291ms
+00:03:48.587 WARN  db: slow query 477ms (threshold 500ms)
+00:03:48.626 DEBUG db: pool size=16 active=11
+00:03:48.686 INFO  db: request GET /v1/items/85120 200 in 396ms
+00:03:48.885 WARN  api: slow query 497ms (threshold 500ms)
+00:03:48.985 DEBUG auth: cache hit key=item:60030
+00:03:49.010 DEBUG auth: cache hit key=item:39968
+00:03:49.216 INFO  worker: heartbeat ok
+00:03:49.402 INFO  db: heartbeat ok
+00:03:49.438 INFO  db: heartbeat ok
+00:03:49.727 INFO  worker: job 19885 completed in 350ms
+00:03:50.068 DEBUG api: cache hit key=item:95669
+00:03:50.420 WARN  worker: slow query 247ms (threshold 500ms)
+00:03:50.643 INFO  auth: job 43161 completed in 460ms
+00:03:50.753 INFO  worker: heartbeat ok
+00:03:50.828 INFO  auth: job 17728 completed in 441ms
+00:03:51.168 WARN  worker: slow query 70ms (threshold 500ms)
+00:03:51.267 INFO  worker: job 95300 completed in 31ms
+00:03:51.483 DEBUG db: pool size=16 active=8
+00:03:51.565 DEBUG api: cache hit key=item:17242
+00:03:51.960 WARN  auth: slow query 621ms (threshold 500ms)
+00:03:52.270 DEBUG worker: cache hit key=item:90096
+00:03:52.315 INFO  cache: heartbeat ok
+00:03:52.684 INFO  db: heartbeat ok
+00:03:52.940 DEBUG worker: pool size=16 active=7
+00:03:52.961 DEBUG api: pool size=16 active=7
+00:03:53.346 INFO  worker: heartbeat ok
+00:03:53.441 DEBUG auth: pool size=16 active=10
+00:03:53.680 DEBUG cache: cache hit key=item:53067
+00:03:53.996 INFO  cache: heartbeat ok
+00:03:54.314 INFO  auth: heartbeat ok
+00:03:54.647 INFO  api: heartbeat ok
+00:03:54.885 INFO  worker: request GET /v1/items/67988 200 in 551ms
+00:03:55.266 INFO  auth: request GET /v1/items/50778 200 in 529ms
+00:03:55.368 INFO  cache: job 52172 completed in 312ms
+00:03:55.609 DEBUG cache: cache hit key=item:38591
+00:03:55.967 WARN  worker: slow query 850ms (threshold 500ms)
+00:03:56.018 INFO  auth: heartbeat ok
+00:03:56.224 DEBUG db: pool size=16 active=5
+00:03:56.461 WARN  worker: slow query 93ms (threshold 500ms)
+00:03:56.631 INFO  worker: heartbeat ok
+00:03:56.682 INFO  cache: request GET /v1/items/83110 200 in 372ms
+00:03:56.955 INFO  cache: heartbeat ok
+00:03:57.273 DEBUG cache: cache hit key=item:72135
+00:03:57.671 DEBUG db: cache hit key=item:74121
+00:03:57.759 DEBUG worker: cache hit key=item:93330
+00:03:57.921 INFO  cache: job 37852 completed in 642ms
+00:03:57.986 DEBUG worker: cache hit key=item:464
+00:03:57.997 DEBUG cache: pool size=16 active=0
+00:03:58.313 DEBUG worker: pool size=16 active=15
+00:03:58.550 DEBUG cache: pool size=16 active=0
+00:03:58.680 WARN  db: slow query 644ms (threshold 500ms)
+00:03:58.710 DEBUG worker: cache hit key=item:7218
+00:03:58.733 DEBUG api: cache hit key=item:87425
+00:03:58.907 INFO  api: request GET /v1/items/14273 200 in 427ms
+00:03:58.994 INFO  db: heartbeat ok
+00:03:59.232 INFO  auth: heartbeat ok
+00:03:59.630 INFO  db: job 48310 completed in 389ms
+00:04:00.023 DEBUG auth: pool size=16 active=15
+00:04:00.096 INFO  db: request GET /v1/items/43151 200 in 540ms
+00:04:00.369 DEBUG worker: cache hit key=item:80224
+00:04:00.666 INFO  auth: heartbeat ok
+00:04:00.889 WARN  db: slow query 539ms (threshold 500ms)
+00:04:00.960 WARN  auth: slow query 533ms (threshold 500ms)
+00:04:01.217 DEBUG auth: cache hit key=item:30504
+00:04:01.321 INFO  api: request GET /v1/items/3144 200 in 477ms
+00:04:01.703 DEBUG auth: cache hit key=item:54347
+00:04:01.878 INFO  auth: job 83559 completed in 218ms
+00:04:02.210 DEBUG db: cache hit key=item:33348
+00:04:02.372 INFO  auth: job 72089 completed in 332ms
+00:04:02.435 INFO  db: heartbeat ok
+00:04:02.529 DEBUG db: cache hit key=item:44295
+00:04:02.776 INFO  worker: request GET /v1/items/63111 200 in 160ms
+00:04:03.055 INFO  cache: job 54258 completed in 761ms
+00:04:03.326 INFO  auth: job 95023 completed in 695ms
+00:04:03.615 WARN  api: slow query 592ms (threshold 500ms)
+00:04:03.801 INFO  worker: request GET /v1/items/36761 200 in 861ms
+00:04:03.979 DEBUG auth: pool size=16 active=12
+00:04:04.079 WARN  api: slow query 316ms (threshold 500ms)
+00:04:04.447 INFO  db: request GET /v1/items/54247 200 in 89ms
+00:04:04.573 INFO  cache: job 39667 completed in 222ms
+00:04:04.732 DEBUG api: cache hit key=item:49050
+00:04:04.840 INFO  cache: request GET /v1/items/66322 200 in 26ms
+00:04:05.101 DEBUG worker: cache hit key=item:44580
+00:04:05.264 INFO  worker: job 12879 completed in 842ms
+00:04:05.615 DEBUG worker: cache hit key=item:94971
+00:04:05.818 INFO  auth: heartbeat ok
+00:04:05.845 INFO  auth: heartbeat ok
+00:04:05.873 INFO  auth: request GET /v1/items/86375 200 in 764ms
+00:04:05.889 WARN  db: slow query 215ms (threshold 500ms)
+00:04:05.996 DEBUG db: cache hit key=item:36262
+00:04:06.396 DEBUG api: pool size=16 active=5
+00:04:06.541 INFO  api: request GET /v1/items/81651 200 in 574ms
+00:04:06.598 DEBUG auth: cache hit key=item:45917
+00:04:06.741 DEBUG db: cache hit key=item:75247
+00:04:06.782 INFO  auth: job 44400 completed in 554ms
+00:04:06.812 DEBUG api: cache hit key=item:61701
+00:04:06.871 DEBUG api: pool size=16 active=12
+00:04:06.967 INFO  auth: heartbeat ok
+00:04:07.287 INFO  db: job 43560 completed in 838ms
+00:04:07.657 INFO  auth: heartbeat ok
+00:04:07.952 DEBUG api: cache hit key=item:91567
+00:04:08.190 INFO  cache: job 61676 completed in 238ms
+00:04:08.268 WARN  db: slow query 402ms (threshold 500ms)
+00:04:08.631 INFO  db: heartbeat ok
+00:04:08.651 INFO  cache: request GET /v1/items/14797 200 in 360ms
+00:04:08.892 DEBUG db: cache hit key=item:45694
+00:04:09.157 INFO  cache: request GET /v1/items/93622 200 in 816ms
+00:04:09.328 WARN  api: slow query 546ms (threshold 500ms)
+00:04:09.538 WARN  cache: slow query 636ms (threshold 500ms)
+00:04:09.823 DEBUG cache: cache hit key=item:50308
+00:04:09.934 INFO  auth: heartbeat ok
+00:04:10.229 INFO  auth: job 90982 completed in 242ms
+00:04:10.573 INFO  api: heartbeat ok
+00:04:10.636 WARN  auth: slow query 334ms (threshold 500ms)
+00:04:10.868 DEBUG db: cache hit key=item:53189
+00:04:11.223 WARN  cache: slow query 507ms (threshold 500ms)
+00:04:11.274 DEBUG worker: cache hit key=item:76123
+00:04:11.666 DEBUG worker: cache hit key=item:59373
+00:04:11.870 WARN  auth: slow query 201ms (threshold 500ms)
+00:04:12.223 INFO  db: job 74748 completed in 814ms
+00:04:12.450 INFO  db: heartbeat ok
+00:04:12.768 WARN  cache: slow query 873ms (threshold 500ms)
+00:04:12.804 INFO  auth: job 6964 completed in 1ms
+00:04:12.865 INFO  api: job 30834 completed in 443ms
+00:04:13.190 INFO  cache: job 53220 completed in 391ms
+00:04:13.474 DEBUG worker: cache hit key=item:62243
+00:04:13.763 DEBUG db: pool size=16 active=9
+00:04:14.111 DEBUG worker: cache hit key=item:1521
+00:04:14.189 INFO  cache: heartbeat ok
+00:04:14.237 DEBUG cache: cache hit key=item:59773
+00:04:14.561 DEBUG cache: cache hit key=item:66771
+00:04:14.762 INFO  worker: job 24353 completed in 435ms
+00:04:15.062 DEBUG worker: pool size=16 active=8
+00:04:15.277 WARN  auth: slow query 35ms (threshold 500ms)
+00:04:15.572 DEBUG db: pool size=16 active=15
+00:04:15.930 INFO  worker: request GET /v1/items/95707 200 in 749ms
+00:04:16.319 INFO  cache: job 67758 completed in 81ms
+00:04:16.636 INFO  worker: request GET /v1/items/61926 200 in 646ms
+00:04:16.991 INFO  auth: heartbeat ok
+00:04:17.171 WARN  api: slow query 465ms (threshold 500ms)
+00:04:17.416 WARN  db: slow query 362ms (threshold 500ms)
+00:04:17.569 DEBUG api: cache hit key=item:91102
+00:04:17.946 WARN  db: slow query 645ms (threshold 500ms)
+00:04:18.247 DEBUG auth: cache hit key=item:6766
+00:04:18.629 WARN  api: slow query 497ms (threshold 500ms)
+00:04:18.698 WARN  api: slow query 259ms (threshold 500ms)
+00:04:19.018 INFO  db: job 33680 completed in 15ms
+00:04:19.332 DEBUG auth: cache hit key=item:96858
+00:04:19.526 DEBUG db: cache hit key=item:91852
+00:04:19.623 WARN  api: slow query 87ms (threshold 500ms)
+00:04:19.932 DEBUG cache: cache hit key=item:98666
+00:04:20.058 INFO  cache: heartbeat ok
+00:04:20.170 WARN  db: slow query 658ms (threshold 500ms)
+00:04:20.561 INFO  api: request GET /v1/items/21968 200 in 476ms
+00:04:20.809 INFO  cache: job 97800 completed in 771ms
+00:04:21.008 INFO  cache: heartbeat ok
+00:04:21.284 DEBUG api: pool size=16 active=14
+00:04:21.484 INFO  db: heartbeat ok
+00:04:21.538 WARN  db: slow query 626ms (threshold 500ms)
+00:04:21.714 INFO  db: job 12882 completed in 262ms
+00:04:21.955 INFO  worker: heartbeat ok
+00:04:22.226 INFO  worker: job 41061 completed in 561ms
+00:04:22.575 INFO  api: request GET /v1/items/1568 200 in 422ms
+00:04:22.848 INFO  cache: request GET /v1/items/46074 200 in 225ms
+00:04:22.981 DEBUG api: cache hit key=item:3107
+00:04:23.015 WARN  worker: slow query 654ms (threshold 500ms)
+00:04:23.382 INFO  api: request GET /v1/items/79258 200 in 134ms
+00:04:23.723 INFO  auth: heartbeat ok
+00:04:23.857 INFO  cache: job 86571 completed in 78ms
+00:04:24.003 DEBUG db: pool size=16 active=2
+00:04:24.149 INFO  cache: request GET /v1/items/50934 200 in 341ms
+00:04:24.286 INFO  worker: job 57748 completed in 72ms
+00:04:24.393 WARN  cache: slow query 661ms (threshold 500ms)
+00:04:24.453 DEBUG auth: cache hit key=item:56526
+00:04:24.684 INFO  db: heartbeat ok
+00:04:24.725 WARN  db: slow query 20ms (threshold 500ms)
+00:04:24.806 INFO  api: heartbeat ok
+00:04:24.947 DEBUG db: cache hit key=item:51293
+00:04:25.215 INFO  cache: heartbeat ok
+00:04:25.592 INFO  auth: request GET /v1/items/29603 200 in 4ms
+00:04:25.949 DEBUG api: pool size=16 active=11
+00:04:26.124 INFO  db: heartbeat ok
+00:04:26.316 WARN  db: slow query 862ms (threshold 500ms)
+00:04:26.710 INFO  worker: job 23150 completed in 568ms
+00:04:26.911 INFO  worker: heartbeat ok
+00:04:26.970 INFO  db: heartbeat ok
+00:04:27.351 DEBUG worker: cache hit key=item:4680
+00:04:27.724 WARN  worker: slow query 399ms (threshold 500ms)
+00:04:28.005 INFO  db: heartbeat ok
+00:04:28.018 INFO  db: request GET /v1/items/7348 200 in 346ms
+00:04:28.230 INFO  worker: request GET /v1/items/85702 200 in 684ms
+00:04:28.469 INFO  auth: heartbeat ok
+00:04:28.510 INFO  worker: request GET /v1/items/64081 200 in 670ms
+00:04:28.756 WARN  api: slow query 719ms (threshold 500ms)
+00:04:28.768 DEBUG api: cache hit key=item:40284
+00:04:29.006 WARN  worker: slow query 66ms (threshold 500ms)
+00:04:29.069 DEBUG auth: pool size=16 active=2
+00:04:29.177 DEBUG db: pool size=16 active=12
+00:04:29.348 INFO  auth: request GET /v1/items/71551 200 in 141ms
+00:04:29.462 INFO  auth: request GET /v1/items/22735 200 in 344ms
+00:04:29.528 INFO  worker: job 99294 completed in 426ms
+00:04:29.889 INFO  auth: job 21628 completed in 450ms
+00:04:30.191 INFO  worker: request GET /v1/items/13103 200 in 811ms
+00:04:30.276 INFO  cache: request GET /v1/items/10581 200 in 7ms
+00:04:30.372 INFO  auth: request GET /v1/items/37190 200 in 427ms
+00:04:30.731 DEBUG worker: cache hit key=item:18755
+00:04:31.003 DEBUG cache: pool size=16 active=1
+00:04:31.313 DEBUG cache: cache hit key=item:80223
+00:04:31.496 DEBUG api: pool size=16 active=6
+00:04:31.561 WARN  api: slow query 371ms (threshold 500ms)
+00:04:31.678 DEBUG worker: pool size=16 active=6
+00:04:31.740 DEBUG cache: cache hit key=item:65211
+00:04:32.088 INFO  api: request GET /v1/items/84524 200 in 373ms
+00:04:32.200 DEBUG db: pool size=16 active=14
+00:04:32.227 INFO  api: request GET /v1/items/70433 200 in 181ms
+00:04:32.246 DEBUG auth: pool size=16 active=7
+00:04:32.620 DEBUG auth: pool size=16 active=13
+00:04:32.726 INFO  db: heartbeat ok
+00:04:32.897 DEBUG api: cache hit key=item:31080
+00:04:33.004 DEBUG worker: pool size=16 active=15
+00:04:33.036 DEBUG worker: pool size=16 active=14
+00:04:33.132 DEBUG db: pool size=16 active=6
+00:04:33.460 INFO  db: job 26505 completed in 344ms
+00:04:33.481 INFO  auth: heartbeat ok
+00:04:33.542 DEBUG cache: pool size=16 active=10
+00:04:33.659 INFO  auth: job 20551 completed in 809ms
+00:04:33.959 WARN  worker: slow query 422ms (threshold 500ms)
+00:04:34.214 DEBUG auth: cache hit key=item:62062
+00:04:34.361 INFO  cache: request GET /v1/items/96493 200 in 894ms
+00:04:34.492 INFO  cache: job 75952 completed in 228ms
+00:04:34.790 INFO  cache: request GET /v1/items/5797 200 in 42ms
+00:04:35.170 WARN  api: slow query 544ms (threshold 500ms)
+00:04:35.420 INFO  api: heartbeat ok
+00:04:35.467 WARN  api: slow query 750ms (threshold 500ms)
+00:04:35.583 DEBUG db: cache hit key=item:38770
+00:04:35.596 DEBUG db: pool size=16 active=14
+00:04:35.893 INFO  auth: heartbeat ok
+00:04:36.293 DEBUG cache: cache hit key=item:24242
+00:04:36.618 DEBUG api: pool size=16 active=12
+00:04:36.976 INFO  auth: job 4288 completed in 304ms
+00:04:37.366 INFO  auth: job 71099 completed in 590ms
+00:04:37.721 INFO  auth: request GET /v1/items/44001 200 in 754ms
+00:04:37.989 INFO  db: heartbeat ok
+00:04:38.181 DEBUG auth: pool size=16 active=11
+00:04:38.275 INFO  auth: heartbeat ok
+00:04:38.350 INFO  worker: job 70731 completed in 117ms
+00:04:38.732 WARN  worker: slow query 763ms (threshold 500ms)
+00:04:38.901 INFO  db: job 66004 completed in 697ms
+00:04:39.047 INFO  api: request GET /v1/items/48866 200 in 354ms
+00:04:39.300 WARN  auth: slow query 482ms (threshold 500ms)
+00:04:39.536 WARN  db: slow query 710ms (threshold 500ms)
+00:04:39.637 DEBUG api: pool size=16 active=5
+00:04:39.789 INFO  api: request GET /v1/items/21597 200 in 283ms
+00:04:40.150 DEBUG cache: cache hit key=item:19727
+00:04:40.421 INFO  api: heartbeat ok
+00:04:40.668 INFO  cache: job 58178 completed in 756ms
+00:04:40.822 DEBUG api: cache hit key=item:2889
+00:04:41.093 INFO  db: heartbeat ok
+00:04:41.433 INFO  db: heartbeat ok
+00:04:41.718 DEBUG cache: pool size=16 active=4
+00:04:41.879 DEBUG db: cache hit key=item:29725
+00:04:42.031 INFO  worker: request GET /v1/items/46285 200 in 292ms
+00:04:42.121 WARN  worker: slow query 549ms (threshold 500ms)
+00:04:42.219 DEBUG worker: cache hit key=item:21136
+00:04:42.245 INFO  auth: job 16578 completed in 452ms
+00:04:42.439 DEBUG worker: cache hit key=item:73727
+00:04:42.784 INFO  db: job 19392 completed in 382ms
+00:04:43.065 DEBUG auth: cache hit key=item:39527
+00:04:43.277 DEBUG worker: pool size=16 active=4
+00:04:43.284 INFO  auth: heartbeat ok
+00:04:43.531 INFO  auth: job 87411 completed in 151ms
+00:04:43.709 INFO  api: heartbeat ok
+00:04:43.785 INFO  auth: heartbeat ok
+00:04:43.995 WARN  worker: slow query 366ms (threshold 500ms)
+00:04:44.167 INFO  auth: request GET /v1/items/84059 200 in 200ms
+00:04:44.285 INFO  worker: job 2956 completed in 86ms
+00:04:44.636 INFO  api: heartbeat ok
+00:04:44.892 INFO  auth: job 79309 completed in 524ms
+00:04:45.238 INFO  cache: job 19392 completed in 734ms
+00:04:45.432 DEBUG db: pool size=16 active=11
+00:04:45.616 INFO  cache: job 73536 completed in 90ms
+00:04:45.993 DEBUG cache: pool size=16 active=5
+00:04:46.370 DEBUG cache: pool size=16 active=2
+00:04:46.448 DEBUG db: cache hit key=item:62209
+00:04:46.624 INFO  auth: request GET /v1/items/99106 200 in 385ms
+00:04:46.632 DEBUG db: pool size=16 active=14
+00:04:47.000 WARN  worker: slow query 191ms (threshold 500ms)
+00:04:47.153 WARN  cache: slow query 843ms (threshold 500ms)
+00:04:47.457 INFO  cache: job 73307 completed in 758ms
+00:04:47.576 INFO  api: request GET /v1/items/20189 200 in 269ms
+00:04:47.908 INFO  cache: heartbeat ok
+00:04:48.126 DEBUG cache: cache hit key=item:90157
+00:04:48.145 INFO  db: request GET /v1/items/64626 200 in 69ms
+00:04:48.447 DEBUG auth: pool size=16 active=8
+00:04:48.773 INFO  cache: heartbeat ok
+00:04:48.969 WARN  auth: slow query 866ms (threshold 500ms)
+00:04:49.057 WARN  api: slow query 328ms (threshold 500ms)
+00:04:49.416 DEBUG db: cache hit key=item:21406
+00:04:49.605 DEBUG db: pool size=16 active=9
+00:04:49.881 INFO  api: heartbeat ok
+00:04:50.277 INFO  auth: request GET /v1/items/98649 200 in 172ms
+00:04:50.443 INFO  db: heartbeat ok
+00:04:50.497 WARN  auth: slow query 844ms (threshold 500ms)
+00:04:50.508 DEBUG auth: cache hit key=item:36886
+00:04:50.723 INFO  worker: job 13425 completed in 224ms
+00:04:50.985 DEBUG worker: cache hit key=item:73225
+00:04:51.262 INFO  auth: heartbeat ok
+00:04:51.480 DEBUG api: pool size=16 active=4
+00:04:51.493 DEBUG db: pool size=16 active=11
+00:04:51.569 DEBUG auth: pool size=16 active=10
+00:04:51.662 INFO  db: heartbeat ok
+00:04:51.780 DEBUG worker: cache hit key=item:90184
+00:04:51.849 DEBUG worker: cache hit key=item:10303
+00:04:51.893 INFO  cache: request GET /v1/items/99266 200 in 442ms
+00:04:51.998 INFO  api: request GET /v1/items/86480 200 in 526ms
+00:04:52.243 INFO  db: request GET /v1/items/5673 200 in 68ms
+00:04:52.589 INFO  api: request GET /v1/items/16226 200 in 617ms
+00:04:52.894 DEBUG worker: cache hit key=item:87897
+00:04:52.945 DEBUG db: cache hit key=item:75990
+00:04:53.032 WARN  auth: slow query 518ms (threshold 500ms)
+00:04:53.087 WARN  api: slow query 223ms (threshold 500ms)
+00:04:53.236 DEBUG auth: cache hit key=item:568
+00:04:53.350 WARN  cache: slow query 715ms (threshold 500ms)
+00:04:53.580 INFO  api: heartbeat ok
+00:04:53.779 DEBUG worker: pool size=16 active=13
+00:04:53.841 INFO  api: job 61067 completed in 113ms
+00:04:53.915 DEBUG db: pool size=16 active=1
+00:04:53.962 INFO  cache: job 15168 completed in 395ms
+00:04:54.200 WARN  db: slow query 862ms (threshold 500ms)
+00:04:54.320 WARN  cache: slow query 876ms (threshold 500ms)
+00:04:54.421 INFO  cache: request GET /v1/items/89016 200 in 377ms
+00:04:54.432 INFO  cache: heartbeat ok
+00:04:54.661 WARN  api: slow query 147ms (threshold 500ms)
+00:04:54.871 INFO  auth: heartbeat ok
+00:04:54.909 INFO  worker: job 44386 completed in 206ms
+00:04:54.976 DEBUG cache: cache hit key=item:95054
+00:04:55.372 INFO  auth: heartbeat ok
+00:04:55.559 DEBUG auth: pool size=16 active=16
+00:04:55.706 DEBUG cache: cache hit key=item:14161
+00:04:55.961 DEBUG worker: pool size=16 active=0
+00:04:56.016 INFO  api: heartbeat ok
+00:04:56.112 DEBUG auth: pool size=16 active=4
+00:04:56.272 WARN  auth: slow query 779ms (threshold 500ms)
+00:04:56.615 WARN  cache: slow query 207ms (threshold 500ms)
+00:04:56.958 DEBUG cache: pool size=16 active=10
+00:04:57.239 WARN  api: slow query 441ms (threshold 500ms)
+00:04:57.440 DEBUG db: pool size=16 active=14
+00:04:57.463 INFO  worker: request GET /v1/items/72964 200 in 676ms
+00:04:57.829 DEBUG cache: cache hit key=item:56451
+00:04:58.200 DEBUG cache: pool size=16 active=15
+00:04:58.542 WARN  auth: slow query 482ms (threshold 500ms)
+00:04:58.834 DEBUG auth: cache hit key=item:7306
+00:04:59.092 WARN  cache: slow query 693ms (threshold 500ms)
+00:04:59.489 INFO  db: job 8051 completed in 29ms
+00:04:59.559 INFO  db: job 97263 completed in 598ms
+00:04:59.955 INFO  db: heartbeat ok
+00:05:00.136 INFO  cache: job 46042 completed in 58ms
+00:05:00.267 DEBUG db: cache hit key=item:77665
+00:05:00.428 INFO  db: request GET /v1/items/22254 200 in 21ms
+00:05:00.452 DEBUG cache: pool size=16 active=13
+00:05:00.593 INFO  cache: request GET /v1/items/77069 200 in 23ms
+00:05:00.791 WARN  cache: slow query 587ms (threshold 500ms)
+00:05:01.046 INFO  worker: request GET /v1/items/44036 200 in 509ms
+00:05:01.442 INFO  db: heartbeat ok
+00:05:01.633 DEBUG worker: pool size=16 active=2
+00:05:01.912 DEBUG db: cache hit key=item:34755
+00:05:02.210 DEBUG worker: pool size=16 active=2
+00:05:02.582 WARN  api: slow query 345ms (threshold 500ms)
+00:05:02.621 WARN  auth: slow query 438ms (threshold 500ms)
+00:05:02.803 INFO  db: request GET /v1/items/66145 200 in 824ms
+00:05:03.029 INFO  auth: heartbeat ok
+00:05:03.239 INFO  auth: job 67551 completed in 465ms
+00:05:03.253 INFO  auth: heartbeat ok
+00:05:03.367 INFO  cache: heartbeat ok
+00:05:03.661 INFO  api: heartbeat ok
+00:05:03.902 DEBUG worker: cache hit key=item:19723
+00:05:04.129 DEBUG db: pool size=16 active=6
+00:05:04.345 INFO  db: job 84679 completed in 165ms
+00:05:04.701 WARN  worker: slow query 245ms (threshold 500ms)
+00:05:04.782 DEBUG api: cache hit key=item:32190
+00:05:05.024 DEBUG auth: pool size=16 active=1
+00:05:05.132 DEBUG db: cache hit key=item:17883
+00:05:05.279 INFO  auth: heartbeat ok
+00:05:05.653 DEBUG api: pool size=16 active=2
+00:05:05.818 WARN  db: slow query 417ms (threshold 500ms)
+00:05:06.166 INFO  api: heartbeat ok
+00:05:06.291 INFO  auth: request GET /v1/items/96270 200 in 513ms
+00:05:06.563 INFO  auth: heartbeat ok
+00:05:06.614 DEBUG auth: cache hit key=item:16028
+00:05:06.787 WARN  cache: slow query 762ms (threshold 500ms)
+00:05:07.008 DEBUG worker: cache hit key=item:14001
+00:05:07.153 DEBUG cache: pool size=16 active=1
+00:05:07.409 WARN  db: slow query 116ms (threshold 500ms)
+00:05:07.693 DEBUG cache: pool size=16 active=8
+00:05:07.772 INFO  cache: job 93805 completed in 377ms
+00:05:07.787 INFO  auth: heartbeat ok
+00:05:08.145 INFO  worker: heartbeat ok
+00:05:08.308 INFO  db: heartbeat ok
+00:05:08.539 DEBUG api: pool size=16 active=9
+00:05:08.590 DEBUG db: cache hit key=item:27576
+00:05:08.819 INFO  db: heartbeat ok
+00:05:08.964 INFO  cache: request GET /v1/items/61747 200 in 755ms
+00:05:09.139 INFO  cache: heartbeat ok
+00:05:09.501 INFO  auth: job 8699 completed in 361ms
+00:05:09.814 INFO  auth: heartbeat ok
+00:05:10.174 INFO  api: request GET /v1/items/84067 200 in 657ms
+00:05:10.501 DEBUG worker: pool size=16 active=6
+00:05:10.827 INFO  db: job 75473 completed in 85ms
+00:05:10.912 DEBUG auth: cache hit key=item:93529
+00:05:11.221 INFO  cache: heartbeat ok
+00:05:11.602 DEBUG db: cache hit key=item:22739
+00:05:11.751 DEBUG api: cache hit key=item:54329
+00:05:11.957 DEBUG auth: pool size=16 active=0
+00:05:12.247 INFO  auth: heartbeat ok
+00:05:12.488 DEBUG db: cache hit key=item:91916
+00:05:12.518 DEBUG auth: pool size=16 active=8
+00:05:12.599 INFO  db: request GET /v1/items/22299 200 in 581ms
+00:05:12.611 INFO  auth: heartbeat ok
+00:05:12.960 DEBUG api: pool size=16 active=6
+00:05:13.062 INFO  db: job 97838 completed in 507ms
+00:05:13.133 DEBUG worker: pool size=16 active=9
+00:05:13.510 INFO  worker: heartbeat ok
+00:05:13.589 INFO  db: request GET /v1/items/34315 200 in 242ms
+00:05:13.721 INFO  auth: job 89689 completed in 663ms
+00:05:13.769 INFO  cache: request GET /v1/items/17460 200 in 893ms
+00:05:14.128 DEBUG worker: pool size=16 active=13
+00:05:14.509 WARN  db: slow query 98ms (threshold 500ms)
+00:05:14.540 INFO  worker: job 61727 completed in 363ms
+00:05:14.547 INFO  auth: job 81220 completed in 391ms
+00:05:14.754 INFO  db: heartbeat ok
+00:05:15.056 DEBUG db: cache hit key=item:22265
+00:05:15.234 DEBUG worker: pool size=16 active=16
+00:05:15.460 DEBUG db: cache hit key=item:15315
+00:05:15.530 DEBUG db: pool size=16 active=13
+00:05:15.679 INFO  auth: job 99820 completed in 271ms
+00:05:15.844 DEBUG worker: pool size=16 active=15
+00:05:16.240 DEBUG auth: cache hit key=item:86170
+00:05:16.272 DEBUG worker: cache hit key=item:7153
+00:05:16.295 DEBUG db: pool size=16 active=14
+00:05:16.523 INFO  cache: request GET /v1/items/5347 200 in 453ms
+00:05:16.891 WARN  cache: slow query 505ms (threshold 500ms)
+00:05:17.264 DEBUG api: cache hit key=item:45824
+00:05:17.414 DEBUG worker: cache hit key=item:98296
+00:05:17.707 INFO  auth: heartbeat ok
+00:05:17.981 WARN  worker: slow query 79ms (threshold 500ms)
+00:05:18.379 DEBUG api: pool size=16 active=9
+00:05:18.732 INFO  api: heartbeat ok
+00:05:18.902 DEBUG api: cache hit key=item:10626
+00:05:19.139 INFO  db: heartbeat ok
+00:05:19.312 INFO  auth: request GET /v1/items/59389 200 in 333ms
+00:05:19.425 INFO  db: request GET /v1/items/42359 200 in 818ms
+00:05:19.810 INFO  auth: request GET /v1/items/78944 200 in 391ms
+00:05:20.019 INFO  worker: job 31468 completed in 790ms
+00:05:20.069 INFO  worker: request GET /v1/items/21357 200 in 398ms
+00:05:20.219 INFO  worker: heartbeat ok
+00:05:20.445 INFO  db: heartbeat ok
+00:05:20.633 INFO  api: heartbeat ok
+00:05:20.888 DEBUG cache: pool size=16 active=13
+00:05:20.939 DEBUG db: pool size=16 active=13
+00:05:21.266 DEBUG api: pool size=16 active=10
+00:05:21.508 INFO  worker: heartbeat ok
+00:05:21.766 WARN  auth: slow query 298ms (threshold 500ms)
+00:05:21.994 INFO  cache: request GET /v1/items/39374 200 in 153ms
+00:05:22.349 INFO  worker: job 68563 completed in 438ms
+00:05:22.645 INFO  auth: request GET /v1/items/10032 200 in 47ms
+00:05:22.705 WARN  cache: slow query 97ms (threshold 500ms)
+00:05:23.048 INFO  auth: heartbeat ok
+00:05:23.352 INFO  auth: request GET /v1/items/2133 200 in 117ms
+00:05:23.448 DEBUG cache: cache hit key=item:5933
+00:05:23.813 INFO  db: job 76967 completed in 742ms
+00:05:24.205 INFO  cache: heartbeat ok
+00:05:24.384 DEBUG worker: cache hit key=item:24260
+00:05:24.733 INFO  cache: request GET /v1/items/70042 200 in 19ms
+00:05:24.940 INFO  api: request GET /v1/items/22510 200 in 672ms
+00:05:25.180 INFO  cache: heartbeat ok
+00:05:25.340 WARN  auth: slow query 708ms (threshold 500ms)
+00:05:25.499 INFO  worker: request GET /v1/items/17710 200 in 15ms
+00:05:25.561 INFO  worker: request GET /v1/items/3515 200 in 215ms
+00:05:25.898 DEBUG worker: cache hit key=item:57120
+00:05:25.947 INFO  cache: job 19421 completed in 486ms
+00:05:25.963 INFO  worker: request GET /v1/items/19979 200 in 757ms
+00:05:26.216 DEBUG api: pool size=16 active=7
+00:05:26.324 INFO  auth: job 51346 completed in 53ms
+00:05:26.333 INFO  cache: request GET /v1/items/54485 200 in 869ms
+00:05:26.715 WARN  auth: slow query 568ms (threshold 500ms)
+00:05:26.738 DEBUG cache: pool size=16 active=15
+00:05:26.861 INFO  api: heartbeat ok
+00:05:27.161 INFO  auth: job 8325 completed in 275ms
+00:05:27.408 INFO  cache: request GET /v1/items/81619 200 in 662ms
+00:05:27.642 INFO  cache: heartbeat ok
+00:05:28.018 DEBUG cache: cache hit key=item:45069
+00:05:28.282 DEBUG auth: cache hit key=item:89781
+00:05:28.354 INFO  cache: job 54639 completed in 854ms
+00:05:28.600 DEBUG auth: cache hit key=item:27160
+00:05:28.946 DEBUG worker: pool size=16 active=5
+00:05:29.261 DEBUG api: pool size=16 active=9
+00:05:29.386 DEBUG auth: cache hit key=item:6167
+00:05:29.524 INFO  worker: job 22901 completed in 848ms
+00:05:29.545 INFO  db: request GET /v1/items/56443 200 in 117ms
+00:05:29.611 WARN  worker: slow query 265ms (threshold 500ms)
+00:05:29.797 INFO  auth: request GET /v1/items/35061 200 in 155ms
+00:05:30.111 INFO  api: heartbeat ok
+00:05:30.350 INFO  api: request GET /v1/items/80029 200 in 625ms
+00:05:30.642 INFO  auth: request GET /v1/items/13817 200 in 172ms
+00:05:30.752 INFO  worker: job 95467 completed in 300ms
+00:05:31.147 WARN  cache: slow query 892ms (threshold 500ms)
+00:05:31.230 INFO  db: heartbeat ok
+00:05:31.297 DEBUG cache: cache hit key=item:54494
+00:05:31.427 DEBUG db: pool size=16 active=5
+00:05:31.475 INFO  db: job 93743 completed in 773ms
+00:05:31.664 INFO  worker: heartbeat ok
+00:05:31.884 DEBUG worker: cache hit key=item:56207
+00:05:32.123 WARN  db: slow query 454ms (threshold 500ms)
+00:05:32.522 INFO  auth: request GET /v1/items/9121 200 in 87ms
+00:05:32.688 DEBUG worker: pool size=16 active=12
+00:05:33.081 INFO  worker: request GET /v1/items/75309 200 in 60ms
+00:05:33.237 DEBUG cache: pool size=16 active=9
+00:05:33.611 INFO  db: heartbeat ok
+00:05:33.886 WARN  worker: slow query 414ms (threshold 500ms)
+00:05:34.220 DEBUG auth: cache hit key=item:81837
+00:05:34.582 INFO  cache: job 25860 completed in 309ms
+00:05:34.605 WARN  db: slow query 743ms (threshold 500ms)
+00:05:34.876 WARN  db: slow query 96ms (threshold 500ms)
+00:05:35.163 INFO  auth: job 44658 completed in 776ms
+00:05:35.179 INFO  auth: request GET /v1/items/77661 200 in 265ms
+00:05:35.339 INFO  cache: heartbeat ok
+00:05:35.534 INFO  auth: job 46462 completed in 127ms
+00:05:35.926 INFO  api: heartbeat ok
+00:05:36.163 INFO  worker: job 97749 completed in 596ms
+00:05:36.347 INFO  db: job 87415 completed in 804ms
+00:05:36.717 DEBUG auth: pool size=16 active=3
+00:05:36.889 WARN  auth: slow query 843ms (threshold 500ms)
+00:05:37.126 INFO  worker: request GET /v1/items/93277 200 in 436ms
+00:05:37.172 INFO  api: request GET /v1/items/55691 200 in 134ms
+00:05:37.286 DEBUG api: pool size=16 active=16
+00:05:37.497 WARN  auth: slow query 798ms (threshold 500ms)
+00:05:37.637 WARN  cache: slow query 434ms (threshold 500ms)
+00:05:37.994 DEBUG cache: pool size=16 active=16
+00:05:38.064 DEBUG cache: pool size=16 active=16
+00:05:38.339 INFO  worker: request GET /v1/items/59695 200 in 485ms
+00:05:38.726 DEBUG auth: cache hit key=item:48410
+00:05:38.787 INFO  db: request GET /v1/items/74943 200 in 297ms
+00:05:39.059 DEBUG api: cache hit key=item:48689
+00:05:39.219 INFO  cache: job 3668 completed in 811ms
+00:05:39.296 WARN  cache: slow query 313ms (threshold 500ms)
+00:05:39.411 DEBUG cache: cache hit key=item:274
+00:05:39.450 INFO  cache: request GET /v1/items/63069 200 in 587ms
+00:05:39.744 DEBUG db: pool size=16 active=4
+00:05:40.139 DEBUG auth: cache hit key=item:83423
+00:05:40.485 DEBUG worker: pool size=16 active=2
+00:05:40.809 INFO  auth: heartbeat ok
+00:05:41.016 INFO  auth: job 6006 completed in 687ms
+00:05:41.397 INFO  api: job 21708 completed in 725ms
+00:05:41.694 INFO  db: heartbeat ok
+00:05:42.028 WARN  api: slow query 634ms (threshold 500ms)
+00:05:42.324 WARN  worker: slow query 488ms (threshold 500ms)
+00:05:42.338 INFO  auth: request GET /v1/items/23560 200 in 20ms
+00:05:42.448 DEBUG auth: cache hit key=item:58227
+00:05:42.658 WARN  api: slow query 883ms (threshold 500ms)
+00:05:42.837 DEBUG worker: pool size=16 active=16
+00:05:43.004 DEBUG db: pool size=16 active=3
+00:05:43.286 DEBUG db: cache hit key=item:18879
+00:05:43.684 INFO  worker: request GET /v1/items/40213 200 in 418ms
+00:05:43.719 WARN  db: slow query 28ms (threshold 500ms)
+00:05:43.876 DEBUG api: pool size=16 active=13
+00:05:44.046 INFO  cache: job 15856 completed in 54ms
+00:05:44.173 WARN  auth: slow query 505ms (threshold 500ms)
+00:05:44.563 WARN  cache: slow query 276ms (threshold 500ms)
+00:05:44.730 DEBUG auth: pool size=16 active=15
+00:05:44.749 DEBUG worker: pool size=16 active=3
+00:05:44.880 WARN  worker: slow query 582ms (threshold 500ms)
+00:05:45.113 INFO  auth: request GET /v1/items/26668 200 in 802ms
+00:05:45.309 WARN  worker: slow query 551ms (threshold 500ms)
+00:05:45.598 DEBUG api: pool size=16 active=14
+00:05:45.920 INFO  worker: job 72 completed in 62ms
+00:05:46.064 WARN  db: slow query 390ms (threshold 500ms)
+00:05:46.392 DEBUG auth: cache hit key=item:66890
+00:05:46.479 INFO  auth: heartbeat ok
+00:05:46.529 DEBUG api: pool size=16 active=8
+00:05:46.755 DEBUG auth: cache hit key=item:66168
+00:05:47.109 INFO  db: job 98658 completed in 725ms
+00:05:47.253 DEBUG db: cache hit key=item:44779
+00:05:47.564 INFO  api: job 90682 completed in 137ms
+00:05:47.880 DEBUG api: pool size=16 active=5
+00:05:48.096 WARN  cache: slow query 403ms (threshold 500ms)
+00:05:48.433 INFO  api: heartbeat ok
+00:05:48.782 INFO  db: request GET /v1/items/49333 200 in 848ms
+00:05:48.985 DEBUG api: cache hit key=item:16354
+00:05:49.088 DEBUG api: pool size=16 active=0
+00:05:49.481 INFO  db: job 25102 completed in 93ms
+00:05:49.853 DEBUG worker: cache hit key=item:64725
+00:05:50.001 DEBUG auth: pool size=16 active=6
+00:05:50.332 DEBUG api: pool size=16 active=16
+00:05:50.589 DEBUG auth: cache hit key=item:25398
+00:05:50.627 WARN  worker: slow query 67ms (threshold 500ms)
+00:05:50.764 WARN  worker: slow query 747ms (threshold 500ms)
+00:05:50.867 INFO  api: heartbeat ok
+00:05:51.220 WARN  cache: slow query 438ms (threshold 500ms)
+00:05:51.390 DEBUG cache: pool size=16 active=16
+00:05:51.633 DEBUG db: pool size=16 active=1
+00:05:52.007 DEBUG api: cache hit key=item:36430
+00:05:52.173 INFO  cache: request GET /v1/items/25508 200 in 343ms
+00:05:52.470 INFO  worker: request GET /v1/items/90381 200 in 434ms
+00:05:52.602 DEBUG worker: cache hit key=item:43153
+00:05:52.927 INFO  api: heartbeat ok
+00:05:52.944 WARN  db: slow query 254ms (threshold 500ms)
+00:05:53.191 DEBUG db: cache hit key=item:7135
+00:05:53.462 DEBUG api: cache hit key=item:78639
+00:05:53.858 INFO  cache: request GET /v1/items/75883 200 in 128ms
+00:05:53.894 INFO  cache: request GET /v1/items/41063 200 in 869ms
+00:05:53.964 INFO  cache: request GET /v1/items/7182 200 in 309ms
+00:05:54.002 INFO  api: request GET /v1/items/73304 200 in 54ms
+00:05:54.202 DEBUG api: pool size=16 active=13
+00:05:54.326 WARN  auth: slow query 465ms (threshold 500ms)
+00:05:54.568 DEBUG auth: pool size=16 active=10
+00:05:54.906 INFO  api: heartbeat ok
+00:05:55.211 DEBUG api: cache hit key=item:13460
+00:05:55.519 DEBUG auth: cache hit key=item:16513
+00:05:55.655 INFO  cache: job 63098 completed in 743ms
+00:05:55.755 DEBUG worker: cache hit key=item:5777
+00:05:55.919 WARN  cache: slow query 668ms (threshold 500ms)
+00:05:56.083 WARN  auth: slow query 151ms (threshold 500ms)
+00:05:56.246 WARN  db: slow query 378ms (threshold 500ms)
+00:05:56.516 WARN  worker: slow query 244ms (threshold 500ms)
+00:05:56.807 INFO  cache: request GET /v1/items/45065 200 in 201ms
+00:05:57.139 DEBUG api: cache hit key=item:44768
+00:05:57.499 INFO  cache: heartbeat ok
+00:05:57.800 WARN  db: slow query 307ms (threshold 500ms)
+00:05:57.973 DEBUG api: cache hit key=item:59547
+00:05:58.231 DEBUG api: cache hit key=item:83725
+00:05:58.474 WARN  worker: slow query 493ms (threshold 500ms)
+00:05:58.857 DEBUG worker: pool size=16 active=0
+00:05:59.047 INFO  api: request GET /v1/items/46909 200 in 31ms
+00:05:59.124 INFO  cache: job 25481 completed in 647ms
+00:05:59.151 INFO  worker: request GET /v1/items/25930 200 in 291ms
+00:05:59.268 INFO  worker: job 44541 completed in 868ms
+00:05:59.364 DEBUG api: cache hit key=item:23079
+00:05:59.420 INFO  worker: request GET /v1/items/49667 200 in 671ms
+00:05:59.598 DEBUG db: cache hit key=item:59796
+00:05:59.793 INFO  worker: heartbeat ok
+00:06:00.162 INFO  api: request GET /v1/items/18932 200 in 134ms
+00:06:00.265 WARN  cache: slow query 384ms (threshold 500ms)
+00:06:00.576 DEBUG worker: pool size=16 active=6
+00:06:00.855 INFO  worker: job 42950 completed in 254ms
+00:06:01.182 INFO  worker: job 66620 completed in 599ms
+00:06:01.294 INFO  api: heartbeat ok
+00:06:01.384 WARN  cache: slow query 661ms (threshold 500ms)
+00:06:01.580 DEBUG auth: pool size=16 active=10
+00:06:01.949 INFO  auth: job 91031 completed in 495ms
+00:06:02.196 INFO  auth: job 52553 completed in 654ms
+00:06:02.307 DEBUG worker: cache hit key=item:59256
+00:06:02.514 DEBUG db: cache hit key=item:55709
+00:06:02.710 INFO  auth: job 11110 completed in 138ms
+00:06:02.866 DEBUG auth: pool size=16 active=1
+00:06:03.109 WARN  auth: slow query 437ms (threshold 500ms)
+00:06:03.353 DEBUG cache: pool size=16 active=15
+00:06:03.520 INFO  cache: job 3240 completed in 184ms
+00:06:03.644 INFO  api: job 47068 completed in 85ms
+00:06:03.905 WARN  auth: slow query 81ms (threshold 500ms)
+00:06:04.026 INFO  api: request GET /v1/items/9352 200 in 369ms
+00:06:04.310 DEBUG db: cache hit key=item:25775
+00:06:04.443 INFO  db: job 24988 completed in 723ms
+00:06:04.833 INFO  auth: heartbeat ok
+00:06:04.982 INFO  cache: job 53184 completed in 842ms
+00:06:05.228 INFO  auth: heartbeat ok
+00:06:05.349 DEBUG worker: cache hit key=item:62186
+00:06:05.654 WARN  cache: slow query 834ms (threshold 500ms)
+00:06:05.833 INFO  db: request GET /v1/items/24622 200 in 440ms
+00:06:05.945 DEBUG cache: pool size=16 active=11
+00:06:06.021 WARN  worker: slow query 756ms (threshold 500ms)
+00:06:06.281 INFO  db: heartbeat ok
+00:06:06.503 INFO  cache: heartbeat ok
+00:06:06.674 WARN  api: slow query 805ms (threshold 500ms)
+00:06:06.750 DEBUG db: cache hit key=item:74474
+00:06:06.950 DEBUG cache: cache hit key=item:8351
+00:06:07.051 DEBUG api: pool size=16 active=14
+00:06:07.383 INFO  api: job 22469 completed in 107ms
+00:06:07.404 INFO  auth: heartbeat ok
+00:06:07.510 INFO  cache: request GET /v1/items/37201 200 in 211ms
+00:06:07.664 INFO  auth: heartbeat ok
+00:06:07.857 WARN  api: slow query 335ms (threshold 500ms)
+00:06:08.062 DEBUG api: cache hit key=item:16927
+00:06:08.311 INFO  api: heartbeat ok
+00:06:08.382 DEBUG db: cache hit key=item:56650
+00:06:08.468 WARN  auth: slow query 602ms (threshold 500ms)
+00:06:08.730 INFO  cache: heartbeat ok
+00:06:08.808 DEBUG api: pool size=16 active=7
+00:06:09.082 INFO  auth: job 64351 completed in 472ms
+00:06:09.381 INFO  api: request GET /v1/items/37738 200 in 662ms
+00:06:09.563 INFO  db: heartbeat ok
+00:06:09.780 DEBUG worker: cache hit key=item:80968
+00:06:10.019 DEBUG worker: pool size=16 active=3
+00:06:10.225 INFO  api: heartbeat ok
+00:06:10.370 INFO  auth: heartbeat ok
+00:06:10.732 INFO  worker: heartbeat ok
+00:06:10.925 INFO  api: request GET /v1/items/66113 200 in 785ms
+00:06:11.139 DEBUG worker: pool size=16 active=16
+00:06:11.166 DEBUG api: pool size=16 active=14
+00:06:11.366 INFO  cache: job 25481 completed in 407ms
+00:06:11.376 INFO  api: job 92944 completed in 140ms
+00:06:11.724 INFO  cache: heartbeat ok
+00:06:11.771 WARN  worker: slow query 449ms (threshold 500ms)
+00:06:12.017 INFO  worker: job 22360 completed in 859ms
+00:06:12.332 INFO  worker: request GET /v1/items/38555 200 in 128ms
+00:06:12.423 INFO  api: request GET /v1/items/88786 200 in 280ms
+00:06:12.653 INFO  worker: job 28400 completed in 732ms
+00:06:13.003 WARN  worker: slow query 714ms (threshold 500ms)
+00:06:13.333 WARN  api: slow query 707ms (threshold 500ms)
+00:06:13.565 INFO  auth: request GET /v1/items/612 200 in 50ms
+00:06:13.962 DEBUG worker: cache hit key=item:49106
+00:06:14.013 INFO  cache: request GET /v1/items/3663 200 in 15ms
+00:06:14.116 INFO  api: heartbeat ok
+00:06:14.491 DEBUG api: cache hit key=item:54485
+00:06:14.663 INFO  auth: job 82155 completed in 195ms
+00:06:14.945 DEBUG cache: pool size=16 active=6
+00:06:15.004 INFO  db: job 22757 completed in 16ms
+00:06:15.343 INFO  api: job 51012 completed in 218ms
+00:06:15.460 INFO  db: request GET /v1/items/85190 200 in 639ms
+00:06:15.487 INFO  worker: request GET /v1/items/53884 200 in 309ms
+00:06:15.544 INFO  auth: heartbeat ok
+00:06:15.597 WARN  db: slow query 714ms (threshold 500ms)
+00:06:15.949 INFO  worker: heartbeat ok
+00:06:16.295 DEBUG api: pool size=16 active=14
+00:06:16.495 WARN  worker: slow query 602ms (threshold 500ms)
+00:06:16.619 INFO  auth: request GET /v1/items/99476 200 in 128ms
+00:06:16.745 INFO  cache: heartbeat ok
+00:06:16.780 DEBUG db: cache hit key=item:65370
+00:06:16.862 DEBUG worker: pool size=16 active=7
+00:06:17.238 WARN  cache: slow query 899ms (threshold 500ms)
+00:06:17.311 INFO  db: job 84359 completed in 806ms
+00:06:17.582 DEBUG db: pool size=16 active=7
+00:06:17.962 INFO  db: job 31753 completed in 211ms
+00:06:18.307 DEBUG worker: cache hit key=item:79701
+00:06:18.578 INFO  worker: job 57982 completed in 645ms
+00:06:18.616 DEBUG api: pool size=16 active=4
+00:06:18.725 DEBUG api: cache hit key=item:22765
+00:06:18.850 WARN  api: slow query 743ms (threshold 500ms)
+00:06:19.014 DEBUG worker: cache hit key=item:32103
+00:06:19.329 DEBUG db: cache hit key=item:37402
+00:06:19.659 DEBUG db: cache hit key=item:63069
+00:06:19.867 DEBUG worker: pool size=16 active=13
+00:06:20.130 WARN  cache: slow query 160ms (threshold 500ms)
+00:06:20.145 DEBUG cache: pool size=16 active=9
+00:06:20.454 WARN  worker: slow query 745ms (threshold 500ms)
+00:06:20.590 DEBUG cache: pool size=16 active=9
+00:06:20.787 WARN  auth: slow query 74ms (threshold 500ms)
+00:06:20.861 INFO  cache: heartbeat ok
+00:06:20.868 INFO  auth: request GET /v1/items/95731 200 in 743ms
+00:06:21.124 DEBUG cache: pool size=16 active=11
+00:06:21.325 DEBUG db: pool size=16 active=2
+00:06:21.539 INFO  api: request GET /v1/items/50440 200 in 580ms
+00:06:21.643 DEBUG db: pool size=16 active=11
+00:06:21.908 INFO  cache: heartbeat ok
+00:06:22.269 INFO  cache: request GET /v1/items/55580 200 in 754ms
+00:06:22.398 DEBUG api: pool size=16 active=0
+00:06:22.760 INFO  worker: heartbeat ok
+00:06:23.113 DEBUG db: cache hit key=item:32430
+00:06:23.124 INFO  api: request GET /v1/items/84463 200 in 729ms
+00:06:23.332 INFO  auth: heartbeat ok
+00:06:23.553 DEBUG cache: cache hit key=item:33145
+00:06:23.814 WARN  cache: slow query 316ms (threshold 500ms)
+00:06:24.204 INFO  api: heartbeat ok
+00:06:24.282 INFO  worker: job 98080 completed in 408ms
+00:06:24.290 DEBUG cache: cache hit key=item:207
+00:06:24.651 DEBUG auth: pool size=16 active=9
+00:06:25.031 DEBUG worker: pool size=16 active=5
+00:06:25.396 DEBUG worker: cache hit key=item:63763
+00:06:25.457 DEBUG auth: pool size=16 active=6
+00:06:25.492 INFO  worker: heartbeat ok
+00:06:25.706 DEBUG auth: pool size=16 active=5
+00:06:25.751 INFO  api: job 49510 completed in 128ms
+00:06:25.788 INFO  api: job 76762 completed in 241ms
+00:06:26.041 INFO  api: heartbeat ok
+00:06:26.430 INFO  auth: request GET /v1/items/5487 200 in 100ms
+00:06:26.702 INFO  cache: request GET /v1/items/79035 200 in 533ms
+00:06:26.955 DEBUG db: pool size=16 active=10
+00:06:27.149 INFO  db: heartbeat ok
+00:06:27.338 INFO  cache: heartbeat ok
+00:06:27.525 INFO  api: job 405 completed in 468ms
+00:06:27.901 DEBUG api: cache hit key=item:78894
+00:06:28.049 INFO  worker: heartbeat ok
+00:06:28.317 DEBUG worker: pool size=16 active=10
+00:06:28.330 INFO  db: heartbeat ok
+00:06:28.682 DEBUG worker: pool size=16 active=12
+00:06:29.065 WARN  api: slow query 439ms (threshold 500ms)
+00:06:29.407 INFO  api: heartbeat ok
+00:06:29.722 DEBUG worker: cache hit key=item:68165
+00:06:29.743 DEBUG cache: cache hit key=item:11416
+00:06:29.834 DEBUG api: pool size=16 active=7
+00:06:29.963 DEBUG worker: cache hit key=item:98731
+00:06:30.022 DEBUG api: pool size=16 active=12
+00:06:30.419 INFO  worker: job 94264 completed in 264ms
+00:06:30.767 INFO  worker: request GET /v1/items/70064 200 in 649ms
+00:06:30.818 INFO  db: heartbeat ok
+00:06:31.152 INFO  cache: job 94037 completed in 761ms
+00:06:31.491 INFO  auth: heartbeat ok
+00:06:31.610 INFO  api: job 38139 completed in 90ms
+00:06:31.660 INFO  auth: job 24663 completed in 763ms
+00:06:31.958 INFO  worker: job 41075 completed in 390ms
+00:06:32.122 INFO  auth: request GET /v1/items/70203 200 in 195ms
+00:06:32.343 INFO  db: job 89038 completed in 816ms
+00:06:32.614 INFO  auth: heartbeat ok
+00:06:32.821 INFO  auth: request GET /v1/items/60373 200 in 324ms
+00:06:32.977 DEBUG cache: cache hit key=item:89127
+00:06:33.289 INFO  worker: job 97919 completed in 682ms
+00:06:33.600 INFO  db: job 65848 completed in 706ms
+00:06:33.745 INFO  auth: heartbeat ok
+00:06:34.003 INFO  cache: job 7709 completed in 830ms
+00:06:34.086 INFO  worker: heartbeat ok
+00:06:34.449 INFO  api: heartbeat ok
+00:06:34.826 DEBUG db: pool size=16 active=5
+00:06:34.842 WARN  cache: slow query 433ms (threshold 500ms)
+00:06:35.025 DEBUG cache: pool size=16 active=9
+00:06:35.174 INFO  worker: heartbeat ok
+00:06:35.228 DEBUG db: cache hit key=item:98602
+00:06:35.596 INFO  cache: job 85805 completed in 168ms
+00:06:35.827 INFO  cache: heartbeat ok
+00:06:35.943 INFO  worker: heartbeat ok
+00:06:36.133 INFO  auth: heartbeat ok
+00:06:36.330 DEBUG worker: pool size=16 active=11
+00:06:36.577 DEBUG api: cache hit key=item:15381
+00:06:36.885 DEBUG worker: pool size=16 active=12
+00:06:37.015 INFO  api: request GET /v1/items/31570 200 in 407ms
+00:06:37.174 INFO  auth: heartbeat ok
+00:06:37.533 INFO  api: heartbeat ok
+00:06:37.678 INFO  cache: heartbeat ok
+00:06:37.742 INFO  api: request GET /v1/items/64123 200 in 657ms
+00:06:37.862 INFO  auth: request GET /v1/items/75102 200 in 587ms
+00:06:38.007 INFO  api: heartbeat ok
+00:06:38.259 INFO  cache: heartbeat ok
+00:06:38.314 INFO  api: job 93556 completed in 883ms
+00:06:38.526 INFO  api: heartbeat ok
+00:06:38.781 INFO  auth: request GET /v1/items/76641 200 in 552ms
+00:06:39.171 DEBUG api: cache hit key=item:23681
+00:06:39.178 WARN  cache: slow query 126ms (threshold 500ms)
+00:06:39.248 WARN  worker: slow query 166ms (threshold 500ms)
+00:06:39.540 INFO  api: job 11091 completed in 128ms
+00:06:39.697 INFO  auth: job 22493 completed in 434ms
+00:06:39.829 INFO  api: job 68085 completed in 802ms
+00:06:40.171 WARN  cache: slow query 591ms (threshold 500ms)
+00:06:40.531 INFO  auth: job 46153 completed in 621ms
+00:06:40.643 INFO  api: heartbeat ok
+00:06:40.769 INFO  worker: request GET /v1/items/18569 200 in 307ms
+00:06:40.842 WARN  auth: slow query 606ms (threshold 500ms)
+00:06:40.989 DEBUG auth: cache hit key=item:55315
+00:06:41.127 DEBUG worker: pool size=16 active=2
+00:06:41.262 INFO  cache: heartbeat ok
+00:06:41.303 INFO  db: heartbeat ok
+00:06:41.673 INFO  auth: job 86156 completed in 664ms
+00:06:41.987 DEBUG cache: cache hit key=item:20119
+00:06:42.186 INFO  auth: request GET /v1/items/32441 200 in 80ms
+00:06:42.254 WARN  api: slow query 562ms (threshold 500ms)
+00:06:42.292 INFO  api: job 47556 completed in 342ms
+00:06:42.371 DEBUG db: cache hit key=item:1293
+00:06:42.489 DEBUG api: pool size=16 active=16
+00:06:42.866 INFO  auth: job 64176 completed in 98ms
+00:06:43.049 INFO  auth: heartbeat ok
+00:06:43.365 INFO  api: request GET /v1/items/22381 200 in 326ms
+00:06:43.462 INFO  auth: job 72309 completed in 609ms
+00:06:43.711 WARN  worker: slow query 10ms (threshold 500ms)
+00:06:44.081 DEBUG worker: cache hit key=item:18701
+00:06:44.113 INFO  db: heartbeat ok
+00:06:44.465 WARN  cache: slow query 469ms (threshold 500ms)
+00:06:44.694 INFO  cache: job 65829 completed in 294ms
+00:06:44.918 WARN  worker: slow query 651ms (threshold 500ms)
+00:06:45.079 DEBUG db: pool size=16 active=2
+00:06:45.123 INFO  worker: heartbeat ok
+00:06:45.171 INFO  db: heartbeat ok
+00:06:45.393 INFO  auth: heartbeat ok
+00:06:45.652 WARN  auth: slow query 128ms (threshold 500ms)
+00:06:45.664 WARN  worker: slow query 8ms (threshold 500ms)
+00:06:46.028 WARN  db: slow query 757ms (threshold 500ms)
+00:06:46.383 WARN  api: slow query 460ms (threshold 500ms)
+00:06:46.733 WARN  worker: slow query 77ms (threshold 500ms)
+00:06:46.806 WARN  db: slow query 433ms (threshold 500ms)
+00:06:47.005 DEBUG db: cache hit key=item:14842
+00:06:47.286 INFO  db: request GET /v1/items/39214 200 in 495ms
+00:06:47.426 DEBUG api: cache hit key=item:96735
+00:06:47.542 INFO  auth: job 4644 completed in 475ms
+00:06:47.576 INFO  api: job 80679 completed in 472ms
+00:06:47.733 INFO  api: job 676 completed in 359ms
+00:06:47.943 INFO  api: job 13283 completed in 442ms
+00:06:48.049 INFO  auth: request GET /v1/items/67413 200 in 158ms
+00:06:48.117 DEBUG api: pool size=16 active=8
+00:06:48.237 DEBUG cache: pool size=16 active=11
+00:06:48.461 DEBUG auth: cache hit key=item:35322
+00:06:48.802 DEBUG worker: pool size=16 active=13
+00:06:48.809 INFO  worker: job 14506 completed in 195ms
+00:06:48.834 DEBUG cache: cache hit key=item:55189
+00:06:48.855 DEBUG worker: cache hit key=item:62823
+00:06:48.920 DEBUG cache: pool size=16 active=4
+00:06:49.091 DEBUG auth: pool size=16 active=12
+00:06:49.163 INFO  api: request GET /v1/items/2773 200 in 130ms
+00:06:49.344 WARN  api: slow query 243ms (threshold 500ms)
+00:06:49.696 INFO  cache: job 78262 completed in 756ms
+00:06:49.923 DEBUG db: pool size=16 active=2
+00:06:50.317 DEBUG worker: pool size=16 active=16
+00:06:50.417 DEBUG db: cache hit key=item:15076
+00:06:50.780 DEBUG cache: cache hit key=item:26007
+00:06:51.143 INFO  auth: heartbeat ok
+00:06:51.450 INFO  worker: heartbeat ok
+00:06:51.660 INFO  db: request GET /v1/items/25190 200 in 150ms
+00:06:51.674 WARN  worker: slow query 886ms (threshold 500ms)
+00:06:51.873 DEBUG auth: pool size=16 active=7
+00:06:51.991 INFO  cache: job 62810 completed in 63ms
+00:06:52.214 INFO  api: heartbeat ok
+00:06:52.405 INFO  db: job 93269 completed in 429ms
+00:06:52.573 INFO  worker: request GET /v1/items/5360 200 in 1ms
+00:06:52.916 INFO  db: heartbeat ok
+00:06:53.064 WARN  api: slow query 190ms (threshold 500ms)
+00:06:53.320 INFO  db: job 39893 completed in 115ms
+00:06:53.667 INFO  auth: request GET /v1/items/17080 200 in 340ms
+00:06:54.051 INFO  auth: job 69320 completed in 620ms
+00:06:54.177 INFO  db: heartbeat ok
+00:06:54.226 INFO  worker: request GET /v1/items/82518 200 in 761ms
+00:06:54.252 WARN  worker: slow query 722ms (threshold 500ms)
+00:06:54.307 INFO  auth: request GET /v1/items/81135 200 in 352ms
+00:06:54.683 DEBUG worker: pool size=16 active=4
+00:06:54.710 DEBUG worker: cache hit key=item:54816
+00:06:55.103 WARN  db: slow query 460ms (threshold 500ms)
+00:06:55.331 INFO  cache: request GET /v1/items/54920 200 in 537ms
+00:06:55.347 DEBUG auth: cache hit key=item:35934
+00:06:55.500 INFO  auth: request GET /v1/items/7969 200 in 814ms
+00:06:55.884 DEBUG cache: pool size=16 active=16
+00:06:55.927 DEBUG cache: cache hit key=item:98400
+00:06:56.219 DEBUG cache: pool size=16 active=6
+00:06:56.318 INFO  worker: request GET /v1/items/74960 200 in 224ms
+00:06:56.585 DEBUG auth: pool size=16 active=16
+00:06:56.722 INFO  worker: job 38845 completed in 726ms
+00:06:57.009 INFO  worker: request GET /v1/items/29351 200 in 47ms
+00:06:57.163 INFO  worker: request GET /v1/items/36407 200 in 137ms
+00:06:57.194 INFO  worker: heartbeat ok
+00:06:57.199 INFO  db: heartbeat ok
+00:06:57.370 INFO  auth: request GET /v1/items/34609 200 in 740ms
+00:06:57.584 WARN  db: slow query 59ms (threshold 500ms)
+00:06:57.771 DEBUG db: cache hit key=item:23166
+00:06:58.051 INFO  auth: heartbeat ok
+00:06:58.390 INFO  auth: job 72205 completed in 212ms
+00:06:58.507 INFO  db: job 26729 completed in 596ms
+00:06:58.591 DEBUG worker: pool size=16 active=13
+00:06:58.784 DEBUG cache: cache hit key=item:12281
+00:06:59.024 DEBUG worker: cache hit key=item:24755
+00:06:59.402 DEBUG db: cache hit key=item:2759
+00:06:59.497 DEBUG auth: pool size=16 active=4
+00:06:59.538 DEBUG worker: pool size=16 active=12
+00:06:59.594 INFO  auth: heartbeat ok
+00:06:59.907 INFO  cache: request GET /v1/items/50331 200 in 22ms
+00:06:59.918 INFO  api: heartbeat ok
+00:07:00.060 DEBUG auth: cache hit key=item:1770
+00:07:00.119 WARN  db: slow query 88ms (threshold 500ms)
+00:07:00.195 DEBUG auth: pool size=16 active=5
+00:07:00.357 INFO  cache: job 20253 completed in 250ms
+00:07:00.640 INFO  db: heartbeat ok
+00:07:00.655 INFO  api: request GET /v1/items/71388 200 in 304ms
+00:07:00.921 DEBUG worker: pool size=16 active=0
+00:07:01.042 DEBUG cache: pool size=16 active=9
+00:07:01.162 INFO  cache: heartbeat ok
+00:07:01.418 DEBUG api: cache hit key=item:29429
+00:07:01.605 INFO  auth: request GET /v1/items/43742 200 in 122ms
+00:07:01.653 INFO  auth: request GET /v1/items/19806 200 in 183ms
+00:07:01.929 INFO  auth: job 23772 completed in 696ms
+00:07:02.010 INFO  db: heartbeat ok
+00:07:02.193 INFO  db: request GET /v1/items/65438 200 in 678ms
+00:07:02.333 INFO  api: heartbeat ok
+00:07:02.673 DEBUG db: cache hit key=item:19370
+00:07:03.047 DEBUG api: pool size=16 active=13
+00:07:03.424 INFO  worker: job 11856 completed in 331ms
+00:07:03.522 DEBUG db: pool size=16 active=13
+00:07:03.773 INFO  cache: heartbeat ok
+00:07:03.848 INFO  worker: heartbeat ok
+00:07:04.128 WARN  cache: slow query 550ms (threshold 500ms)
+00:07:04.329 INFO  auth: request GET /v1/items/93707 200 in 432ms
+00:07:04.629 INFO  worker: heartbeat ok
+00:07:04.819 INFO  worker: request GET /v1/items/2249 200 in 372ms
+00:07:04.892 INFO  api: request GET /v1/items/45790 200 in 370ms
+00:07:05.047 DEBUG worker: pool size=16 active=7
+00:07:05.159 DEBUG api: cache hit key=item:97911
+00:07:05.520 INFO  worker: heartbeat ok
+00:07:05.881 DEBUG db: pool size=16 active=3
+00:07:06.225 WARN  api: slow query 858ms (threshold 500ms)
+00:07:06.245 DEBUG db: cache hit key=item:18518
+00:07:06.289 INFO  auth: request GET /v1/items/54591 200 in 154ms
+00:07:06.534 INFO  worker: heartbeat ok
+00:07:06.779 DEBUG db: pool size=16 active=0
+00:07:06.930 INFO  worker: request GET /v1/items/7865 200 in 658ms
+00:07:07.244 DEBUG auth: cache hit key=item:21018
+00:07:07.465 INFO  cache: heartbeat ok
+00:07:07.762 WARN  db: slow query 233ms (threshold 500ms)
+00:07:07.847 INFO  api: job 68355 completed in 387ms
+00:07:08.232 DEBUG cache: cache hit key=item:81140
+00:07:08.437 DEBUG auth: cache hit key=item:79310
+00:07:08.796 DEBUG cache: pool size=16 active=12
+00:07:08.995 DEBUG api: cache hit key=item:48691
+00:07:09.099 INFO  api: job 13684 completed in 80ms
+00:07:09.412 INFO  api: job 31396 completed in 289ms
+00:07:09.694 INFO  api: request GET /v1/items/27776 200 in 612ms
+00:07:10.086 INFO  worker: job 72312 completed in 207ms
+00:07:10.214 INFO  api: job 74728 completed in 579ms
+00:07:10.507 DEBUG api: pool size=16 active=2
+00:07:10.670 INFO  db: request GET /v1/items/98525 200 in 290ms
+00:07:10.931 DEBUG db: cache hit key=item:98546
+00:07:11.002 INFO  api: heartbeat ok
+00:07:11.058 WARN  worker: slow query 602ms (threshold 500ms)
+00:07:11.307 WARN  api: slow query 166ms (threshold 500ms)
+00:07:11.661 DEBUG api: pool size=16 active=7
+00:07:11.776 INFO  worker: heartbeat ok
+00:07:12.045 INFO  auth: heartbeat ok
+00:07:12.279 DEBUG db: cache hit key=item:38122
+00:07:12.304 INFO  cache: heartbeat ok
+00:07:12.387 WARN  cache: slow query 825ms (threshold 500ms)
+00:07:12.465 INFO  auth: job 11426 completed in 511ms
+00:07:12.702 INFO  worker: job 38746 completed in 166ms
+00:07:12.850 WARN  db: slow query 92ms (threshold 500ms)
+00:07:12.946 INFO  cache: heartbeat ok
+00:07:13.341 DEBUG worker: pool size=16 active=15
+00:07:13.366 INFO  db: job 52552 completed in 419ms
+00:07:13.596 INFO  auth: job 81872 completed in 322ms
+00:07:13.643 INFO  cache: heartbeat ok
+00:07:13.997 INFO  auth: request GET /v1/items/84393 200 in 59ms
+00:07:14.360 WARN  api: slow query 874ms (threshold 500ms)
+00:07:14.513 DEBUG worker: pool size=16 active=2
+00:07:14.632 DEBUG cache: pool size=16 active=11
+00:07:14.875 DEBUG auth: pool size=16 active=2
+00:07:14.972 INFO  api: heartbeat ok
+00:07:15.079 DEBUG db: pool size=16 active=10
+00:07:15.393 DEBUG worker: pool size=16 active=15
+00:07:15.456 INFO  cache: job 5018 completed in 559ms
+00:07:15.701 DEBUG worker: cache hit key=item:41968
+00:07:16.013 DEBUG api: pool size=16 active=13
+00:07:16.260 DEBUG api: cache hit key=item:27721
+00:07:16.653 INFO  cache: heartbeat ok
+00:07:16.700 DEBUG api: cache hit key=item:35902
+00:07:16.857 INFO  cache: heartbeat ok
+00:07:17.204 INFO  worker: job 7045 completed in 95ms
+00:07:17.384 INFO  worker: job 26032 completed in 358ms
+00:07:17.635 DEBUG auth: pool size=16 active=5
+00:07:17.996 DEBUG db: pool size=16 active=12
+00:07:18.006 WARN  auth: slow query 80ms (threshold 500ms)
+00:07:18.176 INFO  db: heartbeat ok
+00:07:18.256 DEBUG db: pool size=16 active=13
+00:07:18.395 WARN  api: slow query 853ms (threshold 500ms)
+00:07:18.724 DEBUG auth: pool size=16 active=6
+00:07:19.110 DEBUG cache: cache hit key=item:91285
+00:07:19.422 DEBUG worker: pool size=16 active=6
+00:07:19.774 WARN  api: slow query 834ms (threshold 500ms)
+00:07:19.787 INFO  db: job 65810 completed in 839ms
+00:07:20.150 DEBUG cache: pool size=16 active=11
+00:07:20.335 WARN  cache: slow query 784ms (threshold 500ms)
+00:07:20.398 DEBUG cache: cache hit key=item:56150
+00:07:20.686 WARN  worker: slow query 447ms (threshold 500ms)
+00:07:20.836 INFO  cache: heartbeat ok
+00:07:20.885 INFO  api: request GET /v1/items/85148 200 in 17ms
+00:07:20.943 DEBUG auth: pool size=16 active=14
+00:07:21.205 WARN  api: slow query 297ms (threshold 500ms)
+00:07:21.318 DEBUG cache: cache hit key=item:72298
+00:07:21.423 DEBUG api: pool size=16 active=14
+00:07:21.639 INFO  cache: heartbeat ok
+00:07:21.903 INFO  db: job 86335 completed in 271ms
+00:07:22.120 INFO  worker: heartbeat ok
+00:07:22.132 INFO  worker: request GET /v1/items/49075 200 in 861ms
+00:07:22.516 WARN  db: slow query 175ms (threshold 500ms)
+00:07:22.644 WARN  cache: slow query 632ms (threshold 500ms)
+00:07:22.675 WARN  cache: slow query 652ms (threshold 500ms)
+00:07:23.052 DEBUG cache: cache hit key=item:41698
+00:07:23.280 DEBUG api: cache hit key=item:93065
+00:07:23.543 INFO  auth: request GET /v1/items/51382 200 in 864ms
+00:07:23.831 DEBUG db: cache hit key=item:26708
+00:07:23.849 DEBUG api: pool size=16 active=4
+00:07:23.868 WARN  auth: slow query 586ms (threshold 500ms)
+00:07:23.885 INFO  worker: heartbeat ok
+00:07:23.985 DEBUG worker: cache hit key=item:38919
+00:07:24.361 DEBUG db: pool size=16 active=8
+00:07:24.408 DEBUG api: cache hit key=item:83675
+00:07:24.469 DEBUG auth: pool size=16 active=4
+00:07:24.618 INFO  worker: job 12161 completed in 80ms
+00:07:24.808 DEBUG cache: cache hit key=item:13196
+00:07:25.024 INFO  cache: request GET /v1/items/82010 200 in 79ms
+00:07:25.380 DEBUG cache: pool size=16 active=14
+00:07:25.467 DEBUG db: cache hit key=item:1330
+00:07:25.532 INFO  db: job 63428 completed in 629ms
+00:07:25.618 WARN  db: slow query 198ms (threshold 500ms)
+00:07:25.897 INFO  auth: request GET /v1/items/67076 200 in 780ms
+00:07:26.012 INFO  api: job 28438 completed in 31ms
+00:07:26.087 DEBUG api: cache hit key=item:95387
+00:07:26.229 INFO  cache: job 26115 completed in 95ms
+00:07:26.596 WARN  db: slow query 764ms (threshold 500ms)
+00:07:26.824 WARN  cache: slow query 257ms (threshold 500ms)
+00:07:26.930 INFO  db: heartbeat ok
+00:07:27.019 DEBUG cache: cache hit key=item:56816
+00:07:27.329 INFO  db: heartbeat ok
+00:07:27.644 DEBUG cache: pool size=16 active=11
+00:07:27.840 INFO  api: heartbeat ok
+00:07:28.106 INFO  auth: job 53715 completed in 301ms
+00:07:28.291 DEBUG api: pool size=16 active=10
+00:07:28.515 DEBUG db: cache hit key=item:32155
+00:07:28.856 INFO  db: job 19011 completed in 799ms
+00:07:28.923 INFO  db: request GET /v1/items/90216 200 in 12ms
+00:07:29.037 DEBUG auth: pool size=16 active=2
+00:07:29.239 INFO  auth: job 27811 completed in 540ms
+00:07:29.296 WARN  db: slow query 623ms (threshold 500ms)
+00:07:29.594 INFO  cache: heartbeat ok
+00:07:29.761 INFO  worker: job 25838 completed in 51ms
+00:07:30.021 INFO  db: request GET /v1/items/55213 200 in 123ms
+00:07:30.257 DEBUG auth: cache hit key=item:42845
+00:07:30.383 WARN  api: slow query 19ms (threshold 500ms)
+00:07:30.624 INFO  worker: job 52798 completed in 38ms
+00:07:30.649 INFO  api: job 9104 completed in 482ms
+00:07:30.866 INFO  db: heartbeat ok
+00:07:31.075 INFO  auth: request GET /v1/items/41049 200 in 506ms
+00:07:31.281 INFO  cache: job 64663 completed in 870ms
+00:07:31.477 WARN  api: slow query 230ms (threshold 500ms)
+00:07:31.487 DEBUG api: cache hit key=item:42318
+00:07:31.607 DEBUG api: cache hit key=item:25056
+00:07:31.887 INFO  api: request GET /v1/items/34038 200 in 804ms
+00:07:31.948 INFO  db: request GET /v1/items/9836 200 in 271ms
+00:07:32.305 WARN  cache: slow query 716ms (threshold 500ms)
+00:07:32.380 WARN  cache: slow query 130ms (threshold 500ms)
+00:07:32.460 WARN  cache: slow query 458ms (threshold 500ms)
+00:07:32.732 WARN  worker: slow query 490ms (threshold 500ms)
+00:07:32.880 INFO  cache: job 29601 completed in 95ms
+00:07:33.277 INFO  api: job 46270 completed in 572ms
+00:07:33.619 INFO  worker: heartbeat ok
+00:07:33.877 INFO  worker: request GET /v1/items/1721 200 in 687ms
+00:07:34.121 DEBUG worker: pool size=16 active=10
+00:07:34.232 WARN  auth: slow query 880ms (threshold 500ms)
+00:07:34.626 INFO  cache: job 85891 completed in 158ms
+00:07:34.685 DEBUG worker: cache hit key=item:47664
+00:07:35.007 WARN  worker: slow query 193ms (threshold 500ms)
+00:07:35.154 DEBUG worker: pool size=16 active=3
+00:07:35.234 DEBUG api: pool size=16 active=7
+00:07:35.247 DEBUG worker: pool size=16 active=15
+00:07:35.590 WARN  cache: slow query 272ms (threshold 500ms)
+00:07:35.876 INFO  db: request GET /v1/items/56555 200 in 218ms
+00:07:36.084 WARN  cache: slow query 342ms (threshold 500ms)
+00:07:36.314 INFO  db: job 12821 completed in 51ms
+00:07:36.693 DEBUG worker: pool size=16 active=12
+00:07:36.788 WARN  db: slow query 623ms (threshold 500ms)
+00:07:37.058 DEBUG api: pool size=16 active=7
+00:07:37.119 DEBUG api: cache hit key=item:6965
+00:07:37.246 INFO  auth: request GET /v1/items/13243 200 in 283ms
+00:07:37.568 INFO  cache: heartbeat ok
+00:07:37.685 INFO  db: heartbeat ok
+00:07:37.794 INFO  db: job 92518 completed in 611ms
+00:07:38.174 INFO  api: request GET /v1/items/24259 200 in 516ms
+00:07:38.557 INFO  worker: job 22313 completed in 323ms
+00:07:38.647 DEBUG db: cache hit key=item:59667
+00:07:38.993 DEBUG cache: pool size=16 active=5
+00:07:39.133 INFO  worker: request GET /v1/items/89025 200 in 779ms
+00:07:39.442 INFO  cache: job 76436 completed in 2ms
+00:07:39.573 DEBUG api: pool size=16 active=0
+00:07:39.868 INFO  db: heartbeat ok
+00:07:39.958 DEBUG api: cache hit key=item:13107
+00:07:40.194 DEBUG db: pool size=16 active=15
+00:07:40.328 INFO  cache: job 1778 completed in 848ms
+00:07:40.487 INFO  db: heartbeat ok
+00:07:40.549 INFO  auth: job 95449 completed in 656ms
+00:07:40.629 DEBUG worker: pool size=16 active=11
+00:07:40.888 INFO  worker: request GET /v1/items/75706 200 in 759ms
+00:07:41.077 DEBUG api: cache hit key=item:25408
+00:07:41.222 INFO  auth: heartbeat ok
+00:07:41.316 INFO  db: job 43411 completed in 401ms
+00:07:41.462 INFO  worker: job 5388 completed in 594ms
+00:07:41.826 INFO  auth: job 16117 completed in 444ms
+00:07:42.121 INFO  db: job 14443 completed in 9ms
+00:07:42.476 DEBUG cache: cache hit key=item:89250
+00:07:42.629 WARN  auth: slow query 167ms (threshold 500ms)
+00:07:42.883 INFO  api: job 38631 completed in 16ms
+00:07:42.908 DEBUG db: cache hit key=item:77736
+00:07:43.163 INFO  api: job 56404 completed in 361ms
+00:07:43.193 INFO  worker: job 45904 completed in 900ms
+00:07:43.455 INFO  auth: heartbeat ok
+00:07:43.533 INFO  worker: heartbeat ok
+00:07:43.686 DEBUG api: cache hit key=item:62021
+00:07:44.038 INFO  cache: heartbeat ok
+00:07:44.176 INFO  auth: job 40729 completed in 178ms
+00:07:44.528 INFO  auth: job 18243 completed in 700ms
+00:07:44.661 DEBUG cache: cache hit key=item:72652
+00:07:44.822 INFO  db: request GET /v1/items/74274 200 in 644ms
+00:07:45.106 DEBUG cache: cache hit key=item:57265
+00:07:45.380 DEBUG db: pool size=16 active=11
+00:07:45.624 INFO  cache: job 61152 completed in 431ms
+00:07:45.865 INFO  auth: request GET /v1/items/3464 200 in 786ms
+00:07:45.915 DEBUG auth: cache hit key=item:39635
+00:07:46.217 WARN  db: slow query 636ms (threshold 500ms)
+00:07:46.249 DEBUG worker: pool size=16 active=0
+00:07:46.490 WARN  cache: slow query 87ms (threshold 500ms)
+00:07:46.633 INFO  api: heartbeat ok
+00:07:46.786 WARN  cache: slow query 340ms (threshold 500ms)
+00:07:46.853 INFO  auth: heartbeat ok
+00:07:47.217 DEBUG auth: cache hit key=item:18895
+00:07:47.291 DEBUG worker: cache hit key=item:39439
+00:07:47.664 INFO  cache: request GET /v1/items/81745 200 in 705ms
+00:07:47.727 INFO  api: request GET /v1/items/20057 200 in 619ms
+00:07:47.998 INFO  worker: request GET /v1/items/26778 200 in 107ms
+00:07:48.015 WARN  cache: slow query 57ms (threshold 500ms)
+00:07:48.173 DEBUG cache: pool size=16 active=7
+00:07:48.457 INFO  auth: job 89303 completed in 450ms
+00:07:48.683 DEBUG api: cache hit key=item:24224
+00:07:48.775 WARN  auth: slow query 488ms (threshold 500ms)
+00:07:48.928 INFO  api: job 77171 completed in 505ms
+00:07:49.274 INFO  cache: job 50571 completed in 715ms
+00:07:49.516 DEBUG cache: pool size=16 active=9
+00:07:49.755 INFO  auth: request GET /v1/items/51044 200 in 12ms
+00:07:49.777 INFO  auth: heartbeat ok
+00:07:49.853 DEBUG cache: pool size=16 active=5
+00:07:50.041 WARN  auth: slow query 358ms (threshold 500ms)
+00:07:50.245 WARN  api: slow query 672ms (threshold 500ms)
+00:07:50.430 INFO  auth: heartbeat ok
+00:07:50.577 INFO  db: heartbeat ok
+00:07:50.774 DEBUG auth: pool size=16 active=16
+00:07:51.116 WARN  db: slow query 715ms (threshold 500ms)
+00:07:51.422 WARN  db: slow query 633ms (threshold 500ms)
+00:07:51.461 INFO  api: request GET /v1/items/96060 200 in 163ms
+00:07:51.515 INFO  api: heartbeat ok
+00:07:51.685 DEBUG worker: cache hit key=item:13820
+00:07:52.076 DEBUG api: pool size=16 active=8
+00:07:52.139 INFO  api: request GET /v1/items/57873 200 in 782ms
+00:07:52.454 INFO  api: heartbeat ok
+00:07:52.816 DEBUG cache: pool size=16 active=6
+00:07:52.921 INFO  cache: job 57346 completed in 696ms
+00:07:53.041 DEBUG worker: cache hit key=item:56894
+00:07:53.144 INFO  auth: request GET /v1/items/3178 200 in 645ms
+00:07:53.253 INFO  worker: request GET /v1/items/687 200 in 369ms
+00:07:53.548 WARN  api: slow query 190ms (threshold 500ms)
+00:07:53.807 DEBUG worker: cache hit key=item:74760
+00:07:54.068 INFO  db: job 81066 completed in 573ms
+00:07:54.107 DEBUG cache: pool size=16 active=2
+00:07:54.403 INFO  worker: request GET /v1/items/67797 200 in 306ms
+00:07:54.468 DEBUG worker: pool size=16 active=10
+00:07:54.484 DEBUG db: cache hit key=item:32950
+00:07:54.523 DEBUG db: cache hit key=item:9802
+00:07:54.793 WARN  auth: slow query 409ms (threshold 500ms)
+00:07:55.077 INFO  api: heartbeat ok
+00:07:55.416 INFO  api: request GET /v1/items/44309 200 in 432ms
+00:07:55.523 INFO  api: job 18257 completed in 210ms
+00:07:55.915 INFO  api: heartbeat ok
+00:07:56.208 WARN  api: slow query 73ms (threshold 500ms)
+00:07:56.519 INFO  auth: heartbeat ok
+00:07:56.590 INFO  api: job 13640 completed in 37ms
+00:07:56.854 DEBUG db: cache hit key=item:56560
+00:07:56.975 INFO  api: request GET /v1/items/3455 200 in 793ms
+00:07:57.253 WARN  cache: slow query 701ms (threshold 500ms)
+00:07:57.540 DEBUG api: pool size=16 active=12
+00:07:57.901 DEBUG cache: cache hit key=item:91926
+00:07:57.965 DEBUG api: pool size=16 active=11
+00:07:58.069 INFO  cache: job 7593 completed in 244ms
+00:07:58.121 WARN  api: slow query 423ms (threshold 500ms)
+00:07:58.133 INFO  worker: heartbeat ok
+00:07:58.202 DEBUG worker: pool size=16 active=10
+00:07:58.386 WARN  worker: slow query 133ms (threshold 500ms)
+00:07:58.636 INFO  api: heartbeat ok
+00:07:58.769 WARN  worker: slow query 723ms (threshold 500ms)
+00:07:58.886 DEBUG db: pool size=16 active=9
+00:07:59.225 DEBUG auth: cache hit key=item:35067
+00:07:59.283 INFO  db: request GET /v1/items/53849 200 in 723ms
+00:07:59.431 INFO  worker: request GET /v1/items/17975 200 in 862ms
+00:07:59.554 INFO  auth: job 27626 completed in 126ms
+00:07:59.930 DEBUG api: cache hit key=item:30816
+00:08:00.267 DEBUG api: pool size=16 active=1
+00:08:00.410 INFO  auth: job 50355 completed in 308ms
+00:08:00.445 INFO  auth: job 50324 completed in 508ms
+00:08:00.645 DEBUG cache: pool size=16 active=6
+00:08:00.844 DEBUG cache: cache hit key=item:69795
+00:08:00.865 WARN  db: slow query 624ms (threshold 500ms)
+00:08:01.004 WARN  worker: slow query 29ms (threshold 500ms)
+00:08:01.380 WARN  cache: slow query 802ms (threshold 500ms)
+00:08:01.440 WARN  cache: slow query 695ms (threshold 500ms)
+00:08:01.718 DEBUG cache: pool size=16 active=16
+00:08:01.856 DEBUG cache: cache hit key=item:61255
+00:08:01.928 INFO  db: request GET /v1/items/89470 200 in 281ms
+00:08:02.060 WARN  db: slow query 585ms (threshold 500ms)
+00:08:02.084 WARN  db: slow query 276ms (threshold 500ms)
+00:08:02.423 WARN  api: slow query 315ms (threshold 500ms)
+00:08:02.563 DEBUG cache: cache hit key=item:60651
+00:08:02.572 DEBUG api: pool size=16 active=6
+00:08:02.786 INFO  auth: request GET /v1/items/10427 200 in 284ms
+00:08:02.823 DEBUG worker: pool size=16 active=8
+00:08:02.960 DEBUG worker: pool size=16 active=5
+00:08:03.040 WARN  api: slow query 118ms (threshold 500ms)
+00:08:03.139 INFO  auth: heartbeat ok
+00:08:03.165 WARN  worker: slow query 732ms (threshold 500ms)
+00:08:03.301 INFO  db: request GET /v1/items/70837 200 in 736ms
+00:08:03.613 DEBUG db: cache hit key=item:14309
+00:08:03.845 INFO  auth: request GET /v1/items/10152 200 in 243ms
+00:08:04.016 WARN  db: slow query 426ms (threshold 500ms)
+00:08:04.349 DEBUG db: pool size=16 active=10
+00:08:04.664 INFO  db: job 53496 completed in 668ms
+00:08:04.909 INFO  auth: job 4084 completed in 165ms
+00:08:04.936 INFO  worker: job 77494 completed in 27ms
+00:08:05.252 DEBUG db: cache hit key=item:66952
+00:08:05.554 INFO  db: heartbeat ok
+00:08:05.895 INFO  worker: heartbeat ok
+00:08:05.939 DEBUG auth: cache hit key=item:65995
+00:08:06.219 INFO  api: heartbeat ok
+00:08:06.534 DEBUG auth: pool size=16 active=10
+00:08:06.676 DEBUG auth: cache hit key=item:38413
+00:08:06.805 INFO  worker: job 59746 completed in 323ms
+00:08:07.164 DEBUG cache: cache hit key=item:96050
+00:08:07.209 INFO  auth: job 66276 completed in 79ms
+00:08:07.548 DEBUG auth: pool size=16 active=13
+00:08:07.670 WARN  worker: slow query 251ms (threshold 500ms)
+00:08:08.020 WARN  worker: slow query 267ms (threshold 500ms)
+00:08:08.199 INFO  api: job 10684 completed in 419ms
+00:08:08.462 DEBUG auth: cache hit key=item:64776
+00:08:08.559 DEBUG api: pool size=16 active=13
+00:08:08.698 WARN  cache: slow query 104ms (threshold 500ms)
+00:08:08.720 DEBUG api: pool size=16 active=2
+00:08:08.792 WARN  auth: slow query 433ms (threshold 500ms)
+00:08:08.862 DEBUG auth: pool size=16 active=9
+00:08:08.927 INFO  db: job 77527 completed in 624ms
+00:08:09.301 INFO  api: request GET /v1/items/96830 200 in 364ms
+00:08:09.515 INFO  cache: heartbeat ok
+00:08:09.668 DEBUG worker: pool size=16 active=16
+00:08:09.715 DEBUG api: cache hit key=item:77799
+00:08:10.065 INFO  cache: heartbeat ok
+00:08:10.160 WARN  auth: slow query 792ms (threshold 500ms)
+00:08:10.283 INFO  cache: job 44711 completed in 50ms
+00:08:10.556 WARN  auth: slow query 293ms (threshold 500ms)
+00:08:10.757 INFO  worker: job 18770 completed in 43ms
+00:08:10.982 WARN  db: slow query 631ms (threshold 500ms)
+00:08:11.037 INFO  db: job 21705 completed in 122ms
+00:08:11.182 DEBUG cache: pool size=16 active=9
+00:08:11.319 WARN  api: slow query 683ms (threshold 500ms)
+00:08:11.396 INFO  worker: request GET /v1/items/72374 200 in 859ms
+00:08:11.787 DEBUG api: cache hit key=item:78433
+00:08:11.795 DEBUG api: pool size=16 active=9
+00:08:12.092 DEBUG cache: pool size=16 active=14
+00:08:12.248 INFO  api: request GET /v1/items/58250 200 in 443ms
+00:08:12.387 INFO  worker: request GET /v1/items/36498 200 in 750ms
+00:08:12.573 INFO  worker: request GET /v1/items/95337 200 in 77ms
+00:08:12.658 WARN  db: slow query 465ms (threshold 500ms)
+00:08:13.007 INFO  db: request GET /v1/items/5028 200 in 444ms
+00:08:13.373 WARN  db: slow query 862ms (threshold 500ms)
+00:08:13.702 INFO  api: heartbeat ok
+00:08:13.819 INFO  worker: heartbeat ok
+00:08:14.072 DEBUG cache: cache hit key=item:37041
+00:08:14.402 INFO  auth: request GET /v1/items/94803 200 in 768ms
+00:08:14.408 DEBUG api: pool size=16 active=6
+00:08:14.776 DEBUG api: cache hit key=item:54809
+00:08:15.095 DEBUG auth: pool size=16 active=11
+00:08:15.347 WARN  worker: slow query 861ms (threshold 500ms)
+00:08:15.501 INFO  cache: heartbeat ok
+00:08:15.812 INFO  auth: job 63041 completed in 303ms
+00:08:15.929 INFO  db: request GET /v1/items/54998 200 in 458ms
+00:08:16.060 INFO  cache: heartbeat ok
+00:08:16.228 INFO  api: heartbeat ok
+00:08:16.593 DEBUG cache: cache hit key=item:64118
+00:08:16.949 DEBUG api: cache hit key=item:38133
+00:08:17.064 DEBUG api: pool size=16 active=10
+00:08:17.202 INFO  db: heartbeat ok
+00:08:17.424 DEBUG db: pool size=16 active=15
+00:08:17.801 DEBUG db: cache hit key=item:83397
+00:08:17.963 DEBUG cache: pool size=16 active=5
+00:08:18.242 DEBUG api: cache hit key=item:80387
+00:08:18.313 WARN  auth: slow query 740ms (threshold 500ms)
+00:08:18.512 INFO  db: request GET /v1/items/46230 200 in 786ms
+00:08:18.852 INFO  auth: request GET /v1/items/27586 200 in 371ms
+00:08:18.937 WARN  cache: slow query 235ms (threshold 500ms)
+00:08:19.024 INFO  db: job 54185 completed in 221ms
+00:08:19.035 INFO  api: request GET /v1/items/98976 200 in 540ms
+00:08:19.296 DEBUG cache: pool size=16 active=9
+00:08:19.455 INFO  worker: request GET /v1/items/82780 200 in 791ms
+00:08:19.477 INFO  api: job 49527 completed in 672ms
+00:08:19.549 INFO  db: heartbeat ok
+00:08:19.812 INFO  cache: heartbeat ok
+00:08:19.865 INFO  auth: heartbeat ok
+00:08:20.035 DEBUG auth: pool size=16 active=9
+00:08:20.180 DEBUG worker: pool size=16 active=15
+00:08:20.377 INFO  cache: job 12198 completed in 228ms
+00:08:20.669 INFO  cache: job 37280 completed in 720ms
+00:08:20.799 DEBUG api: pool size=16 active=12
+00:08:20.994 WARN  api: slow query 230ms (threshold 500ms)
+00:08:21.202 DEBUG cache: cache hit key=item:48474
+00:08:21.536 INFO  db: job 18845 completed in 830ms
+00:08:21.589 WARN  worker: slow query 886ms (threshold 500ms)
+00:08:21.897 DEBUG api: cache hit key=item:18525
+00:08:22.169 INFO  auth: heartbeat ok
+00:08:22.566 DEBUG db: pool size=16 active=10
+00:08:22.648 INFO  db: request GET /v1/items/90309 200 in 579ms
+00:08:22.655 INFO  worker: job 98965 completed in 576ms
+00:08:22.939 DEBUG db: pool size=16 active=10
+00:08:23.180 INFO  cache: heartbeat ok
+00:08:23.238 DEBUG api: pool size=16 active=0
+00:08:23.325 WARN  api: slow query 203ms (threshold 500ms)
+00:08:23.388 INFO  cache: request GET /v1/items/64905 200 in 175ms
+00:08:23.642 DEBUG auth: cache hit key=item:54808
+00:08:23.798 INFO  cache: request GET /v1/items/38565 200 in 738ms
+00:08:24.070 INFO  auth: job 48711 completed in 578ms
+00:08:24.147 INFO  auth: job 89788 completed in 210ms
+00:08:24.417 WARN  db: slow query 474ms (threshold 500ms)
+00:08:24.591 INFO  worker: heartbeat ok
+00:08:24.601 INFO  cache: job 23492 completed in 154ms
+00:08:24.640 INFO  db: request GET /v1/items/91943 200 in 193ms
+00:08:25.000 INFO  auth: request GET /v1/items/60109 200 in 339ms
+00:08:25.036 WARN  cache: slow query 161ms (threshold 500ms)
+00:08:25.220 INFO  auth: heartbeat ok
+00:08:25.323 INFO  db: job 55859 completed in 599ms
+00:08:25.516 WARN  cache: slow query 575ms (threshold 500ms)
+00:08:25.560 WARN  worker: slow query 749ms (threshold 500ms)
+00:08:25.708 DEBUG db: cache hit key=item:73881
+00:08:25.980 WARN  cache: slow query 590ms (threshold 500ms)
+00:08:26.362 WARN  cache: slow query 173ms (threshold 500ms)
+00:08:26.485 DEBUG api: cache hit key=item:80600
+00:08:26.574 DEBUG api: pool size=16 active=1
+00:08:26.649 WARN  cache: slow query 681ms (threshold 500ms)
+00:08:26.821 INFO  auth: job 99616 completed in 121ms
+00:08:27.112 DEBUG cache: pool size=16 active=15
+00:08:27.298 INFO  auth: job 41547 completed in 544ms
+00:08:27.612 DEBUG worker: cache hit key=item:83070
+00:08:27.981 DEBUG cache: cache hit key=item:73465
+00:08:28.341 INFO  api: job 73126 completed in 446ms
+00:08:28.437 INFO  db: request GET /v1/items/61090 200 in 790ms
+00:08:28.814 DEBUG worker: pool size=16 active=6
+00:08:29.014 INFO  worker: job 97994 completed in 11ms
+00:08:29.245 INFO  auth: job 25545 completed in 6ms
+00:08:29.418 INFO  db: request GET /v1/items/33261 200 in 515ms
+00:08:29.733 INFO  api: job 84833 completed in 282ms
+00:08:29.941 INFO  db: request GET /v1/items/35937 200 in 641ms
+00:08:30.238 INFO  cache: request GET /v1/items/79633 200 in 648ms
+00:08:30.494 DEBUG cache: cache hit key=item:98296
+00:08:30.518 INFO  api: job 80337 completed in 731ms
+00:08:30.884 INFO  worker: heartbeat ok
+00:08:30.950 INFO  cache: request GET /v1/items/83556 200 in 728ms
+00:08:31.115 INFO  auth: request GET /v1/items/36370 200 in 874ms
+00:08:31.455 WARN  api: slow query 858ms (threshold 500ms)
+00:08:31.823 DEBUG auth: cache hit key=item:94652
+00:08:31.835 INFO  cache: heartbeat ok
+00:08:31.873 DEBUG auth: cache hit key=item:19335
+00:08:31.920 DEBUG cache: cache hit key=item:5834
+00:08:32.277 WARN  cache: slow query 651ms (threshold 500ms)
+00:08:32.441 INFO  auth: job 45965 completed in 121ms
+00:08:32.684 WARN  api: slow query 475ms (threshold 500ms)
+00:08:32.748 INFO  worker: request GET /v1/items/95624 200 in 89ms
+00:08:32.915 WARN  api: slow query 808ms (threshold 500ms)
+00:08:33.031 INFO  db: heartbeat ok
+00:08:33.193 INFO  worker: heartbeat ok
+00:08:33.356 INFO  cache: request GET /v1/items/92526 200 in 294ms
+00:08:33.503 DEBUG auth: cache hit key=item:41359
+00:08:33.604 INFO  worker: job 23215 completed in 303ms
+00:08:33.966 DEBUG db: pool size=16 active=11
+00:08:34.267 INFO  db: job 84126 completed in 536ms
+00:08:34.595 INFO  worker: heartbeat ok
+00:08:34.679 WARN  auth: slow query 720ms (threshold 500ms)
+00:08:34.861 INFO  db: heartbeat ok
+00:08:35.148 INFO  db: heartbeat ok
+00:08:35.285 DEBUG cache: cache hit key=item:34190
+00:08:35.554 INFO  worker: heartbeat ok
+00:08:35.859 INFO  db: job 73895 completed in 387ms
+00:08:36.029 INFO  api: heartbeat ok
+00:08:36.115 DEBUG cache: pool size=16 active=3
+00:08:36.215 INFO  db: job 21332 completed in 479ms
+00:08:36.605 INFO  cache: request GET /v1/items/80821 200 in 468ms
+00:08:36.984 DEBUG cache: pool size=16 active=11
+00:08:37.296 INFO  cache: job 88940 completed in 411ms
+00:08:37.321 DEBUG auth: cache hit key=item:14137
+00:08:37.463 WARN  cache: slow query 30ms (threshold 500ms)
+00:08:37.730 DEBUG db: cache hit key=item:78231
+00:08:37.836 WARN  worker: slow query 680ms (threshold 500ms)
+00:08:37.868 INFO  db: request GET /v1/items/18542 200 in 821ms
+00:08:38.107 DEBUG worker: pool size=16 active=4
+00:08:38.214 DEBUG db: cache hit key=item:40309
+00:08:38.339 DEBUG cache: cache hit key=item:11819
+00:08:38.422 INFO  auth: heartbeat ok
+00:08:38.508 INFO  api: job 61709 completed in 564ms
+00:08:38.870 DEBUG cache: cache hit key=item:87614
+00:08:39.236 DEBUG api: cache hit key=item:50801
+00:08:39.631 DEBUG cache: cache hit key=item:42876
+00:08:39.941 DEBUG auth: pool size=16 active=15
+00:08:40.288 INFO  auth: heartbeat ok
+00:08:40.686 DEBUG db: cache hit key=item:47485
+00:08:40.691 WARN  auth: slow query 408ms (threshold 500ms)
+00:08:41.026 DEBUG worker: cache hit key=item:65530
+00:08:41.139 INFO  cache: job 12171 completed in 348ms
+00:08:41.478 DEBUG cache: cache hit key=item:19759
+00:08:41.681 INFO  cache: heartbeat ok
+00:08:41.777 DEBUG cache: cache hit key=item:89436
+00:08:42.020 INFO  db: request GET /v1/items/89924 200 in 751ms
+00:08:42.360 DEBUG api: pool size=16 active=4
+00:08:42.659 WARN  cache: slow query 466ms (threshold 500ms)
+00:08:42.912 INFO  cache: heartbeat ok
+00:08:43.072 DEBUG db: pool size=16 active=3
+00:08:43.386 DEBUG auth: pool size=16 active=15
+00:08:43.755 INFO  auth: job 47824 completed in 115ms
+00:08:43.977 WARN  cache: slow query 82ms (threshold 500ms)
+00:08:43.985 INFO  auth: job 33796 completed in 203ms
+00:08:44.304 INFO  cache: heartbeat ok
+00:08:44.453 INFO  api: request GET /v1/items/64176 200 in 472ms
+00:08:44.483 WARN  db: slow query 436ms (threshold 500ms)
+00:08:44.833 INFO  api: job 71140 completed in 274ms
+00:08:44.988 INFO  cache: job 2297 completed in 458ms
+00:08:45.145 INFO  api: heartbeat ok
+00:08:45.524 INFO  auth: request GET /v1/items/96821 200 in 406ms
+00:08:45.618 INFO  auth: request GET /v1/items/12396 200 in 130ms
+00:08:45.947 DEBUG cache: pool size=16 active=14
+00:08:46.304 WARN  worker: slow query 841ms (threshold 500ms)
+00:08:46.600 DEBUG api: pool size=16 active=11
+00:08:46.624 DEBUG auth: cache hit key=item:94872
+00:08:46.824 WARN  api: slow query 653ms (threshold 500ms)
+00:08:47.045 DEBUG api: pool size=16 active=8
+00:08:47.419 INFO  api: heartbeat ok
+00:08:47.716 INFO  db: job 80686 completed in 527ms
+00:08:48.076 INFO  db: request GET /v1/items/75149 200 in 485ms
+00:08:48.470 DEBUG db: pool size=16 active=5
+00:08:48.616 WARN  api: slow query 409ms (threshold 500ms)
+00:08:48.968 INFO  db: job 663 completed in 417ms
+00:08:48.982 DEBUG worker: pool size=16 active=14
+00:08:49.293 INFO  db: heartbeat ok
+00:08:49.307 INFO  db: heartbeat ok
+00:08:49.684 INFO  auth: heartbeat ok
+00:08:50.014 WARN  db: slow query 399ms (threshold 500ms)
+00:08:50.304 INFO  db: request GET /v1/items/44643 200 in 328ms
+00:08:50.536 DEBUG cache: cache hit key=item:97331
+00:08:50.813 INFO  worker: heartbeat ok
+00:08:51.024 INFO  auth: request GET /v1/items/10304 200 in 647ms
+00:08:51.316 INFO  api: job 27205 completed in 766ms
+00:08:51.510 INFO  db: job 98417 completed in 323ms
+00:08:51.860 DEBUG api: pool size=16 active=5
+00:08:52.184 INFO  auth: job 56562 completed in 426ms
+00:08:52.573 INFO  auth: job 97525 completed in 503ms
+00:08:52.770 WARN  worker: slow query 622ms (threshold 500ms)
+00:08:52.824 DEBUG worker: pool size=16 active=9
+00:08:52.920 DEBUG cache: cache hit key=item:72099
+00:08:53.309 DEBUG cache: cache hit key=item:78545
+00:08:53.708 INFO  api: job 87063 completed in 704ms
+00:08:53.970 WARN  auth: slow query 231ms (threshold 500ms)
+00:08:54.228 DEBUG db: pool size=16 active=5
+00:08:54.437 INFO  api: job 69818 completed in 850ms
+00:08:54.832 DEBUG worker: pool size=16 active=12
+00:08:55.134 INFO  cache: heartbeat ok
+00:08:55.464 INFO  auth: request GET /v1/items/29386 200 in 142ms
+00:08:55.510 WARN  auth: slow query 419ms (threshold 500ms)
+00:08:55.681 WARN  worker: slow query 583ms (threshold 500ms)
+00:08:56.036 INFO  db: request GET /v1/items/2978 200 in 761ms
+00:08:56.323 WARN  worker: slow query 469ms (threshold 500ms)
+00:08:56.698 DEBUG worker: cache hit key=item:61889
+00:08:56.868 DEBUG db: cache hit key=item:8496
+00:08:57.168 DEBUG cache: pool size=16 active=14
+00:08:57.296 DEBUG cache: cache hit key=item:65565
+00:08:57.610 INFO  worker: job 32095 completed in 474ms
+00:08:57.618 INFO  api: heartbeat ok
+00:08:57.889 DEBUG cache: pool size=16 active=13
+00:08:58.027 INFO  auth: heartbeat ok
+00:08:58.256 DEBUG api: pool size=16 active=12
+00:08:58.632 INFO  db: request GET /v1/items/52355 200 in 734ms
+00:08:58.959 INFO  cache: heartbeat ok
+00:08:59.017 DEBUG db: cache hit key=item:99345
+00:08:59.391 DEBUG db: cache hit key=item:54119
+00:08:59.468 DEBUG cache: cache hit key=item:27537
+00:08:59.641 INFO  api: heartbeat ok
+00:09:00.031 DEBUG db: cache hit key=item:44885
+00:09:00.205 DEBUG db: pool size=16 active=1
+00:09:00.599 DEBUG worker: cache hit key=item:68391
+00:09:00.717 INFO  auth: job 47543 completed in 731ms
+00:09:00.879 INFO  worker: heartbeat ok
+00:09:01.127 INFO  cache: heartbeat ok
+00:09:01.512 INFO  worker: heartbeat ok
+00:09:01.713 INFO  worker: job 3671 completed in 872ms
+00:09:02.016 INFO  worker: job 76577 completed in 13ms
+00:09:02.207 INFO  auth: heartbeat ok
+00:09:02.419 DEBUG auth: pool size=16 active=4
+00:09:02.724 WARN  db: slow query 384ms (threshold 500ms)
+00:09:02.977 INFO  worker: heartbeat ok
+00:09:03.229 DEBUG api: pool size=16 active=10
+00:09:03.349 INFO  worker: job 29401 completed in 154ms
+00:09:03.665 INFO  api: heartbeat ok
+00:09:03.925 DEBUG auth: pool size=16 active=16
+00:09:04.046 INFO  worker: heartbeat ok
+00:09:04.255 INFO  api: heartbeat ok
+00:09:04.398 WARN  auth: slow query 551ms (threshold 500ms)
+00:09:04.431 DEBUG auth: pool size=16 active=7
+00:09:04.567 INFO  worker: heartbeat ok
+00:09:04.688 INFO  cache: heartbeat ok
+00:09:04.975 INFO  api: job 97401 completed in 195ms
+00:09:05.047 WARN  db: slow query 213ms (threshold 500ms)
+00:09:05.176 WARN  auth: slow query 476ms (threshold 500ms)
+00:09:05.455 INFO  db: request GET /v1/items/83088 200 in 75ms
+00:09:05.704 INFO  cache: request GET /v1/items/10930 200 in 488ms
+00:09:05.760 WARN  auth: slow query 613ms (threshold 500ms)
+00:09:05.918 WARN  api: slow query 441ms (threshold 500ms)
+00:09:06.291 DEBUG worker: pool size=16 active=14
+00:09:06.296 INFO  cache: job 78821 completed in 278ms
+00:09:06.624 DEBUG db: cache hit key=item:66492
+00:09:06.774 INFO  db: heartbeat ok
+00:09:06.953 INFO  auth: job 65938 completed in 317ms
+00:09:07.015 DEBUG cache: cache hit key=item:855
+00:09:07.260 DEBUG worker: pool size=16 active=13
+00:09:07.609 INFO  api: job 58091 completed in 351ms
+00:09:07.713 INFO  worker: request GET /v1/items/27947 200 in 315ms
+00:09:07.874 INFO  auth: job 61850 completed in 106ms
+00:09:08.191 DEBUG auth: cache hit key=item:88066
+00:09:08.276 DEBUG cache: cache hit key=item:22516
+00:09:08.593 INFO  worker: heartbeat ok
+00:09:08.932 WARN  cache: slow query 276ms (threshold 500ms)
+00:09:09.071 DEBUG db: pool size=16 active=9
+00:09:09.246 INFO  db: heartbeat ok
+00:09:09.408 DEBUG auth: pool size=16 active=13
+00:09:09.415 DEBUG api: pool size=16 active=4
+00:09:09.653 INFO  api: job 92320 completed in 208ms
+00:09:09.996 INFO  db: heartbeat ok
+00:09:10.013 INFO  cache: job 50123 completed in 334ms
+00:09:10.128 WARN  auth: slow query 877ms (threshold 500ms)
+00:09:10.187 INFO  worker: request GET /v1/items/21027 200 in 334ms
+00:09:10.561 WARN  cache: slow query 800ms (threshold 500ms)
+00:09:10.918 INFO  cache: heartbeat ok
+00:09:10.953 INFO  api: request GET /v1/items/83838 200 in 351ms
+00:09:11.233 INFO  cache: job 37256 completed in 114ms
+00:09:11.306 INFO  api: heartbeat ok
+00:09:11.388 DEBUG auth: cache hit key=item:39172
+00:09:11.680 INFO  cache: request GET /v1/items/32143 200 in 336ms
+00:09:11.970 WARN  db: slow query 23ms (threshold 500ms)
+00:09:12.370 INFO  db: request GET /v1/items/47348 200 in 792ms
+00:09:12.757 DEBUG worker: cache hit key=item:42110
+00:09:12.997 INFO  db: job 26082 completed in 694ms
+00:09:13.132 WARN  api: slow query 123ms (threshold 500ms)
+00:09:13.355 DEBUG cache: pool size=16 active=16
+00:09:13.390 WARN  db: slow query 580ms (threshold 500ms)
+00:09:13.411 WARN  db: slow query 504ms (threshold 500ms)
+00:09:13.710 INFO  api: job 96264 completed in 78ms
+00:09:14.000 INFO  auth: request GET /v1/items/20739 200 in 818ms
+00:09:14.049 WARN  cache: slow query 666ms (threshold 500ms)
+00:09:14.438 INFO  cache: request GET /v1/items/36290 200 in 477ms
+00:09:14.821 DEBUG db: cache hit key=item:9572
+00:09:15.058 WARN  cache: slow query 412ms (threshold 500ms)
+00:09:15.066 WARN  cache: slow query 9ms (threshold 500ms)
+00:09:15.236 DEBUG worker: pool size=16 active=7
+00:09:15.540 INFO  db: heartbeat ok
+00:09:15.939 WARN  db: slow query 889ms (threshold 500ms)
+00:09:16.040 DEBUG worker: cache hit key=item:40434
+00:09:16.058 WARN  auth: slow query 799ms (threshold 500ms)
+00:09:16.339 INFO  api: job 42921 completed in 892ms
+00:09:16.461 INFO  worker: heartbeat ok
+00:09:16.683 INFO  worker: job 28474 completed in 791ms
+00:09:16.701 DEBUG cache: cache hit key=item:16137
+00:09:16.719 DEBUG worker: pool size=16 active=14
+00:09:16.948 DEBUG worker: pool size=16 active=12
+00:09:17.255 INFO  api: request GET /v1/items/22951 200 in 519ms
+00:09:17.322 DEBUG worker: cache hit key=item:15776
+00:09:17.710 INFO  cache: job 25033 completed in 216ms
+00:09:17.974 INFO  cache: job 33461 completed in 521ms
+00:09:18.212 INFO  api: request GET /v1/items/49812 200 in 823ms
+00:09:18.421 INFO  db: request GET /v1/items/47238 200 in 318ms
+00:09:18.648 INFO  db: heartbeat ok
+00:09:18.986 INFO  cache: heartbeat ok
+00:09:19.364 INFO  db: heartbeat ok
+00:09:19.459 WARN  api: slow query 532ms (threshold 500ms)
+00:09:19.535 INFO  cache: heartbeat ok
+00:09:19.845 DEBUG db: cache hit key=item:48720
+00:09:19.930 DEBUG worker: pool size=16 active=4
+00:09:20.314 INFO  worker: heartbeat ok
+00:09:20.334 DEBUG worker: pool size=16 active=11
+00:09:20.474 WARN  db: slow query 803ms (threshold 500ms)
+00:09:20.648 INFO  cache: request GET /v1/items/4486 200 in 753ms
+00:09:20.861 INFO  auth: request GET /v1/items/49419 200 in 781ms
+00:09:20.952 DEBUG api: cache hit key=item:1959
+00:09:21.004 DEBUG api: pool size=16 active=14
+00:09:21.221 WARN  cache: slow query 878ms (threshold 500ms)
+00:09:21.385 DEBUG cache: pool size=16 active=10
+00:09:21.726 WARN  db: slow query 685ms (threshold 500ms)
+00:09:21.975 DEBUG auth: pool size=16 active=7
+00:09:22.243 DEBUG worker: cache hit key=item:29564
+00:09:22.628 INFO  cache: request GET /v1/items/37002 200 in 630ms
+00:09:22.760 DEBUG db: cache hit key=item:24200
+00:09:22.933 INFO  cache: heartbeat ok
+00:09:23.202 WARN  db: slow query 135ms (threshold 500ms)
+00:09:23.423 INFO  worker: job 75939 completed in 755ms
+00:09:23.810 DEBUG api: pool size=16 active=0
+00:09:23.888 INFO  api: heartbeat ok
+00:09:24.058 INFO  auth: request GET /v1/items/63017 200 in 496ms
+00:09:24.159 INFO  auth: heartbeat ok
+00:09:24.396 WARN  db: slow query 451ms (threshold 500ms)
+00:09:24.782 INFO  auth: job 44218 completed in 346ms
+00:09:24.917 INFO  cache: job 71946 completed in 468ms
+00:09:25.264 INFO  auth: job 34455 completed in 65ms
+00:09:25.487 INFO  api: heartbeat ok
+00:09:25.608 DEBUG api: pool size=16 active=9
+00:09:25.677 INFO  db: job 59319 completed in 447ms
+00:09:25.940 DEBUG cache: cache hit key=item:66966
+00:09:26.293 DEBUG api: cache hit key=item:26042
+00:09:26.567 WARN  worker: slow query 881ms (threshold 500ms)
+00:09:26.840 INFO  auth: request GET /v1/items/47535 200 in 553ms
+00:09:27.200 WARN  worker: slow query 163ms (threshold 500ms)
+00:09:27.553 DEBUG auth: cache hit key=item:29657
+00:09:27.834 WARN  cache: slow query 286ms (threshold 500ms)
+00:09:28.044 INFO  cache: job 68387 completed in 432ms
+00:09:28.288 INFO  worker: job 94575 completed in 308ms
+00:09:28.331 INFO  auth: job 87572 completed in 320ms
+00:09:28.711 WARN  auth: slow query 61ms (threshold 500ms)
+00:09:28.787 DEBUG cache: cache hit key=item:21005
+00:09:28.992 DEBUG cache: cache hit key=item:51250
+00:09:29.124 INFO  api: job 29663 completed in 283ms
+00:09:29.334 INFO  auth: request GET /v1/items/88122 200 in 156ms
+00:09:29.566 DEBUG db: cache hit key=item:99692
+00:09:29.897 INFO  auth: request GET /v1/items/40785 200 in 537ms
+00:09:30.297 INFO  auth: heartbeat ok
+00:09:30.454 INFO  auth: request GET /v1/items/97375 200 in 625ms
+00:09:30.537 INFO  db: request GET /v1/items/35666 200 in 42ms
+00:09:30.672 INFO  cache: request GET /v1/items/55825 200 in 600ms
+00:09:31.040 INFO  cache: heartbeat ok
+00:09:31.312 INFO  api: request GET /v1/items/95914 200 in 618ms
+00:09:31.440 INFO  cache: heartbeat ok
+00:09:31.474 INFO  api: heartbeat ok
+00:09:31.607 INFO  auth: heartbeat ok
+00:09:31.794 INFO  api: request GET /v1/items/13256 200 in 731ms
+00:09:31.923 WARN  cache: slow query 606ms (threshold 500ms)
+00:09:32.268 INFO  api: job 92869 completed in 500ms
+00:09:32.583 WARN  cache: slow query 617ms (threshold 500ms)
+00:09:32.890 INFO  api: heartbeat ok
+00:09:33.286 DEBUG db: cache hit key=item:76038
+00:09:33.492 INFO  api: heartbeat ok
+00:09:33.732 WARN  auth: slow query 409ms (threshold 500ms)
+00:09:34.079 INFO  worker: request GET /v1/items/74309 200 in 186ms
+00:09:34.406 INFO  api: job 38310 completed in 423ms
+00:09:34.784 DEBUG db: pool size=16 active=11
+00:09:34.969 DEBUG db: cache hit key=item:58460
+00:09:35.140 DEBUG db: pool size=16 active=10
+00:09:35.524 DEBUG db: pool size=16 active=15
+00:09:35.574 INFO  db: job 80794 completed in 552ms
+00:09:35.741 INFO  api: job 94627 completed in 93ms
+00:09:35.906 WARN  cache: slow query 191ms (threshold 500ms)
+00:09:36.014 INFO  cache: job 45954 completed in 346ms
+00:09:36.204 DEBUG worker: cache hit key=item:42305
+00:09:36.306 WARN  db: slow query 718ms (threshold 500ms)
+00:09:36.698 WARN  auth: slow query 408ms (threshold 500ms)
+00:09:36.804 INFO  api: request GET /v1/items/93280 200 in 613ms
+00:09:36.943 DEBUG db: cache hit key=item:69839
+00:09:37.016 DEBUG api: pool size=16 active=9
+00:09:37.335 WARN  api: slow query 231ms (threshold 500ms)
+00:09:37.360 DEBUG auth: cache hit key=item:20318
+00:09:37.378 DEBUG worker: pool size=16 active=7
+00:09:37.498 DEBUG worker: pool size=16 active=9
+00:09:37.627 INFO  auth: request GET /v1/items/63344 200 in 859ms
+00:09:37.844 WARN  auth: slow query 197ms (threshold 500ms)
+00:09:37.944 WARN  auth: slow query 643ms (threshold 500ms)
+00:09:38.331 INFO  db: job 34545 completed in 442ms
+00:09:38.522 DEBUG db: cache hit key=item:70828
+00:09:38.881 DEBUG db: cache hit key=item:92070
+00:09:38.935 WARN  cache: slow query 322ms (threshold 500ms)
+00:09:39.249 DEBUG db: cache hit key=item:94053
+00:09:39.492 INFO  auth: job 6974 completed in 472ms
+00:09:39.751 WARN  cache: slow query 176ms (threshold 500ms)
+00:09:40.042 DEBUG auth: pool size=16 active=11
+00:09:40.291 INFO  worker: heartbeat ok
+00:09:40.329 INFO  db: heartbeat ok
+00:09:40.699 WARN  cache: slow query 722ms (threshold 500ms)
+00:09:40.906 DEBUG cache: cache hit key=item:40610
+00:09:41.080 DEBUG auth: cache hit key=item:66579
+00:09:41.477 WARN  auth: slow query 884ms (threshold 500ms)
+00:09:41.794 INFO  db: request GET /v1/items/76998 200 in 123ms
+00:09:42.113 INFO  auth: request GET /v1/items/54226 200 in 748ms
+00:09:42.493 DEBUG worker: cache hit key=item:78844
+00:09:42.590 INFO  cache: request GET /v1/items/95508 200 in 123ms
+00:09:42.640 INFO  cache: request GET /v1/items/75236 200 in 718ms
+00:09:42.853 DEBUG cache: pool size=16 active=10
+00:09:42.951 INFO  db: request GET /v1/items/46552 200 in 182ms
+00:09:43.085 DEBUG api: pool size=16 active=12
+00:09:43.192 DEBUG db: cache hit key=item:84834
+00:09:43.370 DEBUG api: pool size=16 active=0
+00:09:43.685 INFO  auth: request GET /v1/items/7753 200 in 700ms
+00:09:43.738 DEBUG api: cache hit key=item:69353
+00:09:43.910 DEBUG db: pool size=16 active=11
+00:09:43.950 DEBUG worker: cache hit key=item:83425
+00:09:44.048 WARN  worker: slow query 100ms (threshold 500ms)
+00:09:44.360 INFO  auth: job 23191 completed in 452ms
+00:09:44.624 DEBUG cache: cache hit key=item:3977
+00:09:44.904 INFO  db: request GET /v1/items/38199 200 in 111ms
+00:09:45.258 DEBUG auth: cache hit key=item:67960
+00:09:45.517 DEBUG auth: cache hit key=item:20350
+00:09:45.754 INFO  auth: heartbeat ok
+00:09:45.818 INFO  auth: heartbeat ok
+00:09:46.010 DEBUG worker: cache hit key=item:64326
+00:09:46.036 INFO  api: job 62971 completed in 831ms
+00:09:46.307 INFO  db: request GET /v1/items/69120 200 in 577ms
+00:09:46.513 WARN  worker: slow query 329ms (threshold 500ms)
+00:09:46.747 DEBUG db: cache hit key=item:82096
+00:09:46.974 DEBUG api: pool size=16 active=15
+00:09:47.032 INFO  auth: job 63453 completed in 625ms
+00:09:47.193 DEBUG db: pool size=16 active=1
+00:09:47.468 INFO  worker: request GET /v1/items/11690 200 in 315ms
+00:09:47.801 INFO  api: job 70031 completed in 29ms
+00:09:47.961 DEBUG worker: pool size=16 active=1
+00:09:48.316 DEBUG auth: pool size=16 active=5
+00:09:48.581 INFO  api: job 28115 completed in 102ms
+00:09:48.681 DEBUG db: cache hit key=item:9564
+00:09:48.939 DEBUG auth: cache hit key=item:83942
+00:09:48.967 DEBUG worker: pool size=16 active=9
+00:09:48.974 DEBUG db: cache hit key=item:23208
+00:09:49.169 DEBUG api: pool size=16 active=7
+00:09:49.492 INFO  db: heartbeat ok
+00:09:49.601 INFO  db: heartbeat ok
+00:09:49.818 DEBUG cache: pool size=16 active=6
+00:09:50.072 INFO  auth: job 1368 completed in 642ms
+00:09:50.098 INFO  cache: heartbeat ok
+00:09:50.139 INFO  api: heartbeat ok
+00:09:50.178 DEBUG auth: cache hit key=item:42911
+00:09:50.531 INFO  cache: heartbeat ok
+00:09:50.681 WARN  db: slow query 780ms (threshold 500ms)
+00:09:50.888 DEBUG api: cache hit key=item:72713
+00:09:50.995 DEBUG auth: cache hit key=item:4679
+00:09:51.055 INFO  worker: request GET /v1/items/4985 200 in 854ms
+00:09:51.154 INFO  api: request GET /v1/items/31687 200 in 447ms
+00:09:51.383 INFO  worker: heartbeat ok
+00:09:51.727 WARN  worker: slow query 743ms (threshold 500ms)
+00:09:51.754 WARN  api: slow query 350ms (threshold 500ms)
+00:09:51.848 INFO  cache: job 26300 completed in 660ms
+00:09:52.053 DEBUG worker: pool size=16 active=2
+00:09:52.173 DEBUG worker: cache hit key=item:44026
+00:09:52.190 DEBUG api: pool size=16 active=16
+00:09:52.342 WARN  worker: slow query 561ms (threshold 500ms)
+00:09:52.376 INFO  api: request GET /v1/items/53730 200 in 531ms
+00:09:52.697 INFO  worker: heartbeat ok
+00:09:52.721 DEBUG api: cache hit key=item:89695
+00:09:52.921 INFO  auth: request GET /v1/items/7657 200 in 834ms
+00:09:53.319 WARN  api: slow query 781ms (threshold 500ms)
+00:09:53.612 WARN  api: slow query 665ms (threshold 500ms)
+00:09:53.909 INFO  cache: heartbeat ok
+00:09:54.144 INFO  worker: heartbeat ok
+00:09:54.325 INFO  cache: heartbeat ok
+00:09:54.604 INFO  worker: job 18928 completed in 294ms
+00:09:54.807 INFO  worker: job 48245 completed in 758ms
+00:09:55.033 INFO  worker: job 5578 completed in 471ms
+00:09:55.401 WARN  worker: slow query 129ms (threshold 500ms)
+00:09:55.512 DEBUG cache: pool size=16 active=14
+00:09:55.744 DEBUG cache: pool size=16 active=10
+00:09:56.089 DEBUG worker: pool size=16 active=6
+00:09:56.219 DEBUG worker: cache hit key=item:74500
+00:09:56.461 WARN  cache: slow query 660ms (threshold 500ms)
+00:09:56.575 DEBUG worker: pool size=16 active=14
+00:09:56.733 WARN  cache: slow query 205ms (threshold 500ms)
+00:09:56.910 WARN  worker: slow query 394ms (threshold 500ms)
+00:09:57.136 DEBUG cache: cache hit key=item:3125
+00:09:57.338 WARN  worker: slow query 764ms (threshold 500ms)
+00:09:57.671 DEBUG auth: pool size=16 active=13
+00:09:57.838 DEBUG worker: pool size=16 active=15
+00:09:58.004 WARN  auth: slow query 753ms (threshold 500ms)
+00:09:58.355 INFO  api: request GET /v1/items/11240 200 in 22ms
+00:09:58.387 INFO  api: job 41065 completed in 366ms
+00:09:58.772 DEBUG worker: cache hit key=item:40313
+00:09:58.962 WARN  db: slow query 849ms (threshold 500ms)
+00:09:59.210 INFO  worker: job 37977 completed in 311ms
+00:09:59.502 DEBUG worker: cache hit key=item:21399
+00:09:59.779 WARN  cache: slow query 576ms (threshold 500ms)
+00:10:00.142 INFO  worker: job 14859 completed in 680ms
+00:10:00.374 INFO  api: request GET /v1/items/17774 200 in 391ms
+00:10:00.573 DEBUG worker: pool size=16 active=11
+00:10:00.803 WARN  auth: slow query 459ms (threshold 500ms)
+00:10:01.059 INFO  auth: heartbeat ok
+00:10:01.253 INFO  worker: request GET /v1/items/17688 200 in 640ms
+00:10:01.604 DEBUG worker: pool size=16 active=6
+00:10:01.933 INFO  db: job 93246 completed in 812ms
+00:10:02.119 WARN  cache: slow query 637ms (threshold 500ms)
+00:10:02.210 INFO  db: job 25169 completed in 526ms
+00:10:02.481 INFO  cache: request GET /v1/items/41756 200 in 171ms
+00:10:02.818 DEBUG db: cache hit key=item:34487
+00:10:02.995 INFO  db: request GET /v1/items/98304 200 in 778ms
+00:10:03.337 INFO  db: request GET /v1/items/72257 200 in 33ms
+00:10:03.661 INFO  auth: request GET /v1/items/2519 200 in 310ms
+00:10:03.768 DEBUG cache: pool size=16 active=8
+00:10:04.129 DEBUG db: pool size=16 active=16
+00:10:04.351 DEBUG db: pool size=16 active=8
+00:10:04.638 DEBUG cache: cache hit key=item:36916
+00:10:04.873 INFO  api: heartbeat ok
+00:10:04.936 INFO  worker: request GET /v1/items/99886 200 in 110ms
+00:10:04.979 DEBUG db: cache hit key=item:8515
+00:10:05.028 INFO  api: request GET /v1/items/94780 200 in 14ms
+00:10:05.349 INFO  worker: request GET /v1/items/76383 200 in 642ms
+00:10:05.677 INFO  api: job 80291 completed in 125ms
+00:10:06.042 DEBUG worker: cache hit key=item:97789
+00:10:06.093 INFO  api: heartbeat ok
+00:10:06.205 INFO  api: request GET /v1/items/50712 200 in 329ms
+00:10:06.308 DEBUG worker: pool size=16 active=5
+00:10:06.553 INFO  auth: job 8031 completed in 454ms
+00:10:06.817 INFO  api: request GET /v1/items/23050 200 in 203ms
+00:10:06.895 WARN  auth: slow query 717ms (threshold 500ms)
+00:10:07.259 INFO  worker: request GET /v1/items/24517 200 in 869ms
+00:10:07.651 DEBUG worker: cache hit key=item:51730
+00:10:07.963 DEBUG auth: pool size=16 active=6
+00:10:08.186 INFO  db: job 96397 completed in 247ms
+00:10:08.194 INFO  db: heartbeat ok
+00:10:08.232 INFO  api: request GET /v1/items/64740 200 in 353ms
+00:10:08.554 DEBUG api: pool size=16 active=14
+00:10:08.565 INFO  api: heartbeat ok
+00:10:08.927 INFO  auth: heartbeat ok
+00:10:09.304 INFO  cache: job 46939 completed in 761ms
+00:10:09.498 DEBUG db: pool size=16 active=6
+00:10:09.619 WARN  worker: slow query 708ms (threshold 500ms)
+00:10:09.833 DEBUG cache: pool size=16 active=12
+00:10:10.075 DEBUG cache: pool size=16 active=12
+00:10:10.294 INFO  worker: request GET /v1/items/41514 200 in 391ms
+00:10:10.503 INFO  api: job 56936 completed in 811ms
+00:10:10.585 WARN  worker: slow query 98ms (threshold 500ms)
+00:10:10.790 DEBUG worker: pool size=16 active=6
+00:10:10.806 DEBUG cache: pool size=16 active=8
+00:10:10.927 DEBUG cache: cache hit key=item:79538
+00:10:11.153 DEBUG worker: pool size=16 active=1
+00:10:11.338 INFO  api: request GET /v1/items/42374 200 in 723ms
+00:10:11.654 INFO  worker: job 30822 completed in 532ms
+00:10:11.769 DEBUG cache: pool size=16 active=5
+00:10:11.947 INFO  db: heartbeat ok
