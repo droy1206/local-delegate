@@ -11,7 +11,7 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 
 here = Path(__file__).resolve().parent
 cfg = json.loads((Path.home() / ".claude.json").read_text(encoding="utf-8"))["mcpServers"]["local-llm"]
-params = StdioServerParameters(command=cfg["command"], args=cfg["args"], env=cfg.get("env") or None)
+params = StdioServerParameters(command=cfg["command"], args=cfg["args"], env={**(cfg.get("env") or {}), "LOCAL_LLM_BENCH": "1"})
 
 FUNC = '''from decimal import Decimal, InvalidOperation
 

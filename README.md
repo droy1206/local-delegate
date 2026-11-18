@@ -46,16 +46,39 @@ Restart Claude Code (or open a new session) after first install so it picks up t
 
 ## Tools
 
-- `local_extract(path, instructions, think=false, start_line=1, end_line=0)`: numbers every line,
-  splits the file into chunks of ≤10k tokens (verified with the server's tokenizer, so nothing is cut
-  off silently), asks the model for line ranges and notes as JSON (schema-constrained), then **quotes the
-  cited lines from the file itself**, so the line numbers and text Claude sees are real and not model output.
-  Always starts with `Coverage: processed lines A-B of N in K chunk(s); K/K chunks OK`. Any chunk that failed or hit
-  the output cap is listed under `INCOMPLETE - re-read these ranges yourself`.
-- `local_generate(prompt, system?, max_tokens=2048, think=false)`: boilerplate, fixtures, synthetic data,
-  docstrings. Warns if output was cut off at `max_tokens`.
-- `local_status()`: up/down, model, context size, and totals from the call log (tokens read locally vs.
-  tokens returned to Claude).
+- `local_extract(path, instructions, start_line=1, end_line=0, regex="", context_lines=5, paths=None)`:
+  numbers every line, splits the file into chunks of ≤10k tokens (verified with the server's tokenizer, so
+  nothing is cut off silently), asks the model for line ranges and notes as JSON (schema-constrained), then
+  **quotes the cited lines from the file itself**, so the line numbers and text Claude sees are real and not
+  model output. Always starts with `Coverage: processed lines A-B of N in K chunk(s); K/K chunks OK`. Any chunk
+  that failed or hit the output cap is listed under `INCOMPLETE - re-read these ranges yourself`.
+  - `regex`: Python regex prefilter. The model reads only matching lines ± `context_lines`; skipped stretches
+    are marked in the slice, and the Coverage line states how many lines matched and were read. No match → the
+    model isn't run (or started) at all. Use it for logs; leave it empty for code where you need full recall.
+  - `path` may be a glob (`C:/repo/docs/**/*.md`), `paths` adds more; max 50 files, one section per file.
+  - No `think` option any more (2026-11-17): llama.cpp drops the JSON schema when thinking is on, and the only
+    real thinking call ran 560 s, hit the 8k output cap and returned nothing. Use `regex`/ranges instead.
+  - The slice comes **before** the instructions in the prompt, so asking a second question about the same
+    (single-chunk) file reuses the server's cached prompt and skips most of the prompt work.
+- `local_generate(prompt, system?, max_tokens=2048, think=false, out_path="", overwrite=false)`: boilerplate,
+  fixtures, synthetic data, docstrings. With `out_path` the text is written to that file (LF, UTF-8, a wrapping
+  ``` fence removed and reported) and Claude gets a one-line receipt instead of the text, so generated content
+  costs Claude no tokens. Refuses to replace an existing file unless `overwrite=true`. Warns if cut off.
+- `local_status()`: up/down, model, context size, and offload totals split into **real work** and
+  **benchmarks/tests** (test scripts set `LOCAL_LLM_BENCH=1`; older entries are classified by path and date).
+
+### Command line (background jobs, scripts)
+
+The same functions run without MCP, so Claude can start a long job with `run_in_background` and keep working,
+and project scripts can call the model with no Claude in the loop:
+
+```
+local-extract.cmd <path|glob> "<instructions>" [--regex R] [--context N] [--start N] [--end N] [--out FILE]
+local-generate.cmd --prompt-file F --out FILE [--system S] [--max-tokens N] [--overwrite]
+local-status.cmd
+```
+
+Exit code 2 with the reason on stderr if the server is unavailable.
 
 Limits (environment variables in the MCP registration's `env` block):
 `LOCAL_LLM_MAX_FILE_MB` (64), `LOCAL_LLM_MAX_PROMPT_CHARS` (40000), `LOCAL_LLM_CHUNK_TOKENS` (10000),

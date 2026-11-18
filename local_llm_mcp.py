@@ -6,14 +6,25 @@
 
 Tools: local_extract, local_generate, local_status.
 Every call is logged to D:/llm/logs/delegate-calls.jsonl.
+
+Also a command line, so long jobs can run in the background (Bash run_in_background) and
+scripts can use the model without Claude in the loop:
+  uv run --quiet --script local_llm_mcp.py extract <path|glob> "<instructions>" [--regex R] [--context N]
+                                                   [--start N] [--end N] [--out FILE]
+  uv run --quiet --script local_llm_mcp.py generate --prompt-file F --out FILE [--system S] [--max-tokens N]
+  uv run --quiet --script local_llm_mcp.py status
+(local-extract.cmd / local-generate.cmd wrap the first two.)
 """
 from __future__ import annotations
 
+import argparse
+import glob
 import json
 import logging
 import os
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -29,14 +40,19 @@ MAX_PROMPT_CHARS = int(os.environ.get("LOCAL_LLM_MAX_PROMPT_CHARS", "40000"))  #
 # 10k-token chunks: on code, 40k chunks found 11/25 raise sites vs 17-21/25 at 10k (2026-11-10 test).
 CHUNK_TOKENS = int(os.environ.get("LOCAL_LLM_CHUNK_TOKENS", "10000"))  # of the 20k context
 CHUNK_TIMEOUT_S = float(os.environ.get("LOCAL_LLM_CHUNK_TIMEOUT_S", "600"))
-# On-demand start: if the server is down, the first local_extract/local_generate call runs start-llm.ps1
+# On-demand start: if the server is down, the first model call runs start-llm.ps1
 # (which also launches idle-watch.ps1 to stop the server after LOCAL_LLM_IDLE_MINUTES without requests).
 AUTOSTART = os.environ.get("LOCAL_LLM_AUTOSTART", "1") != "0"
 START_SCRIPT = Path(os.environ.get("LOCAL_LLM_START_SCRIPT", r"D:\llm\local-delegate\start-llm.ps1"))
 IDLE_MINUTES = int(os.environ.get("LOCAL_LLM_IDLE_MINUTES", "20"))
+# Calls made by benchmarks/tests are tagged so local_status can report real savings separately.
+BENCH = os.environ.get("LOCAL_LLM_BENCH", "0") == "1"
+BENCH_PATH_MARKERS = ("\\local-delegate\\tests\\", "\\.venv\\")  # test inputs in the log before tagging existed
+BENCH_BEFORE_TS = "2026-11-10"  # everything logged before this was setup testing
 START_TIMEOUT_S = 300
 ACTIVITY_FILE = LOG_FILE.parent / "last-activity"
 MAX_HITS_SHOWN = 200
+MAX_FILES = 50
 QUOTE_LINES = 4
 QUOTE_CHARS = 300
 
@@ -53,7 +69,7 @@ mcp = MCPServer("local-llm")
 # ---------------------------------------------------------------- helpers
 def _log(tool: str, **fields) -> None:
     LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
-    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tool": tool, **fields}
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "tool": tool, **({"bench": True} if BENCH else {}), **fields}
     with LOG_FILE.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
 
@@ -130,7 +146,7 @@ def _chat(messages: list[dict], max_tokens: int, think: bool, schema: dict | Non
         "chat_template_kwargs": {"enable_thinking": think},
         "cache_prompt": True,
     }
-    if schema and not think:
+    if schema:
         body["response_format"] = {"type": "json_schema", "json_schema": {"name": "out", "schema": schema}}
     try:
         with _client(CHUNK_TIMEOUT_S) as c:
@@ -187,36 +203,52 @@ EXTRACT_SCHEMA = {
     "required": ["hits", "summary"],
 }
 
+# The slice comes BEFORE the instructions in the user message, so a second question about the same
+# file reuses the server's cached prompt prefix (system + slice) and skips most of the prompt work.
 EXTRACT_SYSTEM = (
     "You are a precise extraction engine. You receive a slice of a file; every line is prefixed "
-    "with its 1-based line number and a '|'. Follow the user's instructions and report EVERY "
-    "relevant line or block in this slice - do not stop after the first few. For each, give the exact "
-    "start and end line numbers as printed and a short note (max 25 words). If nothing is relevant, "
-    "return an empty hits list. 'summary' is 1-3 sentences about what this slice contains that is "
-    "relevant to the instructions (empty string if nothing). Output JSON only."
+    "with its 1-based line number and a '|'. Lines marked '... (lines A-B not shown ...)' were skipped "
+    "and must not be cited. The instructions follow the slice. Report EVERY relevant line or block in "
+    "this slice - do not stop after the first few. For each, give the exact start and end line numbers "
+    "as printed and a short note (max 25 words). If nothing is relevant, return an empty hits list. "
+    "'summary' is 1-3 sentences about what this slice contains that is relevant to the instructions "
+    "(empty string if nothing). Output JSON only."
 )
 
 
-def _make_chunks(lines: list[str], first: int, last: int) -> list[tuple[int, int, str]]:
-    """Split lines[first-1:last] into numbered chunks that fit CHUNK_TOKENS (verified by tokenizer)."""
-    chunks: list[tuple[int, int, str]] = []
-    start = first
+def _render(lines: list[str], nums: list[int]) -> str:
+    out: list[str] = []
+    prev = None
+    for n in nums:
+        if prev is not None and n != prev + 1:
+            out.append(f"... (lines {prev + 1}-{n - 1} not shown: no regex match nearby)")
+        out.append(f"{n}|{lines[n - 1]}")
+        prev = n
+    return "\n".join(out)
+
+
+def _make_chunks(lines: list[str], nums: list[int]) -> list[tuple[int, int, str, int]]:
+    """Split the selected line numbers into chunks that fit CHUNK_TOKENS (verified by tokenizer).
+
+    Returns (first line, last line, text, number of lines in the chunk)."""
+    chunks: list[tuple[int, int, str, int]] = []
     est_chars = CHUNK_TOKENS * 3  # first guess; verified/shrunk below
-    while start <= last:
-        size, end = 0, start - 1
-        while end < last and size < est_chars:
-            end += 1
-            size += len(lines[end - 1]) + 8
+    i = 0
+    while i < len(nums):
+        size, j = 0, i
+        while j < len(nums) and size < est_chars:
+            size += len(lines[nums[j] - 1]) + 8
+            j += 1
         while True:
-            text = "\n".join(f"{n}|{lines[n - 1]}" for n in range(start, end + 1))
+            text = _render(lines, nums[i:j])
             ntok = _count_tokens(text)
-            if ntok <= CHUNK_TOKENS or end == start:
+            if ntok <= CHUNK_TOKENS or j - i == 1:
                 break
-            end = start + max(0, int((end - start) * CHUNK_TOKENS / ntok * 0.95))
+            j = i + max(1, int((j - i) * CHUNK_TOKENS / ntok * 0.95))
         if ntok > CHUNK_TOKENS:  # a single line larger than a chunk: cut it, but say so
-            text = f"{start}|{lines[start - 1][: CHUNK_TOKENS * 2]} [LINE TRUNCATED FOR LOCAL MODEL]"
-        chunks.append((start, end, text))
-        start = end + 1
+            text = f"{nums[i]}|{lines[nums[i] - 1][: CHUNK_TOKENS * 2]} [LINE TRUNCATED FOR LOCAL MODEL]"
+        chunks.append((nums[i], nums[j - 1], text, j - i))
+        i = j
     return chunks
 
 
@@ -230,58 +262,114 @@ def _quote(lines: list[str], s: int, e: int) -> str:
     return "\n".join(out)
 
 
-# ---------------------------------------------------------------- tools
-@mcp.tool()
-def local_extract(path: str, instructions: str, think: bool = False,
-                  start_line: int = 1, end_line: int = 0) -> str:
-    """Read a large local file with the LOCAL model and return only the parts relevant to `instructions`.
+def _select_lines(lines: list[str], first: int, last: int, rx: re.Pattern | None,
+                  context: int) -> tuple[list[int], int]:
+    """Line numbers the model will read, and how many lines matched the regex (0 if no regex)."""
+    if rx is None:
+        return list(range(first, last + 1)), 0
+    keep: set[int] = set()
+    matches = 0
+    for n in range(first, last + 1):
+        if rx.search(lines[n - 1]):
+            matches += 1
+            keep.update(range(max(first, n - context), min(last, n + context) + 1))
+    return sorted(keep), matches
 
-    Use for files/logs over ~500 lines and first-pass "where is X" searches. Results cite line
-    ranges and quote the actual file text (quotes come from the file, not the model) so you can
-    spot-check. The file is split into chunks if needed; the result always states coverage.
-    The local model can MISS things: treat output as leads, verify cited lines before acting.
-    Throughput is roughly 10k tokens/minute (~700 code lines/min), so very large files take minutes.
 
-    Args:
-        path: absolute path to a text file.
-        instructions: what to find/extract/summarize, e.g. "every ERROR or stack trace and its cause".
-        think: enable the model's reasoning for harder extraction jobs (slower).
-        start_line / end_line: optional 1-based range to limit the scan (end_line 0 = end of file).
-    """
+def _is_text(p: Path) -> bool:
+    with p.open("rb") as f:
+        return b"\0" not in f.read(8192)
+
+
+def _resolve_paths(path: str, paths: list[str] | None) -> tuple[list[Path], list[str]]:
+    """Expand a file path or glob (plus optional extra paths) into files; returns (files, notes)."""
+    files: list[Path] = []
+    notes: list[str] = []
+    for spec in [path, *(paths or [])]:
+        if not spec:
+            continue
+        if any(ch in spec for ch in "*?["):
+            found = sorted(Path(m) for m in glob.glob(spec, recursive=True) if Path(m).is_file())
+            if not found:
+                notes.append(f"pattern matched no files: {spec}")
+            files.extend(found)
+        else:
+            files.append(Path(spec))
+    seen: set[Path] = set()
+    unique = [f for f in files if not (f in seen or seen.add(f))]
+    if len(unique) > MAX_FILES:
+        notes.append(f"{len(unique)} files matched; only the first {MAX_FILES} were processed "
+                     f"(not processed: {', '.join(str(f) for f in unique[MAX_FILES:MAX_FILES + 5])}"
+                     f"{' ...' if len(unique) > MAX_FILES + 5 else ''})")
+        unique = unique[:MAX_FILES]
+    return unique, notes
+
+
+class _Up:
+    """Starts the server lazily: a regex with no matches never needs the model."""
+
+    def __init__(self) -> None:
+        self.note: str | None = None
+
+    def __call__(self) -> str:
+        if self.note is None:
+            self.note = _check_up()
+        return self.note
+
+
+def _extract_one(p: Path, instructions: str, first_req: int, end_req: int, rx: re.Pattern | None,
+                 context: int, up: _Up) -> str:
     t0 = time.time()
-    p = Path(path)
     size = p.stat().st_size if p.is_file() else 0
     try:
         if not p.is_file():
-            raise ToolError(f"Not a file: {path}")
+            raise ToolError(f"Not a file: {p}")
         if size > MAX_FILE_BYTES:
             raise ToolError(f"File is {size / 1e6:.1f} MB, over the {MAX_FILE_BYTES / 1e6:.0f} MB limit "
                             "(LOCAL_LLM_MAX_FILE_MB). Use start_line/end_line on a smaller file or grep first.")
-        start_note = _check_up()
+        if not _is_text(p):
+            raise ToolError(f"Binary file skipped: {p}")
     except ToolError as e:
         _fail("local_extract", t0, e, path=str(p), input_bytes=size)
         raise
     lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
     total = len(lines)
-    first = max(1, start_line)
-    last = total if end_line in (0, None) or end_line > total else end_line
+    first = max(1, first_req)
+    last = total if end_req in (0, None) or end_req > total else end_req
     if total == 0 or first > last:
-        return f"Coverage: nothing to process (file has {total} lines; requested {start_line}-{end_line})."
+        return f"Coverage: nothing to process (file has {total} lines; requested {first_req}-{end_req})."
 
-    chunks = _make_chunks(lines, first, last)
+    nums, matches = _select_lines(lines, first, last, rx, context)
+    scope = ""
+    if rx is not None:
+        scope = (f" Regex prefilter /{rx.pattern}/ matched {matches:,} line(s); the model read only those "
+                 f"+/-{context} lines ({len(nums):,} of {last - first + 1:,} lines). Lines outside those "
+                 "windows were NOT read.")
+        if not nums:
+            _log("local_extract", path=str(p), input_bytes=size, lines=f"{first}-{last}/{total}", chunks=0,
+                 failed_chunks=0, regex=rx.pattern, regex_matches=0, read_lines=0, local_prompt_tokens=0,
+                 local_completion_tokens=0, output_chars=0, output_tokens_est=0, hits=0,
+                 seconds=round(time.time() - t0, 1))
+            return f"Coverage: regex /{rx.pattern}/ matched no line in {first:,}-{last:,} of {total:,}; model not run."
+
+    try:
+        start_note = up()
+    except ToolError as e:
+        _fail("local_extract", t0, e, path=str(p), input_bytes=size)
+        raise
+    chunks = _make_chunks(lines, nums)
     hits: list[tuple[int, int, str]] = []
-    summaries: list[str] = []
+    summaries: list[tuple[bool, str]] = []
     failed: list[str] = []
     prompt_tok = completion_tok = 0
-    for i, (cs, ce, text) in enumerate(chunks, 1):
-        user = (f"Instructions: {instructions}\n\nFile: {p.name} - slice lines {cs}-{ce} of {total}.\n"
-                f"----- BEGIN SLICE -----\n{text}\n----- END SLICE -----")
+    for i, (cs, ce, text, _n) in enumerate(chunks, 1):
+        user = (f"File: {p.name} - slice lines {cs}-{ce} of {total}.\n"
+                f"----- BEGIN SLICE -----\n{text}\n----- END SLICE -----\n\nInstructions: {instructions}")
         _touch()  # long multi-chunk jobs must not look idle to idle-watch.ps1
         try:
             content, usage = _chat([{"role": "system", "content": EXTRACT_SYSTEM},
                                     {"role": "user", "content": user}],
-                                   max_tokens=8192 if think else 4096, think=think,
-                                   schema=EXTRACT_SCHEMA, temperature=0.0)
+                                   max_tokens=4096, think=False, schema=EXTRACT_SCHEMA, temperature=0.0)
             prompt_tok += usage.get("prompt_tokens", 0)
             completion_tok += usage.get("completion_tokens", 0)
             if usage.get("finish_reason") == "length":
@@ -317,7 +405,7 @@ def local_extract(path: str, instructions: str, think: bool = False,
 
     ok_chunks = len(chunks) - len({f.split(':')[0] for f in failed})
     cov = (f"Coverage: processed lines {first:,}-{last:,} of {total:,} in {len(chunks)} chunk(s); "
-           f"{ok_chunks}/{len(chunks)} chunks OK.")
+           f"{ok_chunks}/{len(chunks)} chunks OK.{scope}")
     if first != 1 or last != total:
         cov += f" NOTE: lines outside {first:,}-{last:,} were NOT scanned (range requested)."
     out = [cov]
@@ -340,35 +428,58 @@ def local_extract(path: str, instructions: str, think: bool = False,
             out.append("Chunk summaries:\n" + "\n".join(kept))
         if skipped:
             out.append(f"({skipped} other chunk(s) reported nothing relevant.)")
-    out.append("(Local model output: verify cited lines before acting.)")
-    result = start_note + "\n".join(out)
+    result = "\n".join(out)
     _touch()
 
     _log("local_extract", path=str(p), input_bytes=size, lines=f"{first}-{last}/{total}", chunks=len(chunks),
-         failed_chunks=len(failed), think=think, local_prompt_tokens=prompt_tok,
-         local_completion_tokens=completion_tok, output_chars=len(result),
-         output_tokens_est=len(result) // 4, hits=len(merged), seconds=round(time.time() - t0, 1))
-    return result
+         failed_chunks=len(failed), **({"regex": rx.pattern, "regex_matches": matches} if rx else {}),
+         read_lines=len(nums), local_prompt_tokens=prompt_tok, local_completion_tokens=completion_tok,
+         output_chars=len(result), output_tokens_est=len(result) // 4, hits=len(merged),
+         seconds=round(time.time() - t0, 1))
+    return start_note + result
 
 
-@mcp.tool()
-def local_generate(prompt: str, system: str | None = None, max_tokens: int = 2048, think: bool = False) -> str:
-    """Generate text with the LOCAL model: boilerplate, test fixtures, synthetic data, docstrings.
+def extract(path: str, instructions: str, start_line: int = 1, end_line: int = 0, regex: str = "",
+            context_lines: int = 5, paths: list[str] | None = None) -> str:
+    try:
+        rx = re.compile(regex) if regex else None
+    except re.error as e:
+        raise ToolError(f"Invalid regex {regex!r}: {e}") from None
+    context = max(0, min(int(context_lines), 200))
+    files, notes = _resolve_paths(path, paths)
+    if not files:
+        raise ToolError("No files to process. " + "; ".join(notes))
+    up = _Up()
+    if len(files) == 1 and not notes:
+        return _extract_one(files[0], instructions, start_line, end_line, rx, context, up) + \
+            "\n(Local model output: verify cited lines before acting.)"
+    out = [f"Files: {len(files)}" + (f" ({'; '.join(notes)})" if notes else "")]
+    for f in files:
+        try:
+            body = _extract_one(f, instructions, start_line, end_line, rx, context, up)
+        except ToolError as e:
+            if "UNAVAILABLE" in str(e):
+                raise
+            body = f"SKIPPED: {e}"
+        out.append(f"=== {f} ===\n{body}")
+    out.append("(Local model output: verify cited lines before acting.)")
+    return "\n".join(out)
 
-    Not for planning, debugging, real-project code edits, financial logic, or final answers.
-    Review the output before using it.
 
-    Args:
-        prompt: full task description including any code/context the model needs.
-        system: optional system prompt.
-        max_tokens: output cap (default 2048, max 6144; prompt + output must fit the 20k context).
-        think: enable reasoning (slower, sometimes better for tricky fixtures).
-    """
+def generate(prompt: str, system: str | None = None, max_tokens: int = 2048, think: bool = False,
+             out_path: str = "", overwrite: bool = False) -> str:
     t0 = time.time()
-    if len(prompt) + len(system or "") > MAX_PROMPT_CHARS:
-        _fail("local_generate", t0, ValueError("prompt over size limit"), input_chars=len(prompt) + len(system or ""))
+    in_chars = len(prompt) + len(system or "")
+    if in_chars > MAX_PROMPT_CHARS:
+        _fail("local_generate", t0, ValueError("prompt over size limit"), input_chars=in_chars)
         raise ToolError(f"Prompt is {len(prompt):,} chars, over the {MAX_PROMPT_CHARS:,} limit "
-                           "(LOCAL_LLM_MAX_PROMPT_CHARS). Trim the context.")
+                        "(LOCAL_LLM_MAX_PROMPT_CHARS). Trim the context.")
+    target = Path(out_path) if out_path else None
+    if target is not None:
+        if not target.is_absolute():
+            raise ToolError(f"out_path must be absolute: {out_path}")
+        if target.exists() and not overwrite:
+            raise ToolError(f"{target} already exists; pass overwrite=true to replace it.")
     max_tokens = max(16, min(int(max_tokens), 6144))  # + 4096 think budget + ~10k prompt <= 20k ctx
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     try:
@@ -376,21 +487,39 @@ def local_generate(prompt: str, system: str | None = None, max_tokens: int = 204
         content, usage = _chat(msgs, max_tokens=max_tokens + (4096 if think else 0), think=think)
         _touch()
     except ToolError as e:
-        _fail("local_generate", t0, e, input_chars=len(prompt) + len(system or ""))
+        _fail("local_generate", t0, e, input_chars=in_chars)
         raise
-    note = ""
-    if usage.get("finish_reason") == "length":
-        note = f"\n\n[WARNING: output was cut off at max_tokens={max_tokens}; raise max_tokens or split the task.]"
-    result = start_note + content + note
-    _log("local_generate", input_chars=len(prompt) + len(system or ""), think=think,
+    cut = usage.get("finish_reason") == "length"
+    if target is None:
+        note = (f"\n\n[WARNING: output was cut off at max_tokens={max_tokens}; raise max_tokens or split the task.]"
+                if cut else "")
+        result = start_note + content + note
+    else:
+        # A file wants the bare content: drop one wrapping ```lang ... ``` fence, and say so.
+        body, stripped = content, False
+        m = re.fullmatch(r"```[\w+-]*\n(.*?)\n?```", content.strip(), flags=re.S)
+        if m:
+            body, stripped = m.group(1), True
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("w", encoding="utf-8", newline="\n") as f:
+            f.write(body if body.endswith("\n") else body + "\n")
+        n_lines = body.count("\n") + (0 if body.endswith("\n") else 1)
+        result = (start_note + f"Wrote {n_lines:,} lines / {len(body):,} chars to {target}."
+                  + (" Removed a wrapping ``` code fence." if stripped else "")
+                  + (f" WARNING: output was cut off at max_tokens={max_tokens}; the file is incomplete." if cut else "")
+                  + " Not shown here: validate it (run/grep/read parts) before use.")
+    _log("local_generate", input_chars=in_chars, think=think, out_path=str(target) if target else None,
          local_prompt_tokens=usage.get("prompt_tokens"), local_completion_tokens=usage.get("completion_tokens"),
          output_chars=len(result), output_tokens_est=len(result) // 4, seconds=round(time.time() - t0, 1))
     return result
 
 
-@mcp.tool()
-def local_status() -> str:
-    """Report whether the local LLM server is up, which model is loaded, and offload totals so far."""
+def _is_bench(c: dict) -> bool:
+    return bool(c.get("bench")) or c.get("ts", "") < BENCH_BEFORE_TS or \
+        any(m in (c.get("path") or "") for m in BENCH_PATH_MARKERS)
+
+
+def status() -> str:
     t0 = time.time()
     lines = []
     try:
@@ -406,14 +535,107 @@ def local_status() -> str:
                         if AUTOSTART else r"Start it with D:\llm\local-delegate\start-llm.cmd, or do the work yourself."))
     if LOG_FILE.exists():
         calls = [json.loads(l) for l in LOG_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
-        work = [c for c in calls if c["tool"] != "local_status" and c.get("ok", True)]
-        pt = sum(c.get("local_prompt_tokens") or 0 for c in work)
-        ot = sum(c.get("output_tokens_est") or 0 for c in work)
-        lines.append(f"Log: {len(work)} delegated calls; {pt:,} tokens read locally, ~{ot:,} tokens returned "
-                     f"to Claude (net ~{max(pt - ot, 0):,} tokens offloaded). File: {LOG_FILE}")
+        work = [c for c in calls if c["tool"] in ("local_extract", "local_generate") and c.get("ok", True)]
+        for label, group in (("Real work", [c for c in work if not _is_bench(c)]),
+                             ("Benchmarks/tests", [c for c in work if _is_bench(c)])):
+            pt = sum(c.get("local_prompt_tokens") or 0 for c in group)
+            ot = sum(c.get("output_tokens_est") or 0 for c in group)
+            lines.append(f"{label}: {len(group)} calls; {pt:,} tokens read locally, ~{ot:,} returned to Claude "
+                         f"(net ~{max(pt - ot, 0):,} offloaded).")
+        lines.append(f"Log: {LOG_FILE}")
     _log("local_status", seconds=round(time.time() - t0, 2), output_chars=len("\n".join(lines)))
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- MCP tools
+# Docstrings are what Claude sees in every session: keep them short.
+@mcp.tool()
+def local_extract(path: str, instructions: str, start_line: int = 1, end_line: int = 0, regex: str = "",
+                  context_lines: int = 5, paths: list[str] | None = None) -> str:
+    """Read large files/logs with the LOCAL model; returns only cited line ranges with quotes from the file.
+
+    For files over ~500 lines, logs, and "where is X" across many files. ~700 code lines/min.
+    Output is leads, not truth: verify cited lines. Check the Coverage line.
+
+    Args:
+        path: absolute file path, or a glob (e.g. C:/repo/docs/**/*.md; max 50 files).
+        instructions: what to find/extract/summarize.
+        start_line / end_line: optional 1-based range (end_line 0 = end of file).
+        regex: optional Python regex prefilter: the model reads only matching lines +/- context_lines.
+            Use it for logs (e.g. "(?i)error|fatal|exception|fail"); much faster on big files.
+        context_lines: lines kept around each regex match (default 5).
+        paths: optional extra absolute file paths or globs.
+    """
+    return extract(path, instructions, start_line, end_line, regex, context_lines, paths)
+
+
+@mcp.tool()
+def local_generate(prompt: str, system: str | None = None, max_tokens: int = 2048, think: bool = False,
+                   out_path: str = "", overwrite: bool = False) -> str:
+    """Generate boilerplate, fixtures, synthetic data or docstrings with the LOCAL model.
+
+    Not for planning, debugging, real-project code edits, financial logic or final answers.
+    Prefer out_path: the text goes straight to that file and only a one-line receipt comes back.
+
+    Args:
+        prompt: full task incl. any code/context needed.
+        system: optional system prompt.
+        max_tokens: output cap (default 2048, max 6144).
+        think: enable reasoning (slower).
+        out_path: absolute file to write the output to (a wrapping ``` fence is removed).
+        overwrite: allow replacing an existing out_path.
+    """
+    return generate(prompt, system, max_tokens, think, out_path, overwrite)
+
+
+@mcp.tool()
+def local_status() -> str:
+    """Local LLM server up/down, model, and offload totals (real work vs benchmarks)."""
+    return status()
+
+
+# ---------------------------------------------------------------- command line
+def _cli(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="local_llm_mcp.py", description="Local LLM jobs without MCP.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    e = sub.add_parser("extract")
+    e.add_argument("path")
+    e.add_argument("instructions")
+    e.add_argument("--regex", default="")
+    e.add_argument("--context", type=int, default=5)
+    e.add_argument("--start", type=int, default=1)
+    e.add_argument("--end", type=int, default=0)
+    e.add_argument("--out", default="", help="write the result here instead of stdout")
+    g = sub.add_parser("generate")
+    g.add_argument("--prompt-file", required=True)
+    g.add_argument("--out", required=True)
+    g.add_argument("--system", default=None)
+    g.add_argument("--max-tokens", type=int, default=2048)
+    g.add_argument("--overwrite", action="store_true")
+    sub.add_parser("status")
+    a = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252
+        stream.reconfigure(encoding="utf-8")
+    try:
+        if a.cmd == "extract":
+            text = extract(a.path, a.instructions, a.start, a.end, a.regex, a.context)
+            if a.out:
+                Path(a.out).write_text(text + "\n", encoding="utf-8")
+                print(f"Wrote result to {a.out}")
+            else:
+                print(text)
+        elif a.cmd == "generate":
+            prompt = Path(a.prompt_file).read_text(encoding="utf-8")
+            print(generate(prompt, a.system, a.max_tokens, False, str(Path(a.out).resolve()), a.overwrite))
+        else:
+            print(status())
+    except ToolError as err:
+        print(str(err), file=sys.stderr)
+        return 2
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        sys.exit(_cli(sys.argv[1:]))
     mcp.run()
