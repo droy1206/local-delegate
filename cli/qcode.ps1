@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 # qcode: Qwen Code (terminal coding agent) on the local model.
 #   qcode                      interactive session in the current folder
 #   qcode "fix the failing test"   one task, then exit (add -y / --approval-mode yolo to skip approvals)

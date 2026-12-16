@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """PDFs for the model: the text of each page, or, for scans with no text in them, pictures of the first pages.
 
 pypdfium2 is Chrome's PDF engine (PDFium) for Python; Pillow makes the JPEGs. The bot runs with both

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """The time language of reminders and scheduled tasks (telegram/schedtime.py): /remind, /schedule, the schedule tool.
 Fixed "now" (Tue 2026-12-15 23:20), no bot, no network. Run: python tests\\test_schedtime.py
 """

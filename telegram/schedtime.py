@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """When reminders and scheduled tasks are due: the small time language of /remind, /schedule and the model's
 schedule tool. Times are on the PC's clock, 24-hour or am/pm.
 

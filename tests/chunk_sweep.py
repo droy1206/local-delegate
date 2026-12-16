@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Find the best LOCAL_LLM_CHUNK_TOKENS: run local_extract at several chunk sizes on tasks with exact
 ground truth and score recall, wrong hits, failed chunks and time.
 

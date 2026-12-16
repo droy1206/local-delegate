@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Pick a fixed vision test set (graded by eye from contact_sheet.jpg; captions are album names, not ground truth) from the photo pipeline's plan (run once; output is committed as vision_set.json).
 
 Photos whose ORIGINAL file name was a human caption (captions.py) give a reference description;

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """This PC, for super admin chats only: PowerShell commands and files, as the Windows account the bot runs as.
 
 Commands and file changes run only after the super admin taps Run on the exact action (tools.py asks first);

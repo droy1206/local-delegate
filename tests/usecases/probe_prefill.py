@@ -1,4 +1,6 @@
-﻿"""Prefill-speed probe: send a household-treasury haystack of N tokens with n_predict=1 (prompt cache off) and
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
+"""Prefill-speed probe: send a household-treasury haystack of N tokens with n_predict=1 (prompt cache off) and
 print the server's prefill speed plus peak shared GPU memory (all adapters). Server must already be running.
 
   uv run --quiet --with httpx --with pillow --with pillow-heif --with "mcp>=2.3,<3" python tests/usecases/probe_prefill.py 60000 90000 120000

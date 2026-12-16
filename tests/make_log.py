@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Generate a synthetic app log with planted problems; writes the log and a ground-truth JSON."""
 import json
 import random

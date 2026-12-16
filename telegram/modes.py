@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """How much a super admin's chat asks before acting on the PC. Chosen per conversation (/new asks).
 
 safe    every command and file change waits for a Run tap (the original behavior, and the default)

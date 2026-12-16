@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 # Benchmark llama-server settings on this PC (default model Qwen3.8-27B; -ModelPath/-BinDir/-OutCsv for others).
 # (Rewritten 2026-11-19 for the 27B; the A3B version went with the A3B model.)
 # Usage: .\bench.ps1 -Configs "20480:61", "20480:65:--spec-type draft-mtp", "262144:auto40" [-Base "..."]

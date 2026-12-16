@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Does keeping Qwen4's 10.7 GB n-gram table on the SSD (memory-mapped, read lazily) instead of in RAM cost time?
 
 Compares the default setup (--load-mode none: whole table loaded into RAM) with --load-mode mmap --lazy-mode on

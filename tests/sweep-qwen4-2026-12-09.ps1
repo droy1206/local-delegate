@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 # Phase 1 of the 2026-12-09 Qwen4 sweep: short-prompt speed (6.9k-token prompt, 200 generated) for each candidate.
 # Stops the main server first (same VRAM). Rows go to bench-qwen4-results.csv tagged -sweep1209.
 $ErrorActionPreference = "Stop"

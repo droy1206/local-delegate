@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """End-to-end test over MCP stdio, launched exactly as Claude Code launches it (from ~/.claude.json).
 Usage: python test_mcp_client.py status|fixtures|fallback"""
 import asyncio

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """The model's tools in a Telegram chat, by role, and running them.
 
 standard    web_search, read_page (only links from search results or that the person sent; public internet only)

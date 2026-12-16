@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """After web text: can this look-only command reach another computer?
 
 A path such as \\\\server\\share\\<text> sends <text> to that server, and there are endless ways to put one together

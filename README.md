@@ -318,9 +318,26 @@ files) must be supplied yourself.
 
 ## License
 
-**GNU Affero General Public License v3.0** ([LICENSE](LICENSE)). You may use, study, change and share this code.
-If you distribute it, or **run a modified version as a service other people use** (like the Telegram bot), you
-must make your modified source available under the same license.
+**GNU Affero General Public License, version 3 or (at your option) any later version**
+(SPDX: `AGPL-3.0-or-later`; full text in [LICENSE](LICENSE); each source file carries the SPDX line).
+
+You may use, study, change and share this code. If you distribute it, or **run a modified version as a service
+other people use** (like the Telegram bot), you must make your modified source available under the same license.
+
+```
+Copyright (C) 2026 droy1206
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero
+General Public License as published by the Free Software Foundation, either version 3 of the License, or (at
+your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details.
+
+You should have received a copy of the GNU Affero General Public License along with this program. If not, see
+<https://www.gnu.org/licenses/>.
+```
 
 Third-party pieces keep their own licenses, and none are included here: llama.cpp and whisper.cpp (MIT), the
 Qwen4 model weights (see the model card), Playwright (Apache-2.0), pypdfium2/PDFium (Apache-2.0/BSD) and Qwen

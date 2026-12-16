@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Web access for the Telegram bot: Brave web search and page reading. Standard library only.
 
 Page reading for standard users never reaches this PC or the home network: every address a request

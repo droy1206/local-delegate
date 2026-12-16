@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """ai: talk to the local model from any terminal. Standard library only.
 
   ai                          interactive chat (multi-turn; /reset, /think, /exit)

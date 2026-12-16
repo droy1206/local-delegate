@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Terminal coding agent evaluation: Qwen Code (headless) against the local server, scored by hidden tests.
 
 Usage (server up with the model to test; ~/.qwen/settings.json has a provider entry with this id):

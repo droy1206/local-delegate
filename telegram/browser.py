@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Headless Chrome for admin and super admin chats (Playwright, using the Chrome installed on this PC).
 
 Each chat gets its own fresh browser profile: no logins, cookies or history from your own Chrome, and nothing

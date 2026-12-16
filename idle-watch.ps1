@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 # Stops llama-server after it has been idle for -IdleMinutes. Started (hidden) by start-llm.ps1.
 # "Activity" = mtime of D:\llm\logs\last-activity, touched by the MCP server before every request
 # chunk and by start-llm.ps1. Exits on its own once the server is gone.

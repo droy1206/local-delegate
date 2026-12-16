@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Web, browser and PC tools of the Telegram bot, by role. Fake Telegram and fake model; real Chrome (headless)
 for the browser part, real PowerShell for one harmless command. No internet needed.
 Run: uv run --quiet --no-project --with playwright python -I tests\\test_web.py

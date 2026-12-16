@@ -1,4 +1,6 @@
-﻿# Start the local llama-server (Vulkan) on 127.0.0.1:8089.
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
+# Start the local llama-server (Vulkan) on 127.0.0.1:8089.
 # Tuned on Ryzen 7 5800X3D / 48 GB / RX 7800 XT 16 GB. See README.md for why each flag is set.
 #   .\start-llm.ps1                 -> default model (see $Model)
 #   .\start-llm.ps1 -Model 27b      -> Qwen3.8-27B UD-IQ4_XS, dense, all on the GPU (b12211 build)

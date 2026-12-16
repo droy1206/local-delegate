@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 droy1206 - local-delegate, https://github.com/droy1206/local-delegate
 """Call local_extract directly (no MCP transport) and score it against the ground truth.
 Usage: python run_extract.py <log> [start_line] [end_line] [regex]"""
 import importlib.util
