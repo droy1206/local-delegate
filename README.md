@@ -1,257 +1,327 @@
-# local-delegate: local LLM for Claude Code offloading
+# local-delegate
 
-Claude Code stays on Anthropic. This adds an MCP server (`local-llm`) that Claude can hand bulk
-reading and boilerplate to; the work runs on a local Qwen3.8-27B model on this PC
-(previously Qwen3.6-35B-A3B; see "Model switch (2026-11-10)" below).
+**One consumer GPU, one local 35B model, shared three ways:** Claude Code hands it bulk reading to save tokens,
+you use it from the terminal, and the people you invite talk to it through a Telegram bot that can also work on
+the PC, under guards.
 
-| Piece | Where |
+It runs Qwen4-35B-A3B, a mixture-of-experts model with vision. The model uses 256k tokens of context on a single
+16 GB card and 48 GB of RAM, through llama.cpp's Vulkan build, with nothing exposed to the internet.
+
+> **Status: a personal setup, published as is.** It was built for and measured on one Windows 11 PC, so paths
+> like `D:\llm` are written into the scripts (see [Setup](#setup)). There is no installer. Everything below was
+> tested on that machine; the dated engineering log with every measurement is in [docs/NOTES.md](docs/NOTES.md).
+
+## Contents
+
+- [Why](#why)
+- [What's in it](#whats-in-it)
+- [Features](#features)
+- [Benchmarks](#benchmarks)
+- [Requirements](#requirements)
+- [Setup](#setup)
+- [Security model and caveats](#security-model-and-caveats)
+- [Tests](#tests)
+- [License](#license)
+
+## Why
+
+- **Cheaper Claude Code sessions.** Reading a 50,000-line log or a pile of docs costs a cloud model a lot of
+  tokens. The local model reads it instead and returns only the cited lines, quoted from the file itself, so the
+  line numbers can be trusted.
+- **A private assistant for family and friends.** One GPU, one model slot, several people. The bot queues them
+  fairly, shows each person a live status, and remembers where everyone was.
+- **Remote control of your own PC from your phone.** It's for super admins only, with Safe / Normal / Unsafe
+  modes and guards against prompt injection from web pages.
+
+## What's in it
+
+| Piece | File(s) | What it does |
+|---|---|---|
+| Model server control | `start-llm.ps1`, `stop-llm.ps1`, `idle-watch.ps1` | Starts llama-server with tuned flags, checks for GPU memory spill and retries, stops after 2 h idle |
+| Claude Code offload | `local_llm_mcp.py`, `local-*.cmd` | MCP server with `local_extract`, `local_generate`, `local_status`; the same as command-line tools |
+| Terminal | `cli/ai.py`, `cli/qcode.ps1` | `ai`: chat, questions, files, images. `qcode`: the Qwen Code agent on the local model |
+| Telegram bot | `telegram/*.py` | Multi-user assistant with roles, tools, queue, checkpoints, reminders, voice, PDFs |
+| Benchmarks | `bench.ps1`, `tests/` | Speed sweeps and a use-case quality suite |
+| Rules for Claude | [docs/claude-md-snippet.md](docs/claude-md-snippet.md) | Paste into `~/.claude/CLAUDE.md` so Claude knows when to delegate |
+
+## Features
+
+### Model server
+
+- **Fits a 35B MoE with 256k context in 16 GB VRAM.** Experts for 40 layers stay in pinned system RAM
+  (`--n-cpu-moe 40 --load-mode none`). The GPU reads them over PCIe with no staging copy, which roughly doubled
+  prompt speed.
+- **The 10.7 GB n-gram ("engram") table stays on the SSD.** It is memory-mapped and read on demand, and Windows
+  caches the hot rows.
+- **Big batches (`-b/-ub 4096`) tripled prompt speed.** RAM-side experts are streamed once per batch, so bigger
+  batches spread the PCIe cost.
+- **A small MTP draft context** (`--spec-draft-n-ubatch 256`) freed 3.8 GB at 256k context. That made 256k
+  possible at the same speed as 128k.
+- **The image encoder runs on the CPU** by default. This frees 1.1 GB of VRAM and ended random multi-minute
+  stalls at deep context. `-VisionOnGpu` brings it back to the GPU.
+- **Self-checking start.** It checks the server's dedicated VRAM and its shared (spilled) GPU memory. On a spill
+  it retries with more experts on the CPU, and it warns on a CPU fallback.
+- **Automatic lifecycle.** The first request starts the server (about 15 s warm), and an idle watcher stops it
+  after 2 hours (configurable). Long jobs are never cut off mid-run.
+- **Browser protection.** llama-server answers only `localhost` origins.
+
+### Claude Code offload (MCP)
+
+- **`local_extract(path, instructions, regex=…)`**
+  - It reads files or globs (up to 50 files) in token-checked 8k chunks and asks the model for line ranges as
+    schema-constrained JSON.
+  - It then **quotes the cited lines from the file**, so model output never stands in for file content.
+  - Every answer starts with a `Coverage:` line, and incomplete chunks are listed for re-reading.
+  - A `regex` prefilter lets the model read only the matching lines, 10–50× faster on logs.
+- **`local_generate(prompt, out_path=…)`** writes boilerplate, fixtures or synthetic data straight to a file and
+  returns a one-line receipt. The generated text costs Claude zero tokens.
+- **Fallback.** If the model is unavailable, the tool says `LOCAL LLM UNAVAILABLE` and Claude does the work
+  itself.
+- **Logging.** Every call is logged with token counts, and `local_status` shows the totals offloaded.
+- The same functions run as `local-extract.cmd` and `local-generate.cmd` for background jobs and scripts.
+
+### Terminal
+
+- **`ai`** answers a one-shot question or opens a chat, with `-t` for thinking. `-f file` attaches files, and
+  piped input is attached too (`git diff | ai "review"`). `-i image.png` adds images.
+- **`qcode`** runs [Qwen Code](https://github.com/QwenLM/qwen-code), the terminal coding agent, on the local
+  model, with telemetry off.
+- **Sharing the bot's line.** When the Telegram bot runs, both commands go through its queue (the gate), so
+  everyone shares the one model slot fairly. Both say so and exit when the owner has switched the model off.
+
+### Telegram bot
+
+**Chat**
+- **Answers stream** as they are written, with thinking on by default (`/think off` per chat).
+- **Inputs it reads:**
+  - photos (up to 5 per message);
+  - text files;
+  - PDFs (text with page marks; scanned PDFs are read as page images);
+  - voice notes, audio files and round videos. They are transcribed by whisper.cpp on the CPU and the bot shows
+    "🎙️ I heard: …" first.
+- **Commands:** `/new`, `/stop`, `/retry`, `/undo`, `/export` (the conversation as Markdown) and `/compact`
+  (summarize now).
+- **Auto-compaction** happens at about 140–170k tokens: older turns are summarized, and the newest 100k characters
+  are kept word for word.
+- **A live pinned status line** in each chat, edited in place, for example:
+  `🟢 Ready ◔ 23% context` · `⏳ In line: 2nd` · `📖 Reading the conversation 45%` · `🛠 Picking a tool` · `😴 Asleep`
+  · `🔴 Offline: gaming until 10pm`.
+
+**Roles and tools**
+
+| Role | The model may |
 |---|---|
-| Model (default) | `D:\llm\models\Qwen3.8-27B-UD-IQ4_XS.gguf` (unsloth/Qwen3.8-27B-GGUF, 13.27 GB), alias `qwen3.8-27b` |
-| Model (fallback) | `D:\llm\models\Qwen3.6-35B-A3B-UD-Q4_K_M.gguf` (unsloth/Qwen3.6-35B-A3B-GGUF, 22.1 GB), `start-llm.ps1 -Model a3b` |
-| llama.cpp | `D:\llm\bin\vulkan` (official b12211 Windows Vulkan build; used), `D:\llm\bin\rocm` (b12211 ROCm 10.0 build; does not run, see below) |
-| Server | `http://127.0.0.1:8089` (localhost only) |
-| MCP server | `local_llm_mcp.py` (Python, run by `uv`, deps declared inline: `mcp>=2.3,<3`, `httpx`) |
-| Registration | user scope in `%USERPROFILE%\.claude.json` → `mcpServers.local-llm` (backup of the original: `claude.json.backup-*`) |
-| Rules for Claude | `%USERPROFILE%\.claude\CLAUDE.md` |
-| Call log | `D:\llm\logs\delegate-calls.jsonl` |
-| Server log | `D:\llm\logs\llama-server.log` |
+| Standard | search the web (Brave Search API) and read public pages only. Home-network and private addresses are refused, including after redirects and DNS tricks |
+| Admin | also read any link, and drive a headless Chrome with a fresh profile, no logins, no downloads |
+| Super admin | also run PowerShell, and read, write and send files on the PC |
 
-## Start / stop
+- **Safe mode** (default): every command and file change shows a ▶ Run / ✖ Cancel button.
+- **Normal mode** (like Claude Code's auto mode): read-only commands run without asking, and changes ask.
+  "Read-only" is decided by fixed rules, then confirmed by PowerShell's own parser. A model judge isn't used,
+  because a web page could talk it into "allow".
+- **Unsafe mode:** commands run without asking, with two guards:
+  - **Taint.** Once an answer has read web text or a downloaded file, the rest of that answer falls back to the
+    Normal rules, and a command that could leak data through a host name asks.
+  - **An always-ask list:** disk tools, security settings, new services or tasks, uploads, encoded commands.
+- **Data-exfiltration checks** (every mode). Links that could carry data out ask, and so do paths on other
+  computers (`\\server\share\…`). 109 attack strings and 34 everyday commands are in the tests.
+- **Scheduled tasks ask first.** A scheduled task set by the model always asks before it is created, so a web
+  page can't plant a job for later.
+
+**Sharing one model slot**
+- **A fair line.** Each person sees "2nd in line, about N min". Messages sent while waiting are merged, so one
+  person can't flood the line.
+- **Cutting in.** A long coding job steps aside between tool steps (first after 60 s, then every 5 min) so
+  others get quick answers, then carries on.
+- **Claude Code and the terminal tools take turns in the same line** through a local gate on `127.0.0.1:8090`.
+  The gate refuses browser origins and DNS rebinding.
+- **`/off [note]`** frees the GPU (for games, say). Everyone waiting is told why, and `/on` brings the model back.
+
+**Never losing work**
+- **⏸ Pause / `/resume`.** Pausing a long job saves a checkpoint (goal, done, state, next steps), and the job can
+  be resumed later.
+- **Auto-save checkpoints** whenever a job steps aside.
+- **Cut-off recovery.** If Windows Update reboots mid-answer, the frozen message is marked "cut off", and the
+  model gets the list of steps that already ran.
+- **The waiting line survives restarts.**
+- **Nightly zip backup** of chats and settings to a local folder (30 kept).
+
+**Admin features**
+- **`/users`** shows each person with role buttons. New people are approved with Allow / Deny, or by
+  `/allow <id>`. A Denied list is kept.
+- **`/leaderboard`** shows tokens per person over a rolling 7 days.
+- **`/limit`** sets daily token limits per role or per person, for admins and up. You can only limit roles below
+  your own. When a job hits its limit it pauses with a checkpoint instead of failing.
+- **`/remind`, `/schedule`, `/reminders`.** Times are written like `in 30m`, `tomorrow 9:00`, `weekdays 8:00`
+  or `every mon 9:00`.
+- **Per-role menus.** Each person's "/" menu lists only what their role can use.
+
+## Benchmarks
+
+Measured on: **Ryzen 7 5800X3D, 48 GB DDR4, Radeon RX 7800 XT 16 GB, NVMe SSD, Windows 11**, llama.cpp b13042
+(Vulkan), model `unsloth/Qwen4-35B-A3B-GGUF` UD-Q4_K_XL (23.0 GB + 10.7 GB n-gram shard) with `mmproj-F16`.
+
+### Speed with the default settings (256k context, ncmoe 40, vision on CPU)
+
+| Measure | Result |
+|---|---|
+| Prompt reading, 7k-token prompt | **734 tok/s** |
+| Prompt reading, 40k-token prompt | **698 tok/s** (57 s) |
+| Prompt reading, 126k-token fresh prompt | ~600 tok/s (208–230 s) |
+| Output, shallow context | **32.7 tok/s** |
+| Output at 49k / 126k context | 29.6 / ~26 tok/s |
+| VRAM at start | 11.9 GB |
+| Cold start (file cache warm) | ~15 s |
+| Switching between users' chats | ~0.8 s (each chat stays in llama.cpp's RAM prompt cache) |
+| Reading a photo (CPU image encoder) | ~33 s at 1600×1200 (5.4 s with `-VisionOnGpu`) |
+| Voice note, 5 s, whisper `small` q8 on CPU | 2.7 s, 94% words exact ("nine" → "9") |
+| Chat compaction (68k characters) | 31 s |
+
+### How the settings got there
+
+| Setting | prompt tok/s | output tok/s |
+|---|---|---|
+| `--n-cpu-moe 20` (spilled into shared memory) | 53 | 19.4 |
+| `--fit on` | 113 | 7.7 |
+| `--n-cpu-moe 30` + MTP | 149 | 40.5 |
+| + `-b/-ub 4096` | 524 | 40.8 |
+| 128k ctx, ncmoe 34, + `--load-mode none` (pinned experts) | 775 | 33.4 |
+| **256k ctx, ncmoe 40, small draft batch, encoder on CPU (default)** | **734** | **32.7** |
+| same with ncmoe 38 (1.1 GB more VRAM) | 761 | 32.6 |
+
+ncmoe 38 is 3% faster but brings back the deep-context stalls. Those were caused by Windows quietly moving GPU
+allocations to shared memory as the context filled, so ncmoe 40 stays the default. 384k context works at about
+24% slower prompts, and 512k spills.
+
+### Quality: Qwen4-35B-A3B vs Qwen3.8-27B (dense) on the use-case suite
+
+| Task | 27B IQ4_XS | **Qwen4-35B-A3B Q4_K_XL** |
+|---|---|---|
+| `local_extract` recall on pytest sources (186 items) | 178, 1 wrong, 623 s | **183, 1 wrong, 379 s** |
+| Planted incidents in a log | 2/2, 355 s | 2/2, **219 s** |
+| Code generation, 7 modules, hidden tests | 5/7 | 5/7 |
+| Document naming (34 checks) | 31/34 | **33/34** |
+| Function calling (10) | **10/10** | 9/10 |
+| Reasoning word problems (8) | 8/8 | 8/8 |
+| Needles at 24k / 60k context | 6/6 / n.a. (48k max) | 6/6 / **6/6** |
+| Coding agent, 4 repo tasks with hidden checks | 4/4, 148–1203 s | **4/4, 66–197 s** |
+
+On the 27B, `local_extract` found all 6 planted incidents in a 50,000-line log, with exact line numbers, 0 false
+hits and full coverage. It read 1.72M tokens locally and returned about 2.2k to Claude.
+
+**Rules of thumb:**
+- Fresh prompts under ~50k tokens are quick (about a minute).
+- A fresh 126k prompt takes ~4 min. Agent sessions and chats grow through the prompt cache, so each turn only
+  reads what's new.
+- Generation is about the same as a dense 27B on this card. The MoE buys context, vision and prompt speed.
+
+## Requirements
+
+- **Windows 10/11.** The scripts are PowerShell, and the bot's PC tools use PowerShell 5.1.
+- **A GPU with Vulkan and 16 GB VRAM** (tested on AMD; NVIDIA should work with the Vulkan or CUDA build).
+  Smaller cards can raise `-NCpuMoe` at a speed cost.
+- **48 GB RAM** recommended (the experts in RAM plus the KV cache need ~20 GB free), and an **NVMe SSD** for the
+  n-gram table.
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) Vulkan build (b13042 or newer, for the `qwen4exp`
+  architecture).
+- [uv](https://docs.astral.sh/uv/) for Python. The MCP server and bot declare their own dependencies.
+- **Optional:**
+  - [Qwen Code](https://github.com/QwenLM/qwen-code) (`npm i -g @qwen-code/qwen-code`) for `qcode`.
+  - Google Chrome or Edge for the bot's browser.
+  - [whisper.cpp](https://github.com/ggml-org/whisper.cpp) `whisper-bin-x64` and `ggml-small-q8_0.bin` for voice.
+  - ffmpeg on PATH for voice.
+  - A Brave Search API key for web search.
+
+## Setup
+
+The scripts expect this layout. Change the paths in `start-llm.ps1`, `local_llm_mcp.py`, `cli/ai.py` and
+`telegram/bot.py` if yours differs. Several can also be set by `LOCAL_LLM_*` environment variables (see the top
+of each file).
 
 ```
-D:\llm\local-delegate\start-llm.cmd      (27B; or .\start-llm.ps1 [-Ngl 59] | -Model a3b [-NCpuMoe 16])
-D:\llm\local-delegate\stop-llm.cmd
+D:\llm\local-delegate\        this repo
+D:\llm\bin\vulkan-b13042\     llama.cpp (llama-server.exe)
+D:\llm\models\qwen4\          Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf, -00002-of-00002.gguf, mmproj-F16.gguf
+D:\llm\bin\whisper\           whisper.cpp (optional, voice)
+D:\llm\models\whisper\        ggml-small-q8_0.bin (optional, voice)
+D:\llm\logs\                  created on first run
 ```
 
-`start-llm` waits for `/health`, then checks how much **dedicated VRAM the server process** holds and
-warns if it is too low (a CPU fallback). For the 27B it also warns if more than 0.3 GB **spilled into shared
-GPU memory**; that cuts generation from ~15 to ~5 tok/s. Fix: close VRAM-heavy apps (games, many Chrome tabs)
-or restart with a lower `-Ngl`. Normal: about 12.7 GB dedicated, under 0.1 GB shared (A3B: about 13.7 GB).
+1. **Start the model** with `D:\llm\local-delegate\start-llm.cmd` and wait for the OK line, which shows VRAM and
+   spill. `stop-llm.cmd` stops it. Run `.\start-llm.ps1 -?` for the options (`-Ctx`, `-NCpuMoe`,
+   `-IdleMinutes`, `-VisionOnGpu`, …).
+2. **Connect Claude Code:**
+   ```powershell
+   claude mcp add --scope user local-llm -- uv run --script D:\llm\local-delegate\local_llm_mcp.py
+   ```
+   Then add [docs/claude-md-snippet.md](docs/claude-md-snippet.md) to `%USERPROFILE%\.claude\CLAUDE.md`. Check
+   with `/mcp` in a new session.
+3. **Terminal:** add `D:\llm\local-delegate\cli` to your user PATH. For `qcode`, add an OpenAI-compatible
+   provider in `%USERPROFILE%\.qwen\settings.json` with `baseUrl` `http://127.0.0.1:8090/v1` (through the bot)
+   or `http://127.0.0.1:8089/v1` (direct).
+4. **Telegram bot:**
+   1. Message @BotFather, send `/newbot`, and save the token as `telegram\token.txt`.
+   2. Run `telegram\bot.cmd`, message your bot, and copy the ID it prints.
+   3. Run `telegram\bot.cmd --owner <id>`.
+   4. Optional: put the web-search key in `telegram\brave_key.txt`.
+   5. To run it at logon, hidden, register the task below (use your own path to `uvw.exe` from `where.exe uvw`).
+      Then stop the bot with `bot.cmd --stop` and start it with `bot.cmd --start`.
 
-**Automatic lifecycle (since 2026-11-16).** You normally never run these by hand:
-- *On demand:* if the server is down, the first `local_extract`/`local_generate` call runs `start-llm.ps1`
-  itself (13 s measured with the file cache warm, longer after a reboot) and says so at the top of its result.
-  Output of that start goes to `D:\llm\logs\autostart.log`. Disable with `LOCAL_LLM_AUTOSTART=0`.
-- *Idle stop:* `start-llm` launches `idle-watch.ps1` (hidden, one instance via a named mutex). It stops the
-  server after 20 minutes with no requests (`-IdleMinutes` / `LOCAL_LLM_IDLE_MINUTES`; 0 = never).
-  "Activity" is the mtime of `D:\llm\logs\last-activity`, touched before every chunk, so long jobs aren't cut.
-  Log: `D:\llm\logs\idle-watch.log`.
-- *Two sessions at once:* a second `start-llm` while the model is still loading waits for it instead of
-  starting another server.
-- Run `stop-llm.cmd` yourself only to free the GPU right away (e.g. before a game).
+      ```powershell
+      $a = New-ScheduledTaskAction -Execute (Get-Command uvw).Source -WorkingDirectory D:\llm\local-delegate\telegram -Argument 'run --quiet --no-project --with playwright --with truststore --with pypdfium2 --with pillow --gui-script "D:\llm\local-delegate\telegram\bot.py"'
+      $t = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME; $t.Delay = 'PT30S'
+      $s = New-ScheduledTaskSettingsSet -ExecutionTimeLimit 0 -Priority 4 -RestartCount 10 -RestartInterval (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
+      Register-ScheduledTask "Local LLM Telegram bot" -Action $a -Trigger $t -Settings $s
+      ```
 
-If the start fails, the tools tell Claude to do the work itself.
+   `token.txt`, `brave_key.txt`, `config.json` and `chats/` are gitignored: they hold secrets and other people's
+   conversations.
 
-Restart Claude Code (or open a new session) after first install so it picks up the MCP server; check with `/mcp`.
+## Security model and caveats
 
-## Tools
+- **Nothing listens on the network.** llama-server and the gate bind `127.0.0.1`, and the bot polls Telegram over
+  outbound connections.
+- **Telegram bot chats are not end-to-end encrypted.** Turn on two-step verification for every super admin
+  account: whoever controls that account controls the PC.
+- **The guards are layered, not perfect.**
+  - The command rules are a seatbelt: a cleverly disguised command can pass a list.
+  - The taint rule and Run / Cancel are the real protection after web content has been read.
+  - Use Safe mode unless you understand the trade-off.
+- **Logs never contain message text.** They record events, IDs and sizes.
+- **The model can be wrong.** `local_generate` output must be reviewed: in one test it produced a plausible
+  fixture that assumed the wrong rounding mode.
+- **Windows only** as written. The bot's PC tools are PowerShell-specific.
 
-- `local_extract(path, instructions, start_line=1, end_line=0, regex="", context_lines=5, paths=None)`:
-  numbers every line, splits the file into chunks of ≤10k tokens (verified with the server's tokenizer, so
-  nothing is cut off silently), asks the model for line ranges and notes as JSON (schema-constrained), then
-  **quotes the cited lines from the file itself**, so the line numbers and text Claude sees are real and not
-  model output. Always starts with `Coverage: processed lines A-B of N in K chunk(s); K/K chunks OK`. Any chunk
-  that failed or hit the output cap is listed under `INCOMPLETE - re-read these ranges yourself`.
-  - `regex`: Python regex prefilter. The model reads only matching lines ± `context_lines`; skipped stretches
-    are marked in the slice, and the Coverage line states how many lines matched and were read. No match → the
-    model isn't run (or started) at all. Use it for logs; leave it empty for code where you need full recall.
-  - `path` may be a glob (`C:/repo/docs/**/*.md`), `paths` adds more; max 50 files, one section per file.
-  - No `think` option any more (2026-11-17): llama.cpp drops the JSON schema when thinking is on, and the only
-    real thinking call ran 560 s, hit the 8k output cap and returned nothing. Use `regex`/ranges instead.
-  - The slice comes **before** the instructions in the prompt, so asking a second question about the same
-    (single-chunk) file reuses the server's cached prompt and skips most of the prompt work.
-- `local_generate(prompt, system?, max_tokens=2048, think=false, out_path="", overwrite=false)`: boilerplate,
-  fixtures, synthetic data, docstrings. With `out_path` the text is written to that file (LF, UTF-8, a wrapping
-  ``` fence removed and reported) and Claude gets a one-line receipt instead of the text, so generated content
-  costs Claude no tokens. Refuses to replace an existing file unless `overwrite=true`. Warns if cut off.
-- `local_status()`: up/down, model, context size, and offload totals split into **real work** and
-  **benchmarks/tests** (test scripts set `LOCAL_LLM_BENCH=1`; older entries are classified by path and date).
+## Tests
 
-### Command line (background jobs, scripts)
-
-The same functions run without MCP, so Claude can start a long job with `run_in_background` and keep working,
-and project scripts can call the model with no Claude in the loop:
-
-```
-local-extract.cmd <path|glob> "<instructions>" [--regex R] [--context N] [--start N] [--end N] [--out FILE]
-local-generate.cmd --prompt-file F --out FILE [--system S] [--max-tokens N] [--overwrite]
-local-status.cmd
-```
-
-Exit code 2 with the reason on stderr if the server is unavailable.
-
-Limits (environment variables in the MCP registration's `env` block):
-`LOCAL_LLM_MAX_FILE_MB` (64), `LOCAL_LLM_MAX_PROMPT_CHARS` (40000), `LOCAL_LLM_CHUNK_TOKENS` (10000),
-`LOCAL_LLM_CHUNK_TIMEOUT_S` (600 per request; connect timeout 3 s), `LOCAL_LLM_MODEL` (`qwen3.8-27b`).
-The 27B server runs with a 20k context, so chunk (10k) + output cap (4k, or 8k with think) must fit in it.
-If you go back to the A3B (64k context) you can raise these, but keep chunks at 10k: see below.
-
-Thinking is off by default (`chat_template_kwargs.enable_thinking=false`); pass `think=true` for harder
-extraction jobs. Thinking text is separated by `--reasoning-format deepseek` and never returned.
-
-**Throughput (27B):** about 400 prompt tokens/s and 15 generated tokens/s, so roughly 10k tokens/min end to
-end on code (2,622-line Python file: 215 s), i.e. **about 700 code lines/minute**. Generation-heavy
-`local_generate` jobs are about 3x slower than on the A3B (43 tok/s).
-
-## Model switch (2026-11-10)
-
-Test: `_pytest/fixtures.py` (2,622 lines), "list every top-level class and every line that raises",
-scored against grep (13 classes, 25 raise sites incl. one bare `raise`).
-
-| Model / setting | Classes | Raises found | Wrong hits | Time |
-|---|---|---|---|---|
-| A3B, 40k chunks (old default) | 13/13 | 11/25 | 0 | – |
-| A3B, 10k chunks | 13/13 | 17/25 | 2 | 178 s |
-| 27B IQ4_XS, `-ngl 99`, ctx 64k (spills 2.7 GB to shared memory) | 13/13 | 21/25 | 0 | 447 s |
-| **27B IQ4_XS, `-ngl 61`, ctx 20k** | 13/13 | **21/25** | **0** | 215 s |
-
-Big chunks make both models skim: the 40k-chunk A3B run missed every `NotImplementedError`/`AttributeError`.
-Hence 10k chunks. The 27B also caught all `NotImplementedError` stubs the A3B missed, with no false hits.
-
-27B placement sweep (5.8k-token code prompt, 200 generated tokens; ~12.5 GB of VRAM is free for the model
-because dwm/Chrome hold the rest):
-
-| `-ngl` | ctx | prompt tok/s | gen tok/s | VRAM | shared |
-|---|---|---|---|---|---|
-| 99 | 16k | 313 | 5.5 | 12.33 | 1.21 |
-| 64 | 16k | 399 | 11.7 | 12.67 | 0.59 |
-| 62 | 16k | 419 | 17.1 | 12.80 | 0.06 |
-| 62 | 20k | 376 | 10.3 | 12.31 | 0.69 |
-| **61** | **20k** | **403** | **15.0** | 12.74 | 0.06 |
-| 60 | 16k | 375 | 13.9 | 12.44 | 0.06 |
-| 60 | 24k | 391 | 13.5 | 12.69 | 0.07 |
-| 58 | 24k | 367 | 11.4 | 12.28 | 0.07 |
-| 54 | 16k | 331 | 8.9 | 11.39 | 0.06 |
-
-Any spill into shared memory is far worse than putting a few layers on the CPU on purpose. Q4_K_M (15.3 GB)
-and larger do not fit; IQ4_XS is the largest 4-bit build that does.
-
-## Tuned flags and why (A3B; 27B flags are in start-llm.ps1 and the section above)
-
-```
--c 65536 -np 1                     64k context, one slot (all KV for one request)
--ngl 99 --n-cpu-moe 17 --fit off   all layers on GPU except the MoE experts of the first 17 of 41 layers,
-                                   which live in system RAM; --fit off so the tuned value is used as is
--fa on -ctk q8_0 -ctv q8_0         flash attention + 8-bit KV cache: halves KV VRAM, negligible quality loss
---load-mode none                   recommended by llama.cpp when experts are kept on CPU; +~8% gen speed vs mmap
---cache-prompt --cache-reuse 256   reuse the KV prefix across calls (the system prompt / repeated context)
---jinja --reasoning-format deepseek  model's own chat template; thinking split out of the answer
---host 127.0.0.1 --port 8089 --no-webui   localhost only, no browser UI
-```
-
-Why `--n-cpu-moe 17` and not 16: 16 was fastest when warm, but it is at the VRAM edge (14.2 GB of 16 GB, plus
-the desktop). Anything below 16 spills into Windows **shared** GPU memory (system RAM over PCIe) and gets slow
-and erratic. 17 costs about 5–8% and leaves about 0.5 GB more headroom for a browser or game.
-Use `start-llm.ps1 -NCpuMoe 16` if the PC is otherwise idle.
-
-## Benchmark (Vulkan, Q4_K_M, ctx 65536, q8_0 KV, flash attention, -np 1)
-
-Ryzen 7 5800X3D, 48 GB DDR4, RX 7800 XT 16 GB, Adrenalin 26.10.1, llama.cpp b12211.
-Prompt about 7.1k tokens unless noted, 256 generated tokens. VRAM = dedicated VRAM of the server process;
-shared = spill into system RAM via the GPU (bad); RAM = peak working set.
-
-| backend | n-cpu-moe | extra | ctx | prompt t/s | gen t/s | peak VRAM | shared | peak RAM | note |
-|---|---|---|---|---|---|---|---|---|---|
-| vulkan | `--fit on` (auto, ≈16.5) | | 64k | 314 | 40.7 | 14.10 GB | 0.10 | 19.6 GB | |
-| vulkan | 14 | | 64k | 461 | 29.3 | 14.40 GB | **0.75** | 19.6 GB | spills; unstable (12.8 gen on another run) |
-| vulkan | 15 | | 64k | 109 | 15.3 | 14.18 GB | **0.52** | 19.2 GB | spills |
-| vulkan | 16 | | 64k | 429 | 43.8 | 14.16 GB | 0.09 | 18.6 GB | fastest, no headroom |
-| vulkan | 17 | | 64k | 405 | 40.5 | 13.70 GB | 0.09 | 18.6 GB | |
-| vulkan | 18 | | 64k | 372 | 37.7 | 13.25 GB | – | 18.5 GB | |
-| vulkan | 20 | | 64k | 304 | 39.2 | 12.34 GB | – | 18.3 GB | |
-| vulkan | 16 | 48k-token prompt | 64k | 413 | 42.1 | 14.24 GB | 0.09 | 19.5 GB | long-context check |
-| vulkan | 17 | 48k-token prompt | 64k | 374 | 41.9 | 13.78 GB | 0.09 | 19.0 GB | long-context check |
-| vulkan | 16 | `--load-mode none` | 64k | 432 | 45.5 | 14.16 GB | 0.09 | 18.6 GB | |
-| **vulkan** | **17** | **`--load-mode none`** | **64k** | **401** | **43.7** | **13.70 GB** | **0.09** | **18.6 GB** | **chosen** |
-| vulkan | 17 | `-b/-ub 2048` or `4096` | 64k | 410–416 | 27–44 | 13.71 GB | 0.09 | 18.8 GB | no gain, not used |
-| rocm | – | | – | – | – | – | – | – | **no device found**, see below |
-
-Raw rows: `bench-results.csv`. Re-run with `.\bench.ps1 -NCpuMoe 16,17,18 [-Extra "--load-mode","none"]`
-(stop the server first; the benchmark uses the same port). The first run after a reboot is slower (cold file cache).
-
-### ROCm vs Vulkan
-
-The official `llama-b12211-bin-win-rocm-10.0-x64` build includes gfx1101 kernels, but its bundled HIP 7
-runtime (`amdhip64_7.dll`) reports **no devices** with the Adrenalin 26.10.1 driver, and this PC has no
-system HIP runtime. Making it work would need AMD's HIP SDK / ROCm-for-Windows driver stack (a system-wide
-install), which was not done. Vulkan already reaches ~44 t/s generation; with experts partly on the CPU,
-generation is mostly limited by RAM bandwidth, so ROCm would mainly help prompt speed, if at all.
-
-## Logging / how much was offloaded
-
-Each call appends one JSON line to `D:\llm\logs\delegate-calls.jsonl`:
-`tool, input_bytes/input_chars, local_prompt_tokens, local_completion_tokens, output_chars,
-output_tokens_est, seconds` (+ chunks, failed_chunks, hits for extract).
-Tokens offloaded ≈ `local_prompt_tokens − output_tokens_est`. `local_status` prints the running totals.
+The tests run offline, with a fake Telegram and a scripted model, and touch only a temp folder:
 
 ```powershell
-Get-Content D:\llm\logs\delegate-calls.jsonl | ConvertFrom-Json | Format-Table ts, tool, local_prompt_tokens, output_tokens_est, seconds
+uv run --no-project python -I tests\test_telegram_bot.py
+uv run --quiet --script tests\test_gate.py
+uv run --quiet --no-project --with playwright --with truststore python -I tests\test_web.py
+python tests\test_schedtime.py
 ```
 
-## Troubleshooting
+- `test_telegram_bot.py` has 65 checks: the chat, the line, offline mode, compaction, limits, `/retry` and
+  `/undo`.
+- `test_gate.py` has 13 checks: Claude Code and streamed clients taking turns.
+- `test_web.py` has 68 checks: blocked addresses, redirects into the home network, roles, real headless Chrome
+  and Run / Cancel.
+- `test_schedtime.py` tests the time language of `/remind` and `/schedule`.
 
-**Out of memory / slow, erratic speed:** check shared GPU memory in Task Manager → Performance → GPU →
-"Shared GPU memory" while the server runs. If it is more than a few hundred MB above idle, VRAM is overflowing.
-Close GPU-heavy apps or start with a higher `-NCpuMoe` (18, 20). If `llama-server.log` shows an allocation
-failure at load, do the same. System RAM: the CPU-side experts plus KV need about 19 GB, so keep about 20 GB free.
+The MCP tools have `tests\test_mcp_client.py` and `tests\run_extract.py` against a synthetic 50k-line log
+(`tests\make_log.py`). The speed sweeps are `bench.ps1` and `tests\sweep-*.ps1`. The quality suite's
+runner (`eval_usecases.py`) and its inputs used personal documents and photos, so only its agent tasks
+(`tests\usecases\agent_eval.py`), result tables and helpers are included. `tests\corpus\` (pytest 9.2.0 source
+files) must be supplied yourself.
 
-**CPU fallback (no GPU):** `start-llm` warns if dedicated VRAM is under 8 GB. Check
-`D:\llm\bin\vulkan\llama-server.exe --list-devices`; it must list `Vulkan0: AMD Radeon RX 7800 XT`.
-If not: update or reinstall the Adrenalin driver (Vulkan ships with it), and make sure you're running the
-`bin\vulkan` build, not a CPU build. Generation under ~15 t/s with 0 VRAM means CPU-only.
+## License
 
-**Context overflow:** `local_extract` chunks automatically and never truncates silently: check the
-`Coverage:` line and any `INCOMPLETE` list. A single line longer than a chunk is cut and marked
-`[LINE TRUNCATED FOR LOCAL MODEL]`. For `local_generate`, prompts over 150k characters are rejected; if
-the server returns HTTP 400 "exceeds the available context size", shorten the prompt. If output ends with
-`[WARNING: output was cut off ...]`, raise `max_tokens`.
+**GNU Affero General Public License v3.0** ([LICENSE](LICENSE)). You may use, study, change and share this code.
+If you distribute it, or **run a modified version as a service other people use** (like the Telegram bot), you
+must make your modified source available under the same license.
 
-**Tool says LOCAL LLM UNAVAILABLE:** the server isn't running (run `start-llm.cmd`) or it crashed (see
-`D:\llm\logs\llama-server.log`). Claude falls back to doing the work itself.
-
-**MCP server not showing in Claude Code:** run `/mcp` in a terminal session. Test manually:
-`uv run --script D:\llm\local-delegate\local_llm_mcp.py` should start and wait on stdin (Ctrl+C to quit).
-
-## Tests (`tests\`)
-
-- `make_log.py`: synthetic 50k-line log with 6 planted incidents (ground truth in `*.truth.json`).
-- `run_extract.py <log> [start] [end]`: runs `local_extract` and scores it against the ground truth.
-- `test_mcp_client.py status|fixtures|fallback`: end-to-end over MCP stdio, launched from the
-  `~/.claude.json` entry.
-
-Run with: `uv run --no-project --with "mcp>=2.3,<3" --with httpx --with pytest python -I tests\<script>`.
-
-### Results (2026-11-09)
-
-| Test | Result |
-|---|---|
-| 1. `local_extract` on 50,000-line synthetic log, 6 planted incidents (ERROR, 4-line stack trace, FATAL, failure hidden in an INFO line, ERROR, CRITICAL on line 49,990) | **6/6 found, 6/6 exact line numbers, 0 false hits.** `Coverage: processed lines 1-50,000 of 50,000 in 46 chunk(s); 46/46 chunks OK.` 1.72M tokens read locally, about 2.2k tokens returned. **Took 75 min** (4,483 s). |
-| 1b. Same on slices 7,000–8,000 (1 chunk) and 6,000–9,400 (3 chunks) | 1/1 found, exact line, 0 false hits; 88 s and 295 s |
-| 2. `local_generate`: pytest fixtures for `parse_amount()` (over MCP, then run) | 17 cases generated, **16 pass**. The failing case expected `"$0.005"` → `0.01`, but `Decimal.quantize` uses banker's rounding (→ `0.00`). It's a plausible-looking wrong assumption, and the reason generated fixtures must be reviewed. |
-| 3. Server stopped → fallback | `local_extract` / `local_generate` return `is_error=true` with `LOCAL LLM UNAVAILABLE: cannot reach http://127.0.0.1:8089 (ConnectError). Do this task yourself instead...`; `local_status` reports `DOWN`. Failed calls are logged with `ok: false`. |
-
-Sample call-log entries:
-
-```
-{"tool": "local_extract", "lines": "1-50000/50000", "chunks": 46, "failed_chunks": 0, "local_prompt_tokens": 1720697, "local_completion_tokens": 2337, "output_chars": 8727, "output_tokens_est": 2181, "hits": 6, "seconds": 4483.0}
-{"tool": "local_generate", "input_chars": 992, "local_prompt_tokens": 285, "local_completion_tokens": 347, "output_chars": 957, "output_tokens_est": 239, "seconds": 76.6}
-{"tool": "local_generate", "ok": false, "error": "LOCAL LLM UNAVAILABLE: cannot reach http://127.0.0.1:8089 (ConnectError)...", "seconds": 2.04, "input_chars": 6}
-```
-
-(The 76.6 s generate call was queued behind the 50k-line extract; the server handles one request at a time.)
-
-The 50k-line test output was trimmed afterwards: when some chunks have hits, the "nothing relevant" summaries of the
-other chunks are replaced by a one-line count, which saved about 1.8k tokens in that test.
-
-## Uninstall
-
-1. `stop-llm.cmd`
-2. Remove the `local-llm` entry from `mcpServers` in `%USERPROFILE%\.claude.json` (or restore the backup
-   `claude.json.backup-*` in this folder if nothing else changed since).
-3. Delete the "Local LLM delegation" section from `%USERPROFILE%\.claude\CLAUDE.md` (the file was created
-   by this setup, so it can be deleted if it contains nothing else).
-4. Delete `D:\llm` (model, binaries, logs, these scripts).
-5. Optional: `uv cache clean` to drop the cached `mcp`/`httpx` packages. (The uv-managed Python 3.13 it ran
-   on was already installed before this setup; leave it.)
-
-Nothing else was installed: no drivers, SDKs, PATH or environment changes, services, or admin actions.
+Third-party pieces keep their own licenses, and none are included here: llama.cpp and whisper.cpp (MIT), the
+Qwen4 model weights (see the model card), Playwright (Apache-2.0), pypdfium2/PDFium (Apache-2.0/BSD) and Qwen
+Code (Apache-2.0).

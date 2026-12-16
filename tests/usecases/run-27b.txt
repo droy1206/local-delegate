@@ -1,0 +1,13 @@
+﻿model Qwen3.8-27B-UD-IQ4_XS.gguf, ctx 49152, vision False
+extract_code  178/186                  wrong 1      623s  classes_raises classes 13/13, raises 19/25 wrong 1; classes_raises_shift items 58/60 wrong 0; defs defs 88/88 wrong 0
+extract_log   incidents 2/2            wrong 0      355s  failed chunks 0
+codegen       5/7                      wrong 2      109s  108s gen; duration:PASS; roman:FAIL ValueError: Invalid subtractive notation in 'XC'; intervals:PASS; csvdedupe:PASS; lru:FAIL NameError: name '_Node'
+docname       30/34                    wrong 1       47s  folder 6/8, date 8/9, sensitive 8/9, name 8/8, numbers in name 1; 47s
+tools         10/10                    wrong 0       23s  23s total; failed: 
+reason        8/8                      wrong 0      135s  3292 completion tokens (411/question), 135s
+longctx       6/6                      wrong         70s  24k 6/6 in 69s; 60k skipped (ctx 49152); 120k skipped (ctx 49152); 240k skipped (ctx 49152)
+docfill       0/2 fully documented     wrong        199s  0/0 blanks answered; 199s; business-days.ts: round 1 rejected by the safety checks; earlier rounds kept; dedupe.ts: round 1 rejected by the safety che
+agent:feature_py     PASS    178s  exit 0  turns 5, in 60133, out 2134  
+agent:bugfix_py      PASS    155s  exit 0  turns 4, in 47696, out 2074  
+agent:feature_node   PASS   1203s  exit 55  no json result: }  
+agent:refactor_py    PASS    148s  exit 0  turns 5, in 60422, out 1516  

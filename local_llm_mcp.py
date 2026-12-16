@@ -33,18 +33,23 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 LLM_URL = os.environ.get("LOCAL_LLM_URL", "http://127.0.0.1:8089")
-MODEL = os.environ.get("LOCAL_LLM_MODEL", "qwen3.8-27b")
+# The Telegram bot's gate (telegram/bot.py): while the bot runs, every request takes a turn in the same line
+# as the people chatting with it, one request at a time. Without the bot, requests go straight to LLM_URL.
+GATE_URL = os.environ.get("LOCAL_LLM_GATE_URL", "http://127.0.0.1:8090")
+GATE_WAIT_S = 1800  # on top of the request itself: time waiting in line behind Telegram users
+MODEL = os.environ.get("LOCAL_LLM_MODEL", "qwen4-35b-a3b")  # label only: llama-server serves whatever it loaded
 LOG_FILE = Path(os.environ.get("LOCAL_LLM_LOG", r"D:\llm\logs\delegate-calls.jsonl"))
 MAX_FILE_BYTES = int(os.environ.get("LOCAL_LLM_MAX_FILE_MB", "64")) * 1024 * 1024
-MAX_PROMPT_CHARS = int(os.environ.get("LOCAL_LLM_MAX_PROMPT_CHARS", "40000"))  # ~10k tokens; server ctx is 20k
-# 10k-token chunks: on code, 40k chunks found 11/25 raise sites vs 17-21/25 at 10k (2026-11-10 test).
-CHUNK_TOKENS = int(os.environ.get("LOCAL_LLM_CHUNK_TOKENS", "10000"))  # of the 20k context
+MAX_PROMPT_CHARS = int(os.environ.get("LOCAL_LLM_MAX_PROMPT_CHARS", "40000"))  # ~10k tokens; set when ctx was 32k, kept (largest real prompt: 4.7k chars)
+# 8k-token chunks: best recall in the 2026-11-19 sweep (tests/chunk_sweep.py; 4k-24k): 96/98 class/raise
+# items at 8k vs 87/98 at 10k and 92/98 at 12k, same speed. 40k chunks found only 11/25 raises (2026-11-10).
+CHUNK_TOKENS = int(os.environ.get("LOCAL_LLM_CHUNK_TOKENS", "8000"))  # chosen for recall, not ctx size (ctx is 256k now)
 CHUNK_TIMEOUT_S = float(os.environ.get("LOCAL_LLM_CHUNK_TIMEOUT_S", "600"))
 # On-demand start: if the server is down, the first model call runs start-llm.ps1
 # (which also launches idle-watch.ps1 to stop the server after LOCAL_LLM_IDLE_MINUTES without requests).
 AUTOSTART = os.environ.get("LOCAL_LLM_AUTOSTART", "1") != "0"
 START_SCRIPT = Path(os.environ.get("LOCAL_LLM_START_SCRIPT", r"D:\llm\local-delegate\start-llm.ps1"))
-IDLE_MINUTES = int(os.environ.get("LOCAL_LLM_IDLE_MINUTES", "20"))
+IDLE_MINUTES = int(os.environ.get("LOCAL_LLM_IDLE_MINUTES", "120"))
 # Calls made by benchmarks/tests are tagged so local_status can report real savings separately.
 BENCH = os.environ.get("LOCAL_LLM_BENCH", "0") == "1"
 BENCH_PATH_MARKERS = ("\\local-delegate\\tests\\", "\\.venv\\")  # test inputs in the log before tagging existed
@@ -104,12 +109,34 @@ def _health() -> str | None:
         return f"cannot reach {LLM_URL} ({type(e).__name__})"
 
 
+def _gate() -> dict | None:
+    """The Telegram bot's line, if the bot is running: {"paused", "note", "busy"}; else None."""
+    try:
+        with httpx.Client(base_url=GATE_URL, timeout=httpx.Timeout(3.0, connect=1.0)) as c:
+            r = c.get("/gate")
+            return r.json() if r.status_code == 200 else None
+    except (httpx.HTTPError, ValueError):
+        return None
+
+
+def _paused_error(note: str = "") -> ToolError:
+    return ToolError("LOCAL LLM UNAVAILABLE: the owner switched the local model off (Telegram bot /off"
+                     + (f": {note}" if note else "") + "), so the GPU is in use for something else. "
+                     "Do this task yourself instead, and don't start the server.")
+
+
 def _check_up() -> str:
-    """Ensure the server is up, starting it on demand. Returns a note for the result ('' if it was already up)."""
+    """Ensure the server is up, starting it on demand. Returns a note for the result ('' if it was already up).
+    While the Telegram bot runs, the bot starts the model in our turn, and /off means: don't use it."""
     _touch()
-    why = _health()
+    g = _gate()
+    if g is not None and g.get("paused"):
+        raise _paused_error(g.get("note") or "")
+    shared = (f"(Shared with Telegram users: {g['busy']} request(s) were ahead in line.)\n"
+              if g and g.get("busy") else "")
+    why = _health()          # still start it here: extract counts tokens (/tokenize) outside the line
     if why is None:
-        return ""
+        return shared
     if not AUTOSTART:
         raise ToolError(FALLBACK.format(why=why))
     t0 = time.time()
@@ -133,7 +160,7 @@ def _check_up() -> str:
     log = out.read_text(encoding="utf-8", errors="replace")
     warn = " WARNING: model spilled into shared GPU memory, expect ~3x slower output." if "spilled" in log else ""
     _log("autostart", seconds=round(time.time() - t0, 1), spilled=bool(warn))
-    return f"(Local server was down; started it on demand in {time.time() - t0:.0f}s.{warn})\n"
+    return shared + f"(Local server was down; started it on demand in {time.time() - t0:.0f}s.{warn})\n"
 
 
 def _chat(messages: list[dict], max_tokens: int, think: bool, schema: dict | None = None,
@@ -148,13 +175,21 @@ def _chat(messages: list[dict], max_tokens: int, think: bool, schema: dict | Non
     }
     if schema:
         body["response_format"] = {"type": "json_schema", "json_schema": {"name": "out", "schema": schema}}
+    gate = _gate() is not None
     try:
-        with _client(CHUNK_TIMEOUT_S) as c:
-            r = c.post("/v1/chat/completions", json=body)
+        if gate:
+            with httpx.Client(base_url=GATE_URL, timeout=httpx.Timeout(CHUNK_TIMEOUT_S + GATE_WAIT_S, connect=3.0),
+                              headers={"X-Client": "Claude Code"}) as c:
+                r = c.post("/v1/chat/completions", json=body)
+        else:
+            with _client(CHUNK_TIMEOUT_S) as c:
+                r = c.post("/v1/chat/completions", json=body)
     except httpx.TimeoutException:
         raise ToolError(FALLBACK.format(why=f"request timed out after {CHUNK_TIMEOUT_S:.0f}s")) from None
     except httpx.HTTPError as e:
         raise ToolError(FALLBACK.format(why=f"cannot reach {LLM_URL} ({type(e).__name__})")) from None
+    if r.status_code == 503 and gate and "switched the local model off" in r.text:
+        raise _paused_error()
     if r.status_code != 200:
         raise ToolError(FALLBACK.format(why=f"server error HTTP {r.status_code}: {r.text[:300]}"))
     data = r.json()
@@ -480,7 +515,7 @@ def generate(prompt: str, system: str | None = None, max_tokens: int = 2048, thi
             raise ToolError(f"out_path must be absolute: {out_path}")
         if target.exists() and not overwrite:
             raise ToolError(f"{target} already exists; pass overwrite=true to replace it.")
-    max_tokens = max(16, min(int(max_tokens), 6144))  # + 4096 think budget + ~10k prompt <= 20k ctx
+    max_tokens = max(16, min(int(max_tokens), 6144))  # + 4096 think budget + ~10k prompt: fits any ctx since 32k
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     try:
         start_note = _check_up()
@@ -533,6 +568,10 @@ def status() -> str:
         lines.append(f"DOWN: cannot reach {LLM_URL} ({type(e).__name__}). "
                      + ("It starts automatically on the next local_extract/local_generate call."
                         if AUTOSTART else r"Start it with D:\llm\local-delegate\start-llm.cmd, or do the work yourself."))
+    g = _gate()
+    lines.append("Telegram bot: not running (requests go straight to the model)." if g is None else
+                 f"Telegram bot: running; requests take turns with its users at {GATE_URL} "
+                 f"({g['busy']} in line now)" + (". The owner switched the model OFF: don't use it." if g["paused"] else "."))
     if LOG_FILE.exists():
         calls = [json.loads(l) for l in LOG_FILE.read_text(encoding="utf-8").splitlines() if l.strip()]
         work = [c for c in calls if c["tool"] in ("local_extract", "local_generate") and c.get("ok", True)]

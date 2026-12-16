@@ -1,7 +1,7 @@
 # Stops llama-server after it has been idle for -IdleMinutes. Started (hidden) by start-llm.ps1.
 # "Activity" = mtime of D:\llm\logs\last-activity, touched by the MCP server before every request
 # chunk and by start-llm.ps1. Exits on its own once the server is gone.
-param([int]$IdleMinutes = 20, [int]$PollSeconds = 30)
+param([int]$IdleMinutes = 120, [int]$PollSeconds = 30)
 $logs     = "D:\llm\logs"
 $pidF     = Join-Path $logs "llama-server.pid"
 $actF     = Join-Path $logs "last-activity"

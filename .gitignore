@@ -1,2 +1,22 @@
 __pycache__/
+*.pyc
+*.new
+
+# Secrets and the bot's private data (other people's conversations, IDs, usage)
+telegram/token.txt
+telegram/brave_key.txt
+telegram/*.txt
+telegram/config.json
+telegram/config.tmp
+telegram/*.json
+telegram/chats/
+telegram/bot.pid
 claude.json.backup-*
+
+# Private or third-party test material (not published)
+tests/usecases/vision_set.json
+tests/usecases/contact_sheet.jpg
+tests/usecases/out/
+tests/corpus/
+tests/chunk_sweep_out/
+tests/usecases/eval_usecases.py

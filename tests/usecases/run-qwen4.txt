@@ -1,0 +1,14 @@
+﻿model Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf, ctx 131072, vision True
+extract_code  183/186                  wrong 1      379s  classes_raises classes 13/13, raises 25/25 wrong 1; classes_raises_shift items 57/60 wrong 0; defs defs 88/88 wrong 0
+extract_log   incidents 2/2            wrong 0      219s  failed chunks 0
+codegen       5/7                      wrong 2       82s  82s gen; duration:PASS; roman:FAIL ValueError: Non-canonical Roman numeral: 'IV'; intervals:PASS; csvdedupe:PASS; lru:PASS; busdays:FAIL AssertionErro
+docname       33/34                    wrong 0       67s  folder 7/8, date 9/9, sensitive 9/9, name 8/8, numbers in name 0; 66s
+vision        12/14 follow rules       wrong 2      113s  median 8.2s/image; grade names by eye in vision.json
+tools         9/10                     wrong 1       24s  24s total; failed: What's the weather in Par
+reason        8/8                      wrong 0      126s  4072 completion tokens (509/question), 126s
+longctx       12/18                    wrong       1923s  24k 6/6 in 35s; 60k 6/6 in 87s; 120k 0/6 in 0s; 240k skipped (ctx 131072)
+docfill       1/2 fully documented     wrong        420s  31/31 blanks answered; 420s; business-days.ts: error: fetch failed; dedupe.ts: documented
+agent:feature_py     PASS    197s  exit 0  turns 7, in 85975, out 2245  
+agent:bugfix_py      PASS     66s  exit 0  turns 4, in 45135, out 1034  
+agent:feature_node   PASS     90s  exit 0  turns 5, in 58169, out 1738  
+agent:refactor_py    PASS     69s  exit 0  turns 5, in 57989, out 1084  

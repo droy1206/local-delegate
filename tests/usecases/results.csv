@@ -1,0 +1,35 @@
+when,tag,model,ctx,task,score,metric,wrong,seconds,notes
+2026-12-06T23:54:13,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,extract_code,178/186,0.96,1,623,"classes_raises classes 13/13, raises 19/25 wrong 1; classes_raises_shift items 58/60 wrong 0; defs defs 88/88 wrong 0"
+2026-12-07T00:00:08,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,extract_log,incidents 2/2,1.00,0,355,failed chunks 0
+2026-12-07T00:01:57,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,codegen,5/7,0.71,2,109,108s gen; duration:PASS; roman:FAIL ValueError: Invalid subtractive notation in 'XC'; intervals:PASS; csvdedupe:PASS; lru:FAIL NameError: name '_Node' is not defined. Did you mean: 'None'?; busdays:PASS; slugify:PASS
+2026-12-07T00:02:44,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,docname,30/34,0.88,1,47,"folder 6/8, date 8/9, sensitive 8/9, name 8/8, numbers in name 1; 47s"
+2026-12-07T00:03:08,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,tools,10/10,1.00,0,23,23s total; failed: 
+2026-12-07T00:05:22,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,reason,8/8,1.00,0,135,"3292 completion tokens (411/question), 135s"
+2026-12-07T00:06:32,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,longctx,6/6,1.00,,70,24k 6/6 in 69s; 60k skipped (ctx 49152); 120k skipped (ctx 49152); 240k skipped (ctx 49152)
+2026-12-07T00:09:51,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,docfill,0/2 fully documented,0,,199,0/0 blanks answered; 199s; business-days.ts: round 1 rejected by the safety checks; earlier rounds kept; dedupe.ts: round 1 rejected by the safety checks; earlier rounds kept
+2026-12-07T00:12:50,27b-iq4xs,qwen3.8-27b,,agent:feature_py,PASS,1.0,,178,"exit 0; turns 5, in 60133, out 2134;  2 files changed, 35 insertions(+), 1 deletion(-)"
+2026-12-07T00:15:26,27b-iq4xs,qwen3.8-27b,,agent:bugfix_py,PASS,1.0,,155,"exit 0; turns 4, in 47696, out 2074;  1 file changed, 3 insertions(+), 2 deletions(-)"
+2026-12-07T00:35:30,27b-iq4xs,qwen3.8-27b,,agent:feature_node,PASS,1.0,,1203,"exit 55; no json result: };  2 files changed, 27 insertions(+), 3 deletions(-)"
+2026-12-07T00:37:58,27b-iq4xs,qwen3.8-27b,,agent:refactor_py,PASS,1.0,,148,"exit 0; turns 5, in 60422, out 1516;  5 files changed, 7 insertions(+), 7 deletions(-)"
+2026-12-07T00:41:37,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,49152,docfill,2/2 fully documented,1.00,,194,55/55 blanks answered; 194s; business-days.ts: documented; dedupe.ts: documented
+2026-12-07T00:43:00,27b-iq4xs,Qwen3.8-27B-UD-IQ4_XS.gguf,16384,vision,12/14 follow rules,0.86,2,56,median 4.5s/image; grade names by eye in vision.json
+2026-12-07T01:13:15,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,extract_code,183/186,0.98,1,379,"classes_raises classes 13/13, raises 25/25 wrong 1; classes_raises_shift items 57/60 wrong 0; defs defs 88/88 wrong 0"
+2026-12-07T01:16:54,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,extract_log,incidents 2/2,1.00,0,219,failed chunks 0
+2026-12-07T01:18:16,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,codegen,5/7,0.71,2,82,82s gen; duration:PASS; roman:FAIL ValueError: Non-canonical Roman numeral: 'IV'; intervals:PASS; csvdedupe:PASS; lru:PASS; busdays:FAIL AssertionError; slugify:PASS
+2026-12-07T01:19:23,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,docname,33/34,0.97,0,67,"folder 7/8, date 9/9, sensitive 9/9, name 8/8, numbers in name 0; 66s"
+2026-12-07T01:21:15,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,vision,12/14 follow rules,0.86,2,113,median 8.2s/image; grade names by eye in vision.json
+2026-12-07T01:21:39,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,tools,9/10,0.90,1,24,24s total; failed: What's the weather in Par
+2026-12-07T01:23:44,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,reason,8/8,1.00,0,126,"4072 completion tokens (509/question), 126s"
+2026-12-07T01:55:47,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,longctx,12/18,0.67,,1923,24k 6/6 in 35s; 60k 6/6 in 87s; 120k 0/6 in 0s; 240k skipped (ctx 131072)
+2026-12-07T02:02:47,qwen4-q4kxl,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,docfill,1/2 fully documented,1.00,,420,31/31 blanks answered; 420s; business-days.ts: error: fetch failed; dedupe.ts: documented
+2026-12-07T02:06:04,qwen4-q4kxl,qwen4-35b-a3b,,agent:feature_py,PASS,1.0,,197,"exit 0; turns 7, in 85975, out 2245;  2 files changed, 52 insertions(+), 1 deletion(-)"
+2026-12-07T02:07:11,qwen4-q4kxl,qwen4-35b-a3b,,agent:bugfix_py,PASS,1.0,,66,"exit 0; turns 4, in 45135, out 1034;  1 file changed, 3 insertions(+), 2 deletions(-)"
+2026-12-07T02:08:41,qwen4-q4kxl,qwen4-35b-a3b,,agent:feature_node,PASS,1.0,,90,"exit 0; turns 5, in 58169, out 1738;  2 files changed, 18 insertions(+), 2 deletions(-)"
+2026-12-07T02:09:50,qwen4-q4kxl,qwen4-35b-a3b,,agent:refactor_py,PASS,1.0,,69,"exit 0; turns 5, in 57989, out 1084;  5 files changed, 7 insertions(+), 7 deletions(-)"
+2026-12-10T01:04:52,qwen4-loadnone,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,extract_code,183/186,0.98,0,356,"classes_raises classes 13/13, raises 25/25 wrong 0; classes_raises_shift items 57/60 wrong 0; defs defs 88/88 wrong 0"
+2026-12-10T01:07:51,qwen4-loadnone,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,extract_log,incidents 2/2,1.00,0,180,failed chunks 0
+2026-12-10T01:10:33,qwen4-loadnone,Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,131072,docfill,2/2 fully documented,1.00,,162,55/55 blanks answered; 162s; business-days.ts: documented; dedupe.ts: documented
+2026-12-10T01:12:05,qwen4-loadnone,qwen4-35b-a3b,,agent:feature_py,PASS,1.0,,91,"exit 0; turns 5, in 56834, out 1102;  2 files changed, 43 insertions(+), 1 deletion(-)"
+2026-12-10T01:13:12,qwen4-loadnone,qwen4-35b-a3b,,agent:bugfix_py,PASS,1.0,,66,"exit 0; turns 5, in 58100, out 1029;  1 file changed, 3 insertions(+), 2 deletions(-)"
+2026-12-10T01:15:10,qwen4-loadnone,qwen4-35b-a3b,,agent:feature_node,PASS,1.0,,117,"exit 0; turns 5, in 59852, out 2389;  2 files changed, 30 insertions(+), 2 deletions(-)"
+2026-12-10T01:16:25,qwen4-loadnone,qwen4-35b-a3b,,agent:refactor_py,PASS,1.0,,75,"exit 0; turns 8, in 97210, out 1274;  5 files changed, 7 insertions(+), 7 deletions(-)"
